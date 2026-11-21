@@ -930,12 +930,17 @@
             padding: 16px 24px;
             border-radius: 8px;
             box-shadow: var(--shadow-lg);
-            transition: bottom 0.3s;
+            transition: bottom 0.3s, opacity 0.3s;
             z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            max-width: calc(100vw - 48px);
         }
 
         .notification.show {
             bottom: 24px;
+            opacity: 1;
+            visibility: visible;
         }
 
         .notification.success {
@@ -1206,7 +1211,7 @@
             <a href="#" onclick="showPage('home')" class="active">ראשי</a>
             <a href="#" onclick="showPage('order')">הזמנה חדשה</a>
             <a href="/dashboard">מעקב הזמנה</a>
-            <a href="/admin" class="nav-cta">ניהול</a>
+            
         </nav>
         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
     </div>
@@ -1218,11 +1223,11 @@
     <div class="page-section active" id="page-home">
         <div class="hero">
             <h1>אישור עירייה לטאבו<br>בלי לצאת מהבית</h1>
-            <p>שירות אוטומטי להוצאת אישור עירייה לרישום בטאבו. אנחנו מטפלים בכל התהליך - מהגשה ועד קבלת האישור.</p>
+            <p>שירות מקוון להוצאת אישור עירייה לרישום בטאבו. אנחנו מטפלים בכל התהליך - מהגשה ועד קבלת האישור.</p>
             <div class="hero-badges">
                 <span class="hero-badge">⚡ תוך 3-7 ימי עסקים</span>
                 <span class="hero-badge">🏛 90+ רשויות מקומיות</span>
-                <span class="hero-badge">🔒 מאובטח ומוצפן</span>
+                <span class="hero-badge">🔒 חיבור מאובטח</span>
             </div>
             <div class="hero-buttons">
                 <a href="#" onclick="showPage('order')" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">הזמינו עכשיו ב-199 ₪</a>
@@ -1246,12 +1251,12 @@
                 <div class="step-card">
                     <div class="step-number">3</div>
                     <h3>משלמים בצורה מאובטחת</h3>
-                    <p>תשלום מאובטח של 199 ₪ כולל מע"מ. חשבונית נשלחת למייל.</p>
+                    <p>199 ₪ כולל מע"מ, בקישור תשלום מאובטח.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">4</div>
                     <h3>מקבלים את האישור</h3>
-                    <p>אנחנו מטפלים מול העירייה ושולחים לכם את האישור ישירות למייל.</p>
+                    <p>אנחנו מטפלים מול העירייה, והאישור זמין לכם להורדה באזור המעקב.</p>
                 </div>
             </div>
         </div>
@@ -1567,8 +1572,8 @@
                             <h3>ההזמנה התקבלה!</h3>
                             <p>תודה שבחרתם בנו. ההזמנה שלכם קיבלה מספר סידורי:</p>
                             <div class="order-number" id="orderNum">-</div>
-                            <p id="successMsg">בקרוב נשלח לכם דוא"ל עם עדכוני ההתקדמות.</p>
-                            <p>ניתן לעקוב אחר ההזמנה בעמוד <a href="/dashboard" style="color: var(--primary); text-decoration: underline;">מעקב הזמנה</a>.</p>
+                            <p id="successMsg">את מצב ההזמנה אפשר לראות בכל עת באזור המעקב.</p>
+                            <p>שמרו את מספר ההזמנה. בעמוד <a href="/dashboard" style="color: var(--primary); text-decoration: underline;">מעקב הזמנה</a> נכנסים איתו ועם מספר הטלפון.</p>
                             <div class="success-buttons">
                                 <a href="#" onclick="showPage('home')" class="btn btn-primary">לדף הבית</a>
                                 <a href="/dashboard" class="btn btn-secondary">לעמוד המעקב</a>
@@ -1690,7 +1695,7 @@
         <div class="footer-brand">
             <h3>📋 אישורטאבו</h3>
             <p>
-                שירות אוטומטי להוצאת אישור עירייה לטאבו.
+                שירות מקוון להוצאת אישור עירייה לטאבו.
                 <br>מבית DML עורכי דין.
                 <br>כל הזכויות שמורות © 2026
             </p>
@@ -1703,8 +1708,9 @@
         </div>
         <div class="footer-links">
             <h4>צרו קשר</h4>
-            <a href="mailto:drorm4@gmail.com">drorm4@gmail.com</a>
-            <a href="tel:+972000000000">טלפון: 0XX-XXXXXXX</a>
+            <a href="mailto:Dror@Manor.Law">Dror@Manor.Law</a>
+            <a href="tel:+972547773789">טלפון: 054-777-3789</a>
+            <a href="https://wa.me/972547773789" target="_blank" rel="noopener">וואטסאפ: 054-777-3789</a>
             <a href="#">תנאי שימוש</a>
             <a href="#">מדיניות פרטיות</a>
         </div>
@@ -2233,6 +2239,7 @@ function startPaymentCheck() {
 function onOrderPendingPayment() {
     document.getElementById('paymentContainer').style.display = 'none';
     document.getElementById('orderNum').textContent = currentOrderId;
+    document.querySelectorAll('#step-success a[href^="/dashboard"]').forEach(a => { a.href = '/dashboard?order=' + encodeURIComponent(currentOrderId); });
     const msg = document.getElementById('successMsg');
     if (msg) msg.textContent = 'ייפוי הכוח נחתם וההזמנה נקלטה. קישור לתשלום מאובטח על סך 199 ₪ (כולל מע"מ) יישלח אליכם בהקדם, והטיפול יחל עם קבלת התשלום.';
     document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));

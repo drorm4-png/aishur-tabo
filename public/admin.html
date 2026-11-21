@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>אישורטאבו — פאנל ניהול</title>
+    <title>אישורטאבו - פאנל ניהול</title>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -626,7 +626,21 @@
                 height: 250px;
             }
         }
-    </style>
+    
+        /* Mobile: orders as cards */
+        @media (max-width: 700px) {
+            #ordersContainer table, #ordersContainer tbody, #ordersContainer tr, #ordersContainer td { display: block; width: 100%; }
+            #ordersContainer thead { display: none; }
+            #ordersContainer tbody > tr:not([id^="expanded-"]) { border: 1px solid var(--border, #e5e7eb); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+            #ordersContainer tbody > tr:not([id^="expanded-"]) td { border: 0; padding: 4px 0; text-align: right; }
+            #ordersContainer tr[id^="expanded-"] td { padding: 0; border: 0; }
+            #ordersContainer .details-grid { grid-template-columns: 1fr 1fr; }
+            #ordersContainer .actions-group .btn { flex: 1 1 100%; text-align: center; }
+            #municipalitiesContainer { overflow-x: auto; }
+            .header-controls { flex-wrap: wrap; }
+            .header-controls > * { flex: 1 1 100%; }
+        }
+</style>
 </head>
 <body>
 
@@ -648,7 +662,7 @@
     <div class="header-inner">
         <div class="logo">
             <div class="logo-icon">📋</div>
-            <span>אישורטאבו — פאנל ניהול</span>
+            <span>אישורטאבו - פאנל ניהול</span>
         </div>
         <div class="header-actions">
             <span id="adminUser" style="font-size: 14px;"></span>

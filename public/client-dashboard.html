@@ -932,6 +932,12 @@
         el.classList.add('show');
     }
 
+    // Prefill order number from the confirmation link
+    try {
+        const pre = new URLSearchParams(location.search).get('order');
+        if (pre && /^ORD-[\w-]+$/.test(pre)) document.getElementById('orderId').value = pre;
+    } catch (e) { /* ignore */ }
+
     // Allow Enter key to search
     document.getElementById('orderId')?.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') handleLookup();
