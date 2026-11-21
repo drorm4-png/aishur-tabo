@@ -1282,7 +1282,7 @@
                                 <input type="text" id="muniSearch" class="muni-search-input" placeholder="חיפוש עירייה..." onfocus="showMuniDropdown()" oninput="filterMunicipalities()">
                                 <div id="muniDropdown"></div>
                             </div>
-                            <div id="selectedMuni" class="show">
+                            <div id="selectedMuni">
                                 <div>
                                     <div id="selMuniName">-</div>
                                     <div id="selMuniDetails">-</div>
@@ -1952,15 +1952,18 @@ async function filterMunicipalities() {
     // Debounce API call
     municipalitySearchTimeout = setTimeout(async () => {
         try {
-            const results = await apiCall(`/api/municipalities?search=${encodeURIComponent(query)}`, { showLoading: false });
-            
-            if (!results || results.length === 0) {
+            const resp = await apiCall(`/api/municipalities?search=${encodeURIComponent(query)}`, { showLoading: false });
+            const results = Array.isArray(resp) ? resp : ((resp && resp.data) || []);
+            lastMuniResults = results.slice(0, 10);
+
+            if (results.length === 0) {
                 dropdown.innerHTML = '<div style="padding:12px 16px; color:var(--text-secondary); font-size:14px;">לא נמצאו תוצאות</div>';
             } else {
-                dropdown.innerHTML = results.slice(0, 10).map(m => `
-                    <div class="muni-option" onclick="selectMuni('${m.name}', ${JSON.stringify(m).replace(/'/g, '&#39;')})">
-                        <span>${m.name}</span>
-                        <span class="muni-type">${m.method || 'טיפול רגיל'}</span>
+                const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                dropdown.innerHTML = lastMuniResults.map((m, i) => `
+                    <div class="muni-option" onclick="selectMuniByIndex(${i})">
+                        <span>${esc(m.name)}</span>
+                        <span class="muni-type">${esc(m.method || 'טיפול רגיל')}</span>
                     </div>
                 `).join('');
             }
@@ -1983,6 +1986,12 @@ function showMuniDropdown() {
     if (document.getElementById('muniSearch').value) {
         filterMunicipalities();
     }
+}
+
+let lastMuniResults = [];
+function selectMuniByIndex(i) {
+    const m = lastMuniResults[i];
+    if (m) selectMuni(m.name, m);
 }
 
 function selectMuni(name, muniObj) {
