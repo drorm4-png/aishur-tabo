@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>אישורטאבו — פאנל ניהול</title>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --primary: #1a56db;
@@ -667,7 +666,7 @@
             <div class="stat-card">
                 <div class="stat-label">הזמנות כוללות</div>
                 <div class="stat-value" id="statTotal">0</div>
-                <div class="stat-change">בחודש זה</div>
+                <div class="stat-change">מאז ההשקה</div>
             </div>
             <div class="stat-card warning">
                 <div class="stat-label">הזמנות ביום זה</div>
@@ -675,14 +674,14 @@
                 <div class="stat-change">מעודכן בזמן אמת</div>
             </div>
             <div class="stat-card accent">
-                <div class="stat-label">הכנסות חודשיות</div>
+                <div class="stat-label">הכנסות (הזמנות ששולמו)</div>
                 <div class="stat-value" id="statRevenue">₪0</div>
-                <div class="stat-change">בחודש זה</div>
+                <div class="stat-change">כולל מע"מ</div>
             </div>
             <div class="stat-card">
-                <div class="stat-label">שיעור הצלחה</div>
-                <div class="stat-value" id="statSuccess">0%</div>
-                <div class="stat-change">הזמנות שהושלמו</div>
+                <div class="stat-label">ממתינות לתשלום</div>
+                <div class="stat-value" id="statSuccess">0</div>
+                <div class="stat-change">יש לשלוח קישור תשלום</div>
             </div>
         </div>
 
@@ -691,7 +690,7 @@
             <div class="section-header">
                 <h3>📦 הזמנות</h3>
                 <div class="header-controls">
-                    <input type="text" id="searchOrders" class="filter-input" placeholder="חפש לפי שם / טלפון...">
+                    <input type="text" id="searchOrders" class="filter-input" placeholder="חיפוש לפי שם, טלפון או מספר הזמנה...">
                     <select id="filterStatus" class="filter-select">
                         <option value="">כל הסטטוסים</option>
                         <option value="new">חדש</option>
@@ -704,7 +703,7 @@
                     <select id="filterPayment" class="filter-select">
                         <option value="">כל הזמנות</option>
                         <option value="pending">ממתינות לתשלום</option>
-                        <option value="paid">שולמו</option>
+                        <option value="completed">שולמו</option>
                     </select>
                     <button class="btn btn-small" onclick="loadOrders()">🔄 רענן</button>
                 </div>
@@ -720,30 +719,13 @@
         <!-- MUNICIPALITIES TABLE SECTION -->
         <div class="section-box">
             <div class="section-header">
-                <h3>🏘️ עיריות</h3>
+                <h3>🏘️ רשויות</h3>
                 <button class="btn btn-small" onclick="loadMunicipalities()">🔄 רענן</button>
             </div>
             <div class="section-content" id="municipalitiesContainer">
                 <div class="empty-state">
                     <div class="empty-state-icon">📭</div>
                     <p>אין עיריות להצגה</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- REVENUE CHART SECTION -->
-        <div class="section-box">
-            <div class="section-header">
-                <h3>💰 הכנסות</h3>
-                <select id="chartPeriod" class="filter-select" onchange="loadRevenue()">
-                    <option value="daily">יומי</option>
-                    <option value="weekly">שבועי</option>
-                    <option value="monthly">חודשי</option>
-                </select>
-            </div>
-            <div class="section-content">
-                <div class="chart-container">
-                    <canvas id="revenueChart"></canvas>
                 </div>
             </div>
         </div>
@@ -767,8 +749,11 @@
     // ===== STATE & CONFIG =====
     let currentAction = null;
     let currentOrderId = null;
-    let revenueChart = null;
     let isAuthenticated = false;
+    let ordersCache = [];
+
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const TX_TYPES = { sale: 'מכירה', gift: 'מתנה', inheritance: 'ירושה', divorce: 'גירושין', other: 'אחר' };
 
     // ===== AUTHENTICATION =====
     function handleAdminLogin() {
@@ -777,15 +762,11 @@
             showLoginError('הכנס סיסמה');
             return;
         }
-
-        // Store in sessionStorage for API calls
-        sessionStorage.setItem('adminPassword', password);
-
-        // Try to load stats to verify auth
         fetch('/api/admin/stats', { headers: { 'x-admin-password': password } })
             .then(r => r.json())
             .then(data => {
                 if (data.success) {
+                    sessionStorage.setItem('adminPassword', password);
                     isAuthenticated = true;
                     document.getElementById('loginModal').classList.add('hidden');
                     document.getElementById('adminContent').style.display = 'block';
@@ -795,8 +776,12 @@
                     showLoginError('סיסמה שגויה');
                 }
             })
-            .catch(e => showLoginError('שגיאת חיבור'));
+            .catch(() => showLoginError('שגיאת חיבור'));
     }
+
+    document.getElementById('adminPassword')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleAdminLogin();
+    });
 
     function showLoginError(msg) {
         const err = document.getElementById('loginError');
@@ -829,74 +814,66 @@
         loadStats();
         loadOrders();
         loadMunicipalities();
-        loadRevenue();
     }
 
     function loadStats() {
         fetchAdmin('/api/admin/stats')
             .then(r => r.json())
             .then(data => {
-                if (data.success) {
-                    const stats = data.data;
-                    document.getElementById('statTotal').textContent = stats.total;
-                    document.getElementById('statToday').textContent = getTodayCount(stats);
-                    document.getElementById('statRevenue').textContent = '₪' + (stats.total * 300); // Mock revenue
-                    const success = stats.completed / (stats.total || 1);
-                    document.getElementById('statSuccess').textContent = Math.round(success * 100) + '%';
-                }
+                if (!data.success) return;
+                const s = data.data;
+                document.getElementById('statTotal').textContent = s.total || 0;
+                document.getElementById('statToday').textContent = s.today || 0;
+                document.getElementById('statRevenue').textContent = '₪' + (s.revenue || 0).toLocaleString('he-IL');
+                document.getElementById('statSuccess').textContent = s.paymentPending || 0;
             })
             .catch(e => console.error('Error loading stats:', e));
-    }
-
-    function getTodayCount(stats) {
-        // Mock: in real app, count today's orders from orders list
-        return Math.floor(stats.total * 0.15);
     }
 
     function loadOrders() {
         const status = document.getElementById('filterStatus').value;
         const payment = document.getElementById('filterPayment').value;
-        const search = document.getElementById('searchOrders').value;
-
-        let url = '/api/admin/orders';
         const params = new URLSearchParams();
         if (status) params.append('status', status);
         if (payment) params.append('paymentStatus', payment);
-        if (url.includes('?')) url += '&';
-        else url += '?';
-        url += params.toString();
 
-        fetchAdmin(url)
+        fetchAdmin('/api/admin/orders?' + params.toString())
             .then(r => r.json())
             .then(data => {
-                if (data.success) {
-                    let orders = data.data || [];
-
-                    // Client-side search filter
-                    if (search) {
-                        orders = orders.filter(o =>
-                            o.sellerName.includes(search) ||
-                            o.phone.includes(search) ||
-                            o.email.includes(search)
-                        );
-                    }
-
-                    renderOrdersTable(orders);
-                }
+                if (!data.success) return;
+                ordersCache = data.data || [];
+                applySearch();
             })
             .catch(e => console.error('Error loading orders:', e));
     }
 
+    function applySearch() {
+        const q = (document.getElementById('searchOrders').value || '').trim();
+        const list = !q ? ordersCache : ordersCache.filter(o =>
+            [o.id, o.sellerName, o.buyerName, o.phone, o.email, o.propertyAddress, o.municipality]
+                .some(v => String(v || '').includes(q)));
+        renderOrdersTable(list);
+    }
+
+    function fmtDate(iso) {
+        if (!iso) return '-';
+        const d = new Date(iso);
+        if (isNaN(d)) return '-';
+        return d.toLocaleDateString('he-IL') + ' ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function detail(label, value) {
+        return `<div class="detail-item"><div class="detail-label">${esc(label)}</div><div class="detail-value">${esc(value || '-')}</div></div>`;
+    }
+
     function renderOrdersTable(orders) {
         const container = document.getElementById('ordersContainer');
-
         if (orders.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
                     <div class="empty-state-icon">📭</div>
                     <p>אין הזמנות להצגה</p>
-                </div>
-            `;
+                </div>`;
             return;
         }
 
@@ -904,77 +881,58 @@
             <table>
                 <thead>
                     <tr>
-                        <th>מזהה הזמנה</th>
-                        <th>שם לקוח</th>
-                        <th>עירייה</th>
+                        <th>מספר הזמנה</th>
+                        <th>מייפה הכוח</th>
+                        <th>רשות</th>
                         <th>סטטוס</th>
                         <th>תשלום</th>
                         <th>תאריך</th>
                         <th>פעולות</th>
                     </tr>
                 </thead>
-                <tbody>
-        `;
+                <tbody>`;
 
-        orders.forEach(order => {
-            const date = new Date(order.createdAt).toLocaleDateString('he-IL');
-            const statusBadge = getStatusBadge(order.status);
-            const paymentBadge = getPaymentBadge(order.paymentStatus);
-
+        orders.forEach(o => {
+            const docs = (o.documents || []).map(d =>
+                `<a class="btn btn-small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(d.label)}</a>`).join(' ');
             html += `
                 <tr>
-                    <td style="font-weight: 600; color: var(--primary);">${order.id}</td>
-                    <td>${order.sellerName}</td>
-                    <td>${order.municipality}</td>
-                    <td>${statusBadge}</td>
-                    <td>${paymentBadge}</td>
-                    <td>${date}</td>
-                    <td>
-                        <button class="btn btn-small" onclick="expandRow('${order.id}')">📋 פרטים</button>
-                    </td>
+                    <td style="font-weight: 600; color: var(--primary);">${esc(o.id)}</td>
+                    <td>${esc(o.sellerName)}</td>
+                    <td>${esc(o.municipality)}</td>
+                    <td>${getStatusBadge(o.status)}</td>
+                    <td>${getPaymentBadge(o.paymentStatus)}</td>
+                    <td>${esc(fmtDate(o.createdAt))}</td>
+                    <td><button class="btn btn-small" onclick="expandRow('${esc(o.id)}')">📋 פרטים</button></td>
                 </tr>
-                <tr id="expanded-${order.id}" style="display: none;">
+                <tr id="expanded-${esc(o.id)}" style="display: none;">
                     <td colspan="7">
                         <div class="expanded-content">
                             <div class="details-grid">
-                                <div class="detail-item">
-                                    <div class="detail-label">מוכר</div>
-                                    <div class="detail-value">${order.sellerName}</div>
-                                </div>
-                                <div class="detail-item">
-                                    <div class="detail-label">קונה</div>
-                                    <div class="detail-value">${order.buyerName}</div>
-                                </div>
-                                <div class="detail-item">
-                                    <div class="detail-label">טלפון</div>
-                                    <div class="detail-value">${order.phone}</div>
-                                </div>
-                                <div class="detail-item">
-                                    <div class="detail-label">אימייל</div>
-                                    <div class="detail-value">${order.email}</div>
-                                </div>
-                                <div class="detail-item">
-                                    <div class="detail-label">כתובת נכס</div>
-                                    <div class="detail-value">${order.propertyAddress}</div>
-                                </div>
-                                <div class="detail-item">
-                                    <div class="detail-label">חלקה / גוש</div>
-                                    <div class="detail-value">${order.block} / ${order.parcel}</div>
-                                </div>
+                                ${detail('מייפה הכוח', o.sellerName)}
+                                ${detail('ת.ז. מייפה הכוח', o.sellerId)}
+                                ${detail('צד שני לעסקה', o.buyerName)}
+                                ${detail('ת.ז. צד שני', o.buyerId)}
+                                ${detail('טלפון', o.phone)}
+                                ${detail('דוא"ל', o.email)}
+                                ${detail('כתובת הנכס', o.propertyAddress)}
+                                ${detail('גוש / חלקה', `${o.block} / ${o.parcel}`)}
+                                ${detail('סוג עסקה', TX_TYPES[o.transactionType] || o.transactionType)}
+                                ${detail('סכום', `₪${o.amount} כולל מע"מ`)}
+                                ${detail('נחתם', fmtDate(o.signedAt))}
+                                ${detail('הערות', o.notes)}
                             </div>
-                            <div class="actions-group">
-                                <button class="btn btn-small" onclick="openModal('updateStatus', '${order.id}')">🔄 עדכן סטטוס</button>
-                                ${order.status === 'new' || order.status === 'failed' ? `
-                                    <button class="btn btn-small btn-success" onclick="openModal('retry', '${order.id}')">🔁 נסה שוב</button>
-                                ` : ''}
-                                ${order.paymentStatus === 'paid' ? `
-                                    <button class="btn btn-small btn-danger" onclick="openModal('refund', '${order.id}')">💰 החזר כספי</button>
-                                ` : ''}
+                            <div class="detail-label" style="margin-top:16px;">מסמכים</div>
+                            <div class="actions-group" style="flex-wrap:wrap;">${docs || '<span style="color:var(--text-secondary)">אין מסמכים</span>'}</div>
+                            <div class="detail-label" style="margin-top:16px;">פעולות</div>
+                            <div class="actions-group" style="flex-wrap:wrap;">
+                                ${o.paymentStatus !== 'paid' ? `<button class="btn btn-small btn-success" onclick="openModal('markPaid', '${esc(o.id)}')">💳 סמן כשולם</button>` : ''}
+                                <button class="btn btn-small" onclick="openModal('updateStatus', '${esc(o.id)}')">🔄 עדכן סטטוס</button>
+                                <button class="btn btn-small" onclick="openModal('approval', '${esc(o.id)}')">📤 העלה אישור עירייה ללקוח</button>
                             </div>
                         </div>
                     </td>
-                </tr>
-            `;
+                </tr>`;
         });
 
         html += `</tbody></table>`;
@@ -983,16 +941,12 @@
 
     function expandRow(orderId) {
         const row = document.getElementById('expanded-' + orderId);
+        if (!row) return;
         const isVisible = row.style.display !== 'none';
-
-        // Close all other rows
-        document.querySelectorAll('[id^="expanded-"]').forEach(r => r.style.display = 'none');
-        document.querySelectorAll('tr[id^="expanded-"]').forEach(r => r.classList.remove('expanded'));
-
+        document.querySelectorAll('tr[id^="expanded-"]').forEach(r => { r.style.display = 'none'; r.classList.remove('expanded'); });
         if (!isVisible) {
             row.style.display = 'table-row';
             row.classList.add('expanded');
-            row.previousElementSibling.classList.add('expanded');
         }
     }
 
@@ -1000,13 +954,15 @@
         const badgeMap = {
             'new': { text: 'חדש', class: 'new' },
             'paid': { text: 'שולם', class: 'paid' },
-            'processing': { text: 'בעיבוד', class: 'processing' },
-            'submitted': { text: 'הוגש', class: 'submitted' },
+            'processing': { text: 'בטיפול', class: 'processing' },
+            'submitted': { text: 'הוגש לרשות', class: 'submitted' },
             'completed': { text: 'הושלם', class: 'completed' },
-            'rejected': { text: 'נדחה', class: 'failed' }
+            'rejected': { text: 'נדחה', class: 'failed' },
+            'failed': { text: 'נכשל', class: 'failed' },
+            'cancelled': { text: 'בוטל', class: 'failed' }
         };
         const badge = badgeMap[status] || { text: status, class: 'new' };
-        return `<span class="badge ${badge.class}">${badge.text}</span>`;
+        return `<span class="badge ${badge.class}">${esc(badge.text)}</span>`;
     }
 
     function getPaymentBadge(status) {
@@ -1015,114 +971,31 @@
             'paid': { text: '✓ שולם', class: 'completed' }
         };
         const badge = badgeMap[status] || { text: status, class: 'new' };
-        return `<span class="badge ${badge.class}">${badge.text}</span>`;
+        return `<span class="badge ${badge.class}">${esc(badge.text)}</span>`;
     }
 
     function loadMunicipalities() {
         fetch('/api/municipalities')
             .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    renderMunicipalitiesTable(data.data || []);
-                }
-            })
+            .then(data => { if (data.success) renderMunicipalitiesTable(data.data || []); })
             .catch(e => console.error('Error loading municipalities:', e));
     }
 
     function renderMunicipalitiesTable(municipalities) {
         const container = document.getElementById('municipalitiesContainer');
-
         if (municipalities.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <div class="empty-state-icon">📭</div>
-                    <p>אין עיריות להצגה</p>
-                </div>
-            `;
+            container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><p>אין רשויות להצגה</p></div>`;
             return;
         }
-
-        let html = `
-            <table>
-                <thead>
-                    <tr>
-                        <th>שם עירייה</th>
-                        <th>סוג הגשה</th>
-                        <th>שיעור הצלחה</th>
-                        <th>מספר הזמנות</th>
-                    </tr>
-                </thead>
-                <tbody>
-        `;
-
+        const types = { portal: 'פורטל מקוון', email: 'דוא"ל', mast: 'מערכת מסט', physical: 'הגשה פיזית' };
+        const counts = {};
+        ordersCache.forEach(o => { counts[o.municipality] = (counts[o.municipality] || 0) + 1; });
+        let html = `<table><thead><tr><th>רשות</th><th>אופן הגשה</th><th>זמן טיפול משוער (ימים)</th><th>הזמנות</th></tr></thead><tbody>`;
         municipalities.forEach(m => {
-            html += `
-                <tr>
-                    <td style="font-weight: 600;">${m.name}</td>
-                    <td>${m.submissionType}</td>
-                    <td>${m.successRate || '0'}%</td>
-                    <td>${Math.floor(Math.random() * 50) + 1}</td>
-                </tr>
-            `;
+            html += `<tr><td style="font-weight: 600;">${esc(m.name)}</td><td>${esc(types[m.submissionType] || m.submissionType)}</td><td>${esc(m.estimatedDays || '-')}</td><td>${counts[m.name] || 0}</td></tr>`;
         });
-
         html += `</tbody></table>`;
         container.innerHTML = html;
-    }
-
-    function loadRevenue() {
-        const period = document.getElementById('chartPeriod').value;
-
-        // Mock revenue data
-        const data = {
-            daily: {
-                labels: ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'],
-                datasets: [{
-                    label: 'הכנסות',
-                    data: [2100, 2400, 1900, 2500, 2300, 2200, 2800],
-                    backgroundColor: 'rgba(26, 86, 219, 0.8)'
-                }]
-            },
-            weekly: {
-                labels: ['שבוע 1', 'שבוע 2', 'שבוע 3', 'שבוע 4'],
-                datasets: [{
-                    label: 'הכנסות',
-                    data: [14700, 16200, 15400, 16100],
-                    backgroundColor: 'rgba(26, 86, 219, 0.8)'
-                }]
-            },
-            monthly: {
-                labels: ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני'],
-                datasets: [{
-                    label: 'הכנסות',
-                    data: [61000, 68000, 59000, 71000, 63000, 72000],
-                    backgroundColor: 'rgba(26, 86, 219, 0.8)'
-                }]
-            }
-        };
-
-        const chartData = data[period] || data.daily;
-
-        if (revenueChart) {
-            revenueChart.data = chartData;
-            revenueChart.update();
-        } else {
-            const ctx = document.getElementById('revenueChart').getContext('2d');
-            revenueChart = new Chart(ctx, {
-                type: 'bar',
-                data: chartData,
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: { beginAtZero: true, ticks: { callback: v => '₪' + v } }
-                    },
-                    plugins: {
-                        legend: { display: false }
-                    }
-                }
-            });
-        }
     }
 
     // ===== MODALS & ACTIONS =====
@@ -1134,40 +1007,33 @@
         const body = document.getElementById('actionModalBody');
 
         if (action === 'updateStatus') {
-            title.textContent = 'עדכן סטטוס הזמנה';
+            title.textContent = 'עדכון סטטוס הזמנה';
             body.innerHTML = `
                 <div class="form-group">
                     <label>סטטוס חדש</label>
                     <select id="newStatus">
                         <option value="new">חדש</option>
                         <option value="paid">שולם</option>
-                        <option value="processing">בעיבוד</option>
-                        <option value="submitted">הוגש</option>
+                        <option value="processing">בטיפול</option>
+                        <option value="submitted">הוגש לרשות</option>
                         <option value="completed">הושלם</option>
                         <option value="rejected">נדחה</option>
+                        <option value="cancelled">בוטל</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label>הערות</label>
-                    <textarea id="orderNotes" placeholder="הוסף הערות..."></textarea>
-                </div>
-            `;
-        } else if (action === 'retry') {
-            title.textContent = 'נסה להגיש שוב';
+                    <textarea id="orderNotes" placeholder="הערה פנימית..."></textarea>
+                </div>`;
+        } else if (action === 'markPaid') {
+            title.textContent = 'סימון כשולם';
+            body.innerHTML = `<p style="color: var(--text-secondary); margin-bottom: 16px;">לאשר שהלקוח שילם עבור הזמנה ${esc(orderId)}?</p>`;
+        } else if (action === 'approval') {
+            title.textContent = 'העלאת אישור עירייה ללקוח';
             body.innerHTML = `
-                <p style="color: var(--text-secondary); margin-bottom: 16px;">
-                    זה יהנסה להגיש את ההזמנה שוב לעירייה.
-                </p>
-            `;
-        } else if (action === 'refund') {
-            title.textContent = 'החזר כספי';
-            body.innerHTML = `
-                <p style="color: var(--text-secondary); margin-bottom: 16px;">
-                    זה יחזיר את התשלום ללקוח. פעולה זו אינה ניתנת לביטול.
-                </p>
-            `;
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">קובץ PDF בלבד. אחרי ההעלאה ההזמנה תסומן כהושלמה והלקוח יוכל להוריד את האישור מעמוד המעקב.</p>
+                <input type="file" id="approvalFile" accept="application/pdf,.pdf">`;
         }
-
         modal.classList.add('active');
     }
 
@@ -1177,68 +1043,65 @@
         currentOrderId = null;
     }
 
+    function afterAction(data, okMsg) {
+        if (data && data.success) {
+            closeModal();
+            loadOrders();
+            loadStats();
+            alert(okMsg);
+        } else {
+            alert('שגיאה: ' + ((data && (data.error || data.message)) || 'לא ידועה'));
+        }
+    }
+
     function submitAction() {
         if (!currentOrderId) return;
+        const id = encodeURIComponent(currentOrderId);
 
         if (currentAction === 'updateStatus') {
             const status = document.getElementById('newStatus').value;
             const notes = document.getElementById('orderNotes').value;
-
-            fetchAdmin(`/api/orders/${currentOrderId}/status`, {
+            fetchAdmin(`/api/orders/${id}/status`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status, notes })
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    closeModal();
-                    loadOrders();
-                    alert('סטטוס עודכן בהצלחה');
-                }
-            })
-            .catch(e => alert('שגיאה: ' + e.message));
-        } else if (currentAction === 'retry') {
-            fetchAdmin(`/api/admin/orders/${currentOrderId}/retry`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' }
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    closeModal();
-                    loadOrders();
-                    alert('הגשה שוב בתהליך');
-                }
-            })
-            .catch(e => alert('שגיאה: ' + e.message));
-        } else if (currentAction === 'refund') {
-            fetchAdmin(`/api/admin/orders/${currentOrderId}/refund`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' }
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    closeModal();
-                    loadOrders();
-                    alert('החזר כספי בעיבוד');
-                }
-            })
-            .catch(e => alert('שגיאה: ' + e.message));
+            }).then(r => r.json()).then(d => afterAction(d, 'הסטטוס עודכן')).catch(e => alert('שגיאה: ' + e.message));
+        } else if (currentAction === 'markPaid') {
+            fetchAdmin(`/api/admin/orders/${id}/mark-paid`, { method: 'POST' })
+                .then(r => r.json()).then(d => afterAction(d, 'ההזמנה סומנה כשולמה')).catch(e => alert('שגיאה: ' + e.message));
+        } else if (currentAction === 'approval') {
+            const f = document.getElementById('approvalFile').files[0];
+            if (!f) { alert('יש לבחור קובץ PDF'); return; }
+            const fd = new FormData();
+            fd.append('file', f);
+            fetchAdmin(`/api/admin/orders/${id}/approval`, { method: 'POST', body: fd })
+                .then(r => r.json()).then(d => afterAction(d, 'האישור הועלה והלקוח יכול להוריד אותו')).catch(e => alert('שגיאה: ' + e.message));
         }
     }
 
     // ===== FILTER LISTENERS =====
     document.getElementById('filterStatus')?.addEventListener('change', loadOrders);
     document.getElementById('filterPayment')?.addEventListener('change', loadOrders);
-    document.getElementById('searchOrders')?.addEventListener('input', loadOrders);
+    document.getElementById('searchOrders')?.addEventListener('input', applySearch);
 
     // ===== INIT =====
     window.addEventListener('click', (e) => {
         const modal = document.getElementById('actionModal');
         if (e.target === modal) closeModal();
     });
+
+    // Stay logged in for this browser tab
+    if (getAdminPassword()) {
+        fetchAdmin('/api/admin/stats').then(r => r.json()).then(d => {
+            if (d.success) {
+                isAuthenticated = true;
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('adminContent').style.display = 'block';
+                document.getElementById('adminUser').textContent = '👤 מנהל מחובר';
+                loadDashboard();
+            }
+        }).catch(() => {});
+    }
 </script>
 
 </body>

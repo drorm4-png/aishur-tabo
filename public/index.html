@@ -1205,7 +1205,7 @@
         <nav id="mainNav">
             <a href="#" onclick="showPage('home')" class="active">ראשי</a>
             <a href="#" onclick="showPage('order')">הזמנה חדשה</a>
-            <a href="#" onclick="showPage('status')">מעקב הזמנה</a>
+            <a href="/dashboard">מעקב הזמנה</a>
             <a href="/admin" class="nav-cta">ניהול</a>
         </nav>
         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
@@ -1568,10 +1568,10 @@
                             <p>תודה שבחרתם בנו. ההזמנה שלכם קיבלה מספר סידורי:</p>
                             <div class="order-number" id="orderNum">-</div>
                             <p id="successMsg">בקרוב נשלח לכם דוא"ל עם עדכוני ההתקדמות.</p>
-                            <p>ניתן לעקוב אחר ההזמנה בעמוד <a href="#" onclick="showPage('status')" style="color: var(--primary); text-decoration: underline;">מעקב הזמנה</a>.</p>
+                            <p>ניתן לעקוב אחר ההזמנה בעמוד <a href="/dashboard" style="color: var(--primary); text-decoration: underline;">מעקב הזמנה</a>.</p>
                             <div class="success-buttons">
                                 <a href="#" onclick="showPage('home')" class="btn btn-primary">לדף הבית</a>
-                                <a href="#" onclick="showPage('status')" class="btn btn-secondary">לעמוד המעקב</a>
+                                <a href="/dashboard" class="btn btn-secondary">לעמוד המעקב</a>
                             </div>
                         </div>
                     </div>
@@ -1699,7 +1699,7 @@
             <h4>קישורים</h4>
             <a href="#" onclick="showPage('home')">ראשי</a>
             <a href="#" onclick="showPage('order')">הזמנה חדשה</a>
-            <a href="#" onclick="showPage('status')">מעקב הזמנה</a>
+            <a href="/dashboard">מעקב הזמנה</a>
         </div>
         <div class="footer-links">
             <h4>צרו קשר</h4>
@@ -2054,7 +2054,7 @@ async function handleFile(type, input) {
             
             // Store file info locally
             uploadedFiles[type].push(file);
-            uploadedFilePaths[type].push(result.filePath || result.url);
+            uploadedFilePaths[type].push((result.data && result.data.url) || result.filePath || result.url);
 
             // Display uploaded file with progress
             const el = document.createElement('div');

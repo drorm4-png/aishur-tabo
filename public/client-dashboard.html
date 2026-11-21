@@ -423,6 +423,8 @@
         }
 
         .document-btn {
+            display: inline-block;
+            text-decoration: none;
             background: var(--primary);
             color: white;
             border: none;
@@ -791,7 +793,10 @@
             lookupBtn.innerHTML = '🔍 חפש הזמנה';
 
             if (data.success && data.data) {
-                displayOrderStatus(data.data);
+                const o = data.data;
+                if (o.paymentStatus === 'completed') o.paymentStatus = 'paid';
+                displayOrderStatus(o);
+                loadDocuments(o.id, phone, email);
             } else {
                 showError('ההזמנה לא נמצאה. בדוק את הפרטים ונסה שוב.', errorEl);
             }
@@ -817,7 +822,7 @@
         document.getElementById('detailAddress').textContent = order.propertyAddress;
         document.getElementById('detailMunicipality').textContent = order.municipality;
         document.getElementById('detailBlock').textContent = `${order.block} / ${order.parcel}`;
-        document.getElementById('detailTransaction').textContent = order.transactionType;
+        document.getElementById('detailTransaction').textContent = ({ sale: 'מכירה', gift: 'מתנה', inheritance: 'ירושה', divorce: 'גירושין', other: 'אחר' })[order.transactionType] || order.transactionType || '-';
         document.getElementById('detailSeller').textContent = order.sellerName;
         document.getElementById('detailBuyer').textContent = order.buyerName;
         document.getElementById('detailPhone').textContent = order.phone;
@@ -830,8 +835,9 @@
     function renderTimeline(order) {
         const container = document.getElementById('statusTimeline');
         const currentStep = statusMap[order.status] || 'received';
-        const createdDate = new Date(order.createdAt).toLocaleDateString('he-IL');
-        const updatedDate = new Date(order.updatedAt).toLocaleDateString('he-IL');
+        const toDate = (v) => { const d = new Date(String(v || '').replace(' ', 'T') + (String(v || '').includes('Z') ? '' : 'Z')); return isNaN(d) ? '' : d.toLocaleDateString('he-IL'); };
+        const createdDate = toDate(order.createdAt);
+        const updatedDate = toDate(order.updatedAt || order.createdAt);
 
         let html = '';
 
@@ -863,13 +869,54 @@
         const descriptions = {
             'received': '<p>ההזמנה שלך התקבלה בהצלחה במערכת</p>',
             'payment': order.paymentStatus === 'paid'
-                ? '<p>התשלום אושר וזכויות לחשבונך</p>'
+                ? '<p>התשלום התקבל, תודה</p>'
                 : '<p>ממתין לביצוע התשלום</p>',
             'signed': '<p>ייפוי הכוח חתום על ידיך</p>',
             'submitted': '<p>המסמכים הוגשו לעירייה</p>',
             'approved': '<p>אישור העירייה התקבל! 🎉</p>'
         };
         return descriptions[stepId] || '';
+    }
+
+    function loadDocuments(orderId, phone, email) {
+        const grid = document.getElementById('documentsGrid');
+        const qs = new URLSearchParams();
+        if (phone) qs.append('phone', phone);
+        if (email) qs.append('email', email);
+        fetch(`/api/client/order/${encodeURIComponent(orderId)}/documents?` + qs.toString())
+            .then(r => r.json())
+            .then(data => {
+                const docs = (data.success && data.data && data.data.documents) || [];
+                const byId = {};
+                docs.forEach(d => { byId[d.id] = d; });
+                const card = (icon, name, d) => {
+                    const el = document.createElement('div');
+                    el.className = 'document-card';
+                    el.innerHTML = '<div class="document-icon"></div><div class="document-name"></div><div class="document-status">PDF</div>';
+                    el.querySelector('.document-icon').textContent = icon;
+                    el.querySelector('.document-name').textContent = name;
+                    if (d && d.available) {
+                        const a = document.createElement('a');
+                        a.className = 'document-btn';
+                        a.href = d.downloadUrl;
+                        a.target = '_blank';
+                        a.rel = 'noopener';
+                        a.textContent = '⬇ הורדה';
+                        el.appendChild(a);
+                    } else {
+                        const b = document.createElement('button');
+                        b.className = 'document-btn empty-btn';
+                        b.disabled = true;
+                        b.textContent = 'אינו זמין עדיין';
+                        el.appendChild(b);
+                    }
+                    return el;
+                };
+                grid.innerHTML = '';
+                grid.appendChild(card('📋', 'ייפוי כוח חתום', byId.poa));
+                grid.appendChild(card('✅', 'אישור עירייה', byId.approval));
+            })
+            .catch(err => console.error('Error loading documents:', err));
     }
 
     function goBack() {

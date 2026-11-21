@@ -99,6 +99,56 @@ function publicOrderView(order) {
   };
 }
 
+
+// Admin view of an order: camelCase fields + signed links to every document
+function adminOrderView(o) {
+  if (!o) return null;
+  const link = (filename) => `/api/uploads/${encodeURIComponent(filename)}?t=${fileToken(filename)}`;
+  const docs = [];
+  const labels = { contract: 'חוזה', id: 'תעודת זהות', arnona: 'ארנונה' };
+  const files = o.documents || {};
+  if (files && typeof files === 'object' && !Array.isArray(files)) {
+    for (const [type, list] of Object.entries(files)) {
+      (Array.isArray(list) ? list : []).forEach((u, i) => {
+        const filename = path.basename(String(u || '').split('?')[0]);
+        if (filename && fs.existsSync(path.join(__dirname, 'uploads', filename))) {
+          docs.push({ label: (labels[type] || type) + (list.length > 1 ? ` ${i + 1}` : ''), url: link(filename) });
+        }
+      });
+    }
+  }
+  const apprName = `approval-${o.id}.pdf`;
+  if (fs.existsSync(path.join(__dirname, 'uploads', apprName))) {
+    docs.push({ label: 'אישור עירייה (נשלח ללקוח)', url: link(apprName) });
+  }
+  const poaName = `poa-${o.id}.pdf`;
+  if (fs.existsSync(path.join(__dirname, 'uploads', poaName))) {
+    docs.unshift({ label: 'ייפוי כוח חתום', url: link(poaName) });
+  }
+  const paid = o.payment_status === 'completed' || o.payment_status === 'paid';
+  return {
+    id: o.id,
+    sellerName: o.seller_name || o.client_name || '',
+    sellerId: o.seller_id || o.client_id_number || '',
+    buyerName: o.buyer_name || '',
+    buyerId: o.buyer_id || '',
+    phone: o.client_phone || '',
+    email: o.client_email || '',
+    propertyAddress: o.property_address || '',
+    municipality: o.municipality_code || '',
+    block: o.block_number || '',
+    parcel: o.parcel_number || '',
+    transactionType: o.transaction_type || '',
+    status: o.status,
+    paymentStatus: paid ? 'paid' : (o.payment_status || 'pending'),
+    amount: o.total_amount || SERVICE_PRICE,
+    notes: o.notes || '',
+    createdAt: o.created_at ? String(o.created_at).replace(' ', 'T') + (String(o.created_at).includes('Z') ? '' : 'Z') : null,
+    signedAt: o.signed_at || null,
+    documents: docs
+  };
+}
+
 // Create required directories
 const requiredDirs = [
   path.join(__dirname, 'uploads'),
@@ -1088,6 +1138,12 @@ app.get('/api/admin/stats', (req, res) => {
     }
 
     const stats = db.getOrderStats();
+    const recent = db.getRecentOrders(5000);
+    const today = new Date().toISOString().slice(0, 10);
+    stats.today = recent.filter(o => String(o.created_at || '').slice(0, 10) === today).length;
+    const paidOrders = recent.filter(o => o.payment_status === 'completed' || o.payment_status === 'paid');
+    stats.paidCount = paidOrders.length;
+    stats.revenue = paidOrders.reduce((sum, o) => sum + (Number(o.total_amount) || SERVICE_PRICE), 0);
 
     res.json({
       success: true,
@@ -1131,7 +1187,7 @@ app.get('/api/admin/orders', (req, res) => {
 
     res.json({
       success: true,
-      data: orders,
+      data: orders.map(adminOrderView),
       count: orders.length
     });
   } catch (err) {
@@ -1140,6 +1196,57 @@ app.get('/api/admin/orders', (req, res) => {
       success: false,
       error: 'Failed to fetch orders'
     });
+  }
+});
+
+/**
+ * POST /api/admin/orders/:id/approval
+ * Office uploads the municipality approval (PDF); the client can then download it
+ */
+app.post('/api/admin/orders/:id/approval', (req, res, next) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  next();
+}, upload.single('file'), (req, res) => {
+  try {
+    const order = db.getOrderById(req.params.id);
+    if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
+    if (!req.file) return res.status(400).json({ success: false, error: 'No file uploaded' });
+    const isPdf = /pdf$/i.test(req.file.mimetype) || /\.pdf$/i.test(req.file.originalname || '');
+    if (!isPdf) {
+      try { fs.unlinkSync(req.file.path); } catch (e) { /* ignore */ }
+      return res.status(400).json({ success: false, error: 'יש להעלות קובץ PDF' });
+    }
+    const target = path.join(__dirname, 'uploads', `approval-${order.id}.pdf`);
+    fs.renameSync(req.file.path, target);
+    db.updateOrderStatus(order.id, 'completed');
+    db.logAudit(order.id, 'approval_uploaded', { originalName: req.file.originalname, size: req.file.size });
+    notifyOffice(`אישורטאבו: אישור הועלה להזמנה ${order.id}`, `האישור הועלה והלקוח יכול להוריד אותו מעמוד המעקב.`);
+    res.json({ success: true, data: adminOrderView(db.getOrderById(order.id)) });
+  } catch (err) {
+    console.error('Error uploading approval:', err);
+    res.status(500).json({ success: false, error: 'Failed to upload approval' });
+  }
+});
+
+/**
+ * POST /api/admin/orders/:id/mark-paid
+ * Manual payment flow: the office confirms the client paid
+ */
+app.post('/api/admin/orders/:id/mark-paid', (req, res) => {
+  try {
+    if (!isAdmin(req)) {
+      return res.status(403).json({ success: false, error: 'Admin access required' });
+    }
+    const order = db.getOrderById(req.params.id);
+    if (!order) {
+      return res.status(404).json({ success: false, error: 'Order not found' });
+    }
+    db.updateOrder(order.id, { payment_status: 'completed', status: order.status === 'new' ? 'paid' : order.status });
+    db.logAudit(order.id, 'payment_marked_paid', { via: 'admin', amount: order.total_amount || SERVICE_PRICE });
+    res.json({ success: true, data: adminOrderView(db.getOrderById(order.id)) });
+  } catch (err) {
+    console.error('Error marking order paid:', err);
+    res.status(500).json({ success: false, error: 'Failed to mark order as paid' });
   }
 });
 

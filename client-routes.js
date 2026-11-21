@@ -40,8 +40,9 @@ router.post('/lookup', (req, res) => {
     }
 
     // Verify ownership (phone or email match)
-    const phoneMatch = phone && order.client_phone.includes(phone.replace(/\D/g, ''));
-    const emailMatch = email && order.client_email.toLowerCase() === email.toLowerCase();
+    const normPhone = (v) => String(v || '').replace(/\D/g, '').replace(/^972/, '0');
+    const phoneMatch = phone && normPhone(phone).length >= 9 && normPhone(order.client_phone) === normPhone(phone);
+    const emailMatch = email && String(order.client_email || '').toLowerCase() === String(email).trim().toLowerCase();
 
     if (!phoneMatch && !emailMatch) {
       return res.status(403).json({
@@ -108,8 +109,9 @@ router.get('/order/:id/documents', (req, res) => {
     }
 
     // Verify ownership
-    const phoneMatch = phone && order.client_phone.includes(phone.replace(/\D/g, ''));
-    const emailMatch = email && order.client_email.toLowerCase() === email.toLowerCase();
+    const normPhone = (v) => String(v || '').replace(/\D/g, '').replace(/^972/, '0');
+    const phoneMatch = phone && normPhone(phone).length >= 9 && normPhone(order.client_phone) === normPhone(phone);
+    const emailMatch = email && String(order.client_email || '').toLowerCase() === String(email).trim().toLowerCase();
 
     if (!phoneMatch && !emailMatch) {
       return res.status(403).json({
@@ -122,7 +124,7 @@ router.get('/order/:id/documents', (req, res) => {
     const documents = [];
 
     // POA is available after paid status
-    if (order.payment_status === 'completed' || order.status !== 'new') {
+    {
       const poaFileName = `poa-${order.id}.pdf`;
       const poaPath = path.join(__dirname, 'uploads', poaFileName);
 
@@ -200,8 +202,9 @@ router.post('/order/:id/feedback', (req, res) => {
     }
 
     // Verify ownership
-    const phoneMatch = phone && order.client_phone.includes(phone.replace(/\D/g, ''));
-    const emailMatch = email && order.client_email.toLowerCase() === email.toLowerCase();
+    const normPhone = (v) => String(v || '').replace(/\D/g, '').replace(/^972/, '0');
+    const phoneMatch = phone && normPhone(phone).length >= 9 && normPhone(order.client_phone) === normPhone(phone);
+    const emailMatch = email && String(order.client_email || '').toLowerCase() === String(email).trim().toLowerCase();
 
     if (!phoneMatch && !emailMatch) {
       return res.status(403).json({
