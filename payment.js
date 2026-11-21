@@ -12,8 +12,8 @@ const querystring = require('querystring');
 const CONFIG = {
   PROVIDER: process.env.PAYMENT_PROVIDER || 'tranzila',
   TEST_MODE: process.env.PAYMENT_TEST_MODE === 'true',
-  SERVICE_FEE: parseInt(process.env.SERVICE_FEE || '350'), // Default 350 ILS
-  VAT_RATE: 0.17, // 17% VAT (מע"מ)
+  SERVICE_FEE: parseInt(process.env.SERVICE_FEE || '199'), // Final price, VAT included (ILS)
+  VAT_RATE: 0.18, // 18% VAT (מע"מ) since 1.1.2025
   CURRENCY: 'ILS',
   CURRENCY_CODE: 1, // 1 = ILS in Tranzila
 
@@ -47,31 +47,17 @@ function maskCardNumber(cardNumber) {
  * @param {boolean} includeVAT - Whether to include VAT in calculation
  * @returns {object} { subtotal, serviceFee, subtotalWithFee, vat, total }
  */
-function calculateTotal(municipalFee = 0, includeVAT = true) {
-  const subtotal = municipalFee;
-  const serviceFee = CONFIG.SERVICE_FEE;
-  const subtotalWithFee = subtotal + serviceFee;
-
-  if (includeVAT) {
-    const vat = Math.round(subtotalWithFee * CONFIG.VAT_RATE);
-    const total = subtotalWithFee + vat;
-
-    return {
-      subtotal,
-      serviceFee,
-      subtotalWithFee,
-      vat,
-      total,
-      currency: CONFIG.CURRENCY
-    };
-  }
-
+function calculateTotal() {
+  // The service price is final and already includes VAT
+  const total = CONFIG.SERVICE_FEE;
+  const beforeVat = Math.round((total / (1 + CONFIG.VAT_RATE)) * 100) / 100;
+  const vat = Math.round((total - beforeVat) * 100) / 100;
   return {
-    subtotal,
-    serviceFee,
-    subtotalWithFee,
-    vat: 0,
-    total: subtotalWithFee,
+    subtotal: 0,
+    serviceFee: beforeVat,
+    subtotalWithFee: beforeVat,
+    vat,
+    total,
     currency: CONFIG.CURRENCY
   };
 }
@@ -336,6 +322,25 @@ async function processPayment(paymentData) {
   }
 
   console.log(`[PAYMENT] Processing payment for order ${paymentData.orderId} via ${CONFIG.PROVIDER} (card: ${maskCardNumber(paymentData.cardNumber)})`);
+
+  // Test mode: simulate a successful charge without contacting the gateway
+  if (CONFIG.TEST_MODE) {
+    const validation = validatePaymentData(paymentData);
+    if (!validation.valid) {
+      return { success: false, error: validation.errors.join(', ') };
+    }
+    const transactionId = `TEST-${Date.now()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
+    console.log(`[PAYMENT] TEST MODE — simulating approved payment for order ${paymentData.orderId} (${transactionId})`);
+    return {
+      success: true,
+      testMode: true,
+      gateway: CONFIG.PROVIDER || 'tranzila',
+      transactionId,
+      authCode: '0000000',
+      amount: paymentData.amount,
+      currency: CONFIG.CURRENCY
+    };
+  }
 
   let result;
 

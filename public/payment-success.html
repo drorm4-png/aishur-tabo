@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תשלום הושלם - אישורטאבו</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        .success-container {
+            background: white;
+            border-radius: 16px;
+            padding: 48px 32px;
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            color: #059669;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        .order-id {
+            background: #e8eefb;
+            color: #1a56db;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 16px 0;
+            direction: ltr;
+        }
+        .note {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1>התשלום הושלם בהצלחה!</h1>
+        <p>ההזמנה שלכם נקלטה במערכת ותטופל בהקדם.</p>
+        <div class="order-id" id="orderId">—</div>
+        <p>שלחנו אישור למייל שלכם.<br>תוכלו לעקוב אחרי סטטוס ההזמנה באתר.</p>
+        <p class="note">ניתן לסגור חלון זה.</p>
+    </div>
+    <script>
+        // Extract order ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get('order');
+        if (orderId) {
+            document.getElementById('orderId').textContent = orderId;
+        }
+        // Notify parent window (if in iframe)
+        if (window.parent !== window) {
+            window.parent.postMessage({ status: 'success', orderId: orderId }, '*');
+        }
+    </script>
+</body>
+</html>

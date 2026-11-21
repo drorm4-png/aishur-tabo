@@ -37,6 +37,67 @@ const { logger, requestLogger, errorLoggingMiddleware } = require('./logger');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
+const IS_PROD = NODE_ENV === 'production';
+const crypto = require('crypto');
+const { fileToken, verifyFileToken } = require('./file-token');
+
+// Final price charged to the client, VAT included (ILS)
+const SERVICE_PRICE = parseInt(process.env.SERVICE_FEE || '199', 10);
+// Payment mode: 'manual' (payment link sent by the office) | 'tranzila' | 'cardcom'
+const PAYMENT_MODE = (process.env.PAYMENT_PROVIDER || 'manual').toLowerCase();
+
+// Refuse to start in production with unsafe settings
+if (IS_PROD) {
+  const problems = [];
+  if (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 12) problems.push('ADMIN_PASSWORD must be set (12+ characters)');
+  if (process.env.PAYMENT_TEST_MODE === 'true') problems.push('PAYMENT_TEST_MODE must not be true in production');
+  if (!process.env.BASE_URL || !/^https:\/\//.test(process.env.BASE_URL)) problems.push('BASE_URL must be the public https address of the site');
+  if (problems.length) {
+    console.error('Refusing to start in production:\n - ' + problems.join('\n - '));
+    process.exit(1);
+  }
+}
+
+/**
+ * E-mail the office (non-blocking helper). Silent no-op until SMTP is configured.
+ */
+async function notifyOffice(subject, text) {
+  try {
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.ADMIN_EMAIL) return;
+    if (process.env.SMTP_USER === 'test@test.com') return;
+    const nodemailer = require('nodemailer');
+    const port = parseInt(process.env.SMTP_PORT || '587', 10);
+    const transport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.gmail.com',
+      port,
+      secure: port === 465,
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+    });
+    await transport.sendMail({
+      from: process.env.SENDER_EMAIL || process.env.SMTP_USER,
+      to: process.env.ADMIN_EMAIL,
+      subject,
+      text
+    });
+  } catch (e) {
+    console.error('notifyOffice failed:', e.message);
+  }
+}
+
+/**
+ * What an anonymous visitor may see about an order (status tracking only, no personal data)
+ */
+function publicOrderView(order) {
+  if (!order) return null;
+  const paid = order.payment_status === 'completed' || order.payment_status === 'paid';
+  return {
+    id: order.id,
+    status: order.status,
+    payment_status: order.payment_status,
+    paymentStatus: paid ? 'paid' : order.payment_status,
+    created_at: order.created_at
+  };
+}
 
 // Create required directories
 const requiredDirs = [
@@ -59,12 +120,29 @@ app.use(requestLogger());
 app.use(monitoring.monitoringMiddleware());
 
 // Security middleware
-app.use(helmet());
-app.use(cors());
+app.set('trust proxy', 1); // behind the hosting provider's HTTPS proxy
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+      scriptSrcAttr: ["'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+      imgSrc: ["'self'", 'data:', 'blob:'],
+      connectSrc: ["'self'"],
+      frameSrc: ["'self'"].concat((process.env.PAYMENT_FRAME_ORIGINS || 'https://direct.tranzila.com https://secure.cardcom.solutions').split(/\s+/).filter(Boolean)),
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      formAction: ["'self'"]
+    }
+  }
+}));
+app.use(cors({ origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(x => x.trim()) : false }));
 
 // Body parser middleware
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+app.use(express.json({ limit: '5mb' }));
+app.use(express.urlencoded({ limit: '5mb', extended: true }));
 
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
@@ -184,8 +262,12 @@ function validateOrderData(data) {
  * Check admin authorization
  */
 function isAdmin(req) {
-  const adminPassword = req.headers['x-admin-password'] || req.query.adminPassword;
-  return adminPassword === process.env.ADMIN_PASSWORD;
+  const expected = process.env.ADMIN_PASSWORD;
+  const given = req.headers['x-admin-password'] || req.query.adminPassword;
+  if (!expected || !given || typeof given !== 'string') return false;
+  const a = crypto.createHash('sha256').update(given).digest();
+  const b = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
 }
 
 // ============ API Endpoints ============
@@ -290,8 +372,24 @@ app.post('/api/orders', async (req, res) => {
       });
     }
 
+    // A signed power of attorney is a precondition for opening an order
+    const sig = req.body.signatureData;
+    if (req.body.termsAccepted !== true || typeof sig !== 'string' ||
+        !/^data:image\/png;base64,/.test(sig) || sig.length < 1500 || sig.length > 1500000) {
+      return res.status(400).json({
+        success: false,
+        error: 'Signature required',
+        message: 'יש לאשר את תנאי השימוש ולחתום על ייפוי הכוח לפני פתיחת ההזמנה'
+      });
+    }
+    const signedAt = new Date().toISOString();
+    const cleanPhone = String(req.body.phone || '').replace(/\D/g, '');
+
     // Verify municipality exists (accept ID or name)
     let municipality = getMunicipalityById(req.body.municipality);
+    if (!municipality && /^\d+$/.test(String(req.body.municipality))) {
+      municipality = getMunicipalityById(Number(req.body.municipality));
+    }
     if (!municipality) {
       // Try searching by name
       const found = searchMunicipalities(req.body.municipality);
@@ -310,23 +408,23 @@ app.post('/api/orders', async (req, res) => {
       id: orderId,
       client_name: req.body.sellerName,
       client_email: req.body.email,
-      client_phone: req.body.phone,
+      client_phone: cleanPhone,
       client_id_number: req.body.sellerId,
       property_address: req.body.propertyAddress,
       parcel_number: req.body.parcel,
       block_number: req.body.block,
-      municipality_code: req.body.municipality,
+      municipality_code: municipality.name || String(req.body.municipality),
       status: 'new',
       payment_status: 'pending',
-      notes: req.body.notes || '',
+      notes: [req.body.sellerAddress ? `כתובת מייפה הכוח: ${String(req.body.sellerAddress).slice(0, 200)}` : '', req.body.notes || ''].filter(Boolean).join(' | '),
       seller_name: req.body.sellerName,
       seller_id: req.body.sellerId,
       buyer_name: req.body.buyerName,
       buyer_id: req.body.buyerId,
       transaction_type: req.body.transactionType,
-      signature_data: req.body.signatureData || null,
-      terms_accepted: req.body.termsAccepted || false,
-      signed_at: req.body.signedAt || null,
+      signature_data: sig,
+      terms_accepted: true,
+      signed_at: signedAt,
       documents: req.body.files || []
     });
 
@@ -335,22 +433,32 @@ app.post('/api/orders', async (req, res) => {
       client_email: req.body.email,
       municipality: req.body.municipality
     });
+    // Evidence trail for the electronic signature
+    db.logAudit(orderId, 'poa_signed', {
+      signedAt,
+      ip: req.ip,
+      userAgent: req.headers['user-agent'] || '',
+      signatureSha256: crypto.createHash('sha256').update(sig).digest('hex')
+    });
+    try { db.updateOrder(orderId, { total_amount: SERVICE_PRICE }); } catch (e) { /* column may not exist on old DBs */ }
 
     // Generate POA PDF automatically (with digital signature if available)
     try {
       const poaPath = path.join(__dirname, 'uploads', `poa-${orderId}.pdf`);
       await generatePOAToFile({
+        orderId,
+        sellerAddress: String(req.body.sellerAddress || '').slice(0, 200),
+        municipality: municipality.name || req.body.municipality,
         sellerName: req.body.sellerName,
         sellerId: req.body.sellerId,
         buyerName: req.body.buyerName,
         buyerId: req.body.buyerId,
-        municipality: req.body.municipality,
         block: req.body.block,
         parcel: req.body.parcel,
         propertyAddress: req.body.propertyAddress,
         transactionType: req.body.transactionType,
-        signatureData: req.body.signatureData,
-        signedAt: req.body.signedAt
+        signatureData: sig,
+        signedAt
       }, poaPath);
       console.log(`POA generated for order ${orderId}: ${poaPath}`);
     } catch (poaErr) {
@@ -370,10 +478,15 @@ app.post('/api/orders', async (req, res) => {
       // Non-blocking: order still created even if pipeline start fails
     }
 
+    notifyOffice(
+      `אישורטאבו: הזמנה חדשה ${orderId}`,
+      `התקבלה הזמנה חדשה וייפוי כוח חתום.\n\nמספר הזמנה: ${orderId}\nלקוח: ${req.body.sellerName}\nטלפון: ${cleanPhone}\nדוא"ל: ${req.body.email}\nרשות: ${municipality.name || req.body.municipality}\nנכס: ${req.body.propertyAddress} (גוש ${req.body.block} חלקה ${req.body.parcel})\nסכום: ${SERVICE_PRICE} ש"ח כולל מע"מ\nמצב תשלום: ממתין\n\nלניהול: ${(process.env.BASE_URL || '')}/admin`
+    );
+
     res.status(201).json({
       success: true,
       message: 'Order created successfully',
-      data: newOrder
+      data: { id: newOrder.id, status: newOrder.status, payment_status: newOrder.payment_status, amount: SERVICE_PRICE }
     });
   } catch (err) {
     console.error('Error creating order:', err);
@@ -400,7 +513,7 @@ app.get('/api/orders/:id', (req, res) => {
       });
     }
 
-    res.json({ success: true, data: order });
+    res.json({ success: true, data: isAdmin(req) ? order : publicOrderView(order) });
   } catch (err) {
     console.error('Error fetching order:', err);
     res.status(500).json({ success: false, error: 'Failed to fetch order' });
@@ -417,7 +530,12 @@ app.get('/api/orders', (req, res) => {
 
     if (phone) {
       // Search by phone
-      const filtered = db.getOrdersByPhone(phone);
+      const digits = String(phone).replace(/\D/g, '');
+      if (digits.length < 9) {
+        return res.status(400).json({ success: false, error: 'Full phone number required', message: 'יש להזין מספר טלפון מלא' });
+      }
+      const found = db.getOrdersByPhone(digits);
+      const filtered = isAdmin(req) ? found : found.map(publicOrderView);
       return res.json({
         success: true,
         data: filtered,
@@ -548,12 +666,32 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
  */
 app.post('/api/payment/receipt', async (req, res) => {
   try {
-    const { orderId, amount, customerName, customerEmail, customerPhone, subtotal, serviceFee, vat } = req.body;
+    let { orderId, amount, customerName, customerEmail, customerPhone, subtotal, serviceFee, vat } = req.body;
 
-    if (!orderId || !amount) {
+    if (!orderId) {
       return res.status(400).json({
         success: false,
-        error: 'orderId and amount are required'
+        error: 'orderId is required'
+      });
+    }
+
+    // Fill missing details from the order and its payment record
+    const order = db.getOrderById(orderId);
+    if (order) {
+      customerName = customerName || order.client_name;
+      customerEmail = customerEmail || order.client_email;
+      customerPhone = customerPhone || order.client_phone;
+      if (!amount) {
+        const payments = db.getPaymentsByOrderId(orderId) || [];
+        const paid = payments.find(p => p.status === 'completed');
+        amount = paid ? paid.amount : order.total_amount;
+      }
+    }
+
+    if (!amount) {
+      return res.status(400).json({
+        success: false,
+        error: 'amount is required (no completed payment found for this order)'
       });
     }
 
@@ -600,6 +738,10 @@ app.get('/api/uploads/:filename', (req, res) => {
       });
     }
 
+    if (!isAdmin(req) && !verifyFileToken(filename, req.query.t)) {
+      return res.status(403).json({ success: false, error: 'Access denied' });
+    }
+
     const filepath = path.join(__dirname, 'uploads', filename);
 
     if (!fs.existsSync(filepath)) {
@@ -627,6 +769,9 @@ app.get('/api/uploads/:filename', (req, res) => {
  */
 app.post('/api/poa/generate', (req, res) => {
   try {
+    if (!isAdmin(req)) {
+      return res.status(403).json({ success: false, error: 'Admin access required' });
+    }
     const { orderId } = req.body;
 
     if (!orderId) {
@@ -646,9 +791,25 @@ app.post('/api/poa/generate', (req, res) => {
       });
     }
 
-    // Generate POA
+    // Generate POA (map DB snake_case row to POA generator fields)
     const poaPath = path.join(__dirname, 'uploads', `POA-${orderId}.pdf`);
-    generatePOAToFile(order, poaPath);
+    generatePOAToFile({
+      orderId: order.id,
+      sellerName: order.seller_name || order.client_name,
+      sellerId: order.seller_id || order.client_id_number,
+      buyerName: order.buyer_name,
+      buyerId: order.buyer_id,
+      municipality: order.municipality_code,
+      block: order.block_number,
+      parcel: order.parcel_number,
+      propertyAddress: order.property_address,
+      phone: order.client_phone,
+      email: order.client_email,
+      signatureData: order.signature_data,
+      signedAt: order.signed_at
+    }, poaPath).catch(err => {
+      console.error('POA generation failed for order', orderId, err.message);
+    });
 
     const downloadUrl = `${process.env.BASE_URL || 'http://localhost:' + PORT}/api/uploads/POA-${orderId}.pdf`;
 
@@ -670,6 +831,38 @@ app.post('/api/poa/generate', (req, res) => {
   }
 });
 
+/**
+ * POST /api/poa/received
+ * Mark a signed POA as received (manual/admin flow) and resume the pipeline
+ */
+app.post('/api/poa/received', (req, res) => {
+  try {
+    if (!isAdmin(req)) {
+      return res.status(403).json({ success: false, error: 'Admin access required' });
+    }
+    const { orderId } = req.body;
+    if (!orderId) {
+      return res.status(400).json({ success: false, error: 'orderId is required' });
+    }
+    const order = db.getOrderById(orderId);
+    if (!order) {
+      return res.status(404).json({ success: false, error: 'Order not found' });
+    }
+    const success = markPOAAsReceived(orderId);
+    db.logAudit(orderId, 'poa_received', { via: 'manual' });
+
+    // Resume pipeline (submission step)
+    if (success) {
+      startPipeline(orderId).catch(err => {
+        console.error('Pipeline start error after POA received:', orderId, err);
+      });
+    }
+    res.json({ success, message: 'POA marked as received' });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 // ============ Payment Endpoints ============
 
 /**
@@ -679,7 +872,8 @@ app.post('/api/poa/generate', (req, res) => {
  */
 app.post('/api/payment/create-page', async (req, res) => {
   try {
-    const { orderId, amount, customerEmail, customerName, customerPhone } = req.body;
+    const { orderId, customerEmail, customerName, customerPhone } = req.body;
+    const amount = SERVICE_PRICE; // never trust an amount sent by the browser
 
     if (!orderId || !amount) {
       return res.status(400).json({
@@ -695,6 +889,12 @@ app.post('/api/payment/create-page', async (req, res) => {
         success: false,
         error: 'Order not found'
       });
+    }
+
+    // No online gateway connected yet: the office sends a secure payment link
+    if (PAYMENT_MODE === 'manual' || PAYMENT_MODE === 'none') {
+      db.logAudit(orderId, 'payment_link_pending', { amount });
+      return res.json({ success: true, data: { mode: 'manual', amount } });
     }
 
     // Build webhook URL for Tranzila to notify us on payment
@@ -735,79 +935,9 @@ app.post('/api/payment/create-page', async (req, res) => {
  * POST /api/payment/process
  * Process payment directly (legacy - for server-side processing if needed)
  */
-app.post('/api/payment/process', async (req, res) => {
-  try {
-    const { orderId, amount, cardNumber, expiry, cvv, customerName, customerEmail, customerPhone } = req.body;
-
-    if (!orderId || !amount) {
-      return res.status(400).json({
-        success: false,
-        error: 'orderId and amount are required'
-      });
-    }
-
-    // Use the payment module for real processing
-    const result = await processPayment({
-      amount,
-      currency: 'ILS',
-      cardNumber,
-      expiry,
-      cvv,
-      orderId,
-      description: `אישור עירייה לטאבו - הזמנה ${orderId}`,
-      customerName,
-      customerEmail,
-      customerPhone
-    });
-
-    if (result.success) {
-      // Update order payment status
-      const paymentId = `PAY-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-      db.createPayment({
-        id: paymentId,
-        order_id: orderId,
-        amount,
-        currency: 'ILS',
-        provider: result.gateway || 'tranzila',
-        transaction_id: result.transactionId,
-        status: 'completed',
-        payment_data: result
-      });
-
-      db.updateOrder(orderId, {
-        payment_status: 'completed',
-        status: 'paid',
-        transaction_id: result.transactionId
-      });
-
-      db.logAudit(orderId, 'payment_completed', {
-        transactionId: result.transactionId,
-        amount,
-        gateway: result.gateway
-      });
-    }
-
-    console.log(`Payment for order ${orderId}: ${result.success ? 'SUCCESS' : 'FAILED'}`);
-
-    res.json({
-      success: result.success,
-      message: result.success ? 'Payment processed successfully' : 'Payment failed',
-      data: {
-        orderId,
-        amount,
-        status: result.success ? 'approved' : 'failed',
-        transactionId: result.transactionId,
-        authCode: result.authCode,
-        error: result.error
-      }
-    });
-  } catch (err) {
-    console.error('Error processing payment:', err);
-    res.status(500).json({
-      success: false,
-      error: 'Failed to process payment'
-    });
-  }
+app.post('/api/payment/process', (req, res) => {
+  // Card details are never handled by this server (PCI). Payments go through a hosted payment page only.
+  res.status(410).json({ success: false, error: 'Direct card processing is disabled' });
 });
 
 /**
@@ -817,7 +947,14 @@ app.post('/api/payment/process', async (req, res) => {
  */
 app.post('/api/payment/webhook/tranzila', express.urlencoded({ extended: true }), (req, res) => {
   try {
-    console.log('[PAYMENT WEBHOOK] Tranzila notification received:', JSON.stringify(req.body));
+    if (PAYMENT_MODE !== 'tranzila') {
+      return res.status(404).send('Not found');
+    }
+    console.log('[PAYMENT WEBHOOK] Tranzila notification received for order:', req.body && req.body.order_id);
+    if (Number(req.body.sum) !== SERVICE_PRICE) {
+      console.warn('[PAYMENT WEBHOOK] Amount mismatch, ignoring:', req.body.sum);
+      return res.send('OK');
+    }
 
     const webhookResult = handlePaymentWebhook(req.body, req.headers, 'tranzila');
 
@@ -854,6 +991,11 @@ app.post('/api/payment/webhook/tranzila', express.urlencoded({ extended: true })
         });
 
         console.log(`[PAYMENT] Payment confirmed for order ${orderId} (transaction: ${transactionId})`);
+
+        // Resume processing pipeline now that payment is confirmed
+        startPipeline(orderId).catch(err => {
+          console.error('Pipeline start error after webhook payment:', orderId, err);
+        });
       } else {
         console.warn(`[PAYMENT] Order not found for webhook: ${orderId}`);
       }
@@ -875,6 +1017,9 @@ app.post('/api/payment/webhook/tranzila', express.urlencoded({ extended: true })
  */
 app.post('/api/payment/webhook', (req, res) => {
   try {
+    if (PAYMENT_MODE === 'manual' || PAYMENT_MODE === 'none') {
+      return res.status(404).json({ success: false, error: 'Not found' });
+    }
     const webhookResult = handlePaymentWebhook(req.body, req.headers);
     if (!webhookResult.verified) {
       console.warn('Payment webhook signature verification failed');
@@ -912,6 +1057,11 @@ app.post('/api/payment/webhook', (req, res) => {
         });
 
         console.log(`Payment confirmed for order ${orderId}`);
+
+        // Resume processing pipeline now that payment is confirmed
+        startPipeline(orderId).catch(err => {
+          console.error('Pipeline start error after webhook payment:', orderId, err);
+        });
       }
     }
 

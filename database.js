@@ -174,6 +174,31 @@ function createTables() {
   db.run(`CREATE INDEX IF NOT EXISTS idx_audit_log_order_id ON audit_log(order_id)`);
   db.run(`CREATE INDEX IF NOT EXISTS idx_audit_log_action ON audit_log(action)`);
 
+  // Migration: add pipeline/POA tracking columns to orders if missing
+  const pipelineColumns = {
+    poa_path: 'TEXT',
+    poa_generated_at: 'TEXT',
+    poa_received_at: 'TEXT',
+    submitted_at: 'TEXT',
+    completed_at: 'TEXT',
+    failed_at: 'TEXT',
+    failure_reason: 'TEXT',
+    municipality_response: 'TEXT',
+    total_amount: 'REAL'
+  };
+  const existingCols = [];
+  const colStmt = db.prepare(`PRAGMA table_info(orders)`);
+  while (colStmt.step()) {
+    existingCols.push(colStmt.getAsObject().name);
+  }
+  colStmt.free();
+  for (const [col, type] of Object.entries(pipelineColumns)) {
+    if (!existingCols.includes(col)) {
+      db.run(`ALTER TABLE orders ADD COLUMN ${col} ${type}`);
+      console.log(`[DATABASE] Migration: added orders.${col}`);
+    }
+  }
+
   saveDatabase();
   console.log('[DATABASE] All tables created successfully');
 }

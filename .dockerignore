@@ -1,0 +1,10 @@
+node_modules
+uploads
+data
+logs
+backups
+_to_delete
+.git
+.env
+*.backup
+tests

@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const db = require('./database');
+const { fileToken } = require('./file-token');
 
 const router = express.Router();
 
@@ -130,7 +131,7 @@ router.get('/order/:id/documents', (req, res) => {
         name: 'ייפוי כוח',
         type: 'PDF',
         available: fs.existsSync(poaPath),
-        downloadUrl: `/api/uploads/${poaFileName}`,
+        downloadUrl: `/api/uploads/${poaFileName}?t=${fileToken(poaFileName)}`,
         createdAt: order.created_at
       });
     }
@@ -145,7 +146,7 @@ router.get('/order/:id/documents', (req, res) => {
         name: 'אישור עירייה',
         type: 'PDF',
         available: fs.existsSync(certPath),
-        downloadUrl: `/api/uploads/${certFileName}`,
+        downloadUrl: `/api/uploads/${certFileName}?t=${fileToken(certFileName)}`,
         createdAt: order.updated_at
       });
     }
@@ -172,7 +173,7 @@ router.get('/order/:id/documents', (req, res) => {
  */
 router.post('/order/:id/feedback', (req, res) => {
   try {
-    const { orderId } = req.params;
+    const { id: orderId } = req.params;
     const { phone, email, feedback } = req.body;
 
     if (!phone && !email) {
@@ -189,8 +190,7 @@ router.post('/order/:id/feedback', (req, res) => {
       });
     }
 
-    const orders = loadOrders();
-    const order = orders.find(o => o.id === orderId);
+    const order = db.getOrderById(orderId);
 
     if (!order) {
       return res.status(404).json({
@@ -200,8 +200,8 @@ router.post('/order/:id/feedback', (req, res) => {
     }
 
     // Verify ownership
-    const phoneMatch = phone && order.phone.includes(phone.replace(/\D/g, ''));
-    const emailMatch = email && order.email.toLowerCase() === email.toLowerCase();
+    const phoneMatch = phone && order.client_phone.includes(phone.replace(/\D/g, ''));
+    const emailMatch = email && order.client_email.toLowerCase() === email.toLowerCase();
 
     if (!phoneMatch && !emailMatch) {
       return res.status(403).json({

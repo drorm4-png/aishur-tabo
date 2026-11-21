@@ -40,29 +40,97 @@ const ORDER_STATUSES = {
 const pipelineState = new Map();
 
 /**
- * Load orders from JSON
+ * Orders storage — backed by the SQLite database (database.js).
+ * loadOrders() returns orders mapped to the camelCase field names the
+ * pipeline uses; saveOrders() writes back only orders that changed.
  */
+const db = require('./database');
+
+// camelCase (pipeline) -> snake_case (DB column)
+const FIELD_MAP = {
+  status: 'status',
+  paymentStatus: 'payment_status',
+  transactionId: 'transaction_id',
+  totalAmount: 'total_amount',
+  poaPath: 'poa_path',
+  poaGeneratedAt: 'poa_generated_at',
+  poaReceivedAt: 'poa_received_at',
+  submittedAt: 'submitted_at',
+  completedAt: 'completed_at',
+  failedAt: 'failed_at',
+  failureReason: 'failure_reason',
+  municipalityResponse: 'municipality_response'
+};
+
+function rowToOrder(row) {
+  if (!row) return null;
+  return Object.assign({}, row, {
+    orderId: row.id,
+    sellerName: row.seller_name || row.client_name,
+    sellerId: row.seller_id || row.client_id_number,
+    buyerName: row.buyer_name,
+    buyerId: row.buyer_id,
+    block: row.block_number,
+    parcel: row.parcel_number,
+    propertyAddress: row.property_address,
+    signatureData: row.signature_data,
+    signedAt: row.signed_at,
+    email: row.client_email,
+    phone: row.client_phone,
+    municipality: row.municipality_code,
+    paymentStatus: row.payment_status,
+    transactionId: row.transaction_id,
+    totalAmount: row.total_amount,
+    poaPath: row.poa_path,
+    poaGeneratedAt: row.poa_generated_at,
+    poaReceivedAt: row.poa_received_at,
+    submittedAt: row.submitted_at,
+    completedAt: row.completed_at,
+    failedAt: row.failed_at,
+    failureReason: row.failure_reason,
+    municipalityResponse: row.municipality_response,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  });
+}
+
+// Snapshot of loaded orders, used by saveOrders() to detect changes
+let ordersSnapshot = new Map();
+
 function loadOrders() {
-  const ordersFile = path.join(__dirname, 'data', 'orders.json');
-  if (!fs.existsSync(ordersFile)) {
-    return [];
-  }
   try {
-    const data = fs.readFileSync(ordersFile, 'utf-8');
-    return JSON.parse(data);
+    const rows = db.getRecentOrders(10000) || [];
+    const orders = rows.map(rowToOrder);
+    ordersSnapshot = new Map(
+      orders.map((o) => [o.id, JSON.stringify(o)])
+    );
+    return orders;
   } catch (err) {
     console.error('[PIPELINE] Error loading orders:', err);
     return [];
   }
 }
 
-/**
- * Save orders to JSON
- */
 function saveOrders(orders) {
-  const ordersFile = path.join(__dirname, 'data', 'orders.json');
   try {
-    fs.writeFileSync(ordersFile, JSON.stringify(orders, null, 2));
+    for (const order of orders) {
+      if (!order || !order.id) continue;
+      const before = ordersSnapshot.get(order.id);
+      const after = JSON.stringify(order);
+      if (before === after) continue;
+
+      const updates = {};
+      for (const [camel, column] of Object.entries(FIELD_MAP)) {
+        if (order[camel] !== undefined) {
+          updates[column] =
+            typeof order[camel] === 'object' && order[camel] !== null
+              ? JSON.stringify(order[camel])
+              : order[camel];
+        }
+      }
+      db.updateOrder(order.id, updates);
+      ordersSnapshot.set(order.id, after);
+    }
   } catch (err) {
     console.error('[PIPELINE] Error saving orders:', err);
     throw err;
@@ -163,9 +231,10 @@ async function stepValidatePayment(orderId) {
     }
 
     // Check if payment is complete
-    if (order.paymentStatus !== 'paid') {
+    if (order.paymentStatus !== 'paid' && order.paymentStatus !== 'completed') {
       console.log(`[PIPELINE] Payment not yet confirmed for ${orderId}, waiting...`);
-      return { success: false, error: 'Payment pending', retry: true };
+      // Wait for external event (payment webhook) — do not burn retries/fail
+      return { success: false, error: 'Payment pending', waiting: true };
     }
 
     recordStep(orderId, PIPELINE_STEPS.VALIDATE_PAYMENT, 'completed', {
@@ -240,6 +309,16 @@ async function stepWaitPOASignature(orderId) {
 
     if (!order) {
       throw new Error('Order not found');
+    }
+
+    // The client signs the POA on the website when ordering. Once paid, the file
+    // is handed to the office, which files the request and updates the status.
+    if (order.signatureData) {
+      const idx = orders.findIndex(o => o.id === orderId);
+      orders[idx].status = 'processing';
+      saveOrders(orders);
+      recordStep(orderId, PIPELINE_STEPS.WAIT_POA_SIGNATURE, 'completed', { signedOnSite: true });
+      return { success: false, error: 'Paid and signed - waiting for office handling', retry: false, waiting: true };
     }
 
     // Update status to waiting for signature
@@ -429,7 +508,16 @@ async function startPipeline(orderId) {
   console.log(`[PIPELINE] Starting pipeline for order ${orderId}`);
 
   const state = getPipelineState(orderId);
-  let currentStep = PIPELINE_STEPS.NEW_ORDER;
+
+  // Allow resuming: clear stale failure state and reset retry counter
+  state.retryCount = 0;
+  if (state.status === ORDER_STATUSES.failed) {
+    state.status = ORDER_STATUSES.new;
+    state.lastError = null;
+  }
+
+  // Resume from where the pipeline stopped (e.g. waiting for payment/POA)
+  let currentStep = state.currentStep || PIPELINE_STEPS.NEW_ORDER;
 
   while (currentStep && state.status !== ORDER_STATUSES.completed && state.status !== ORDER_STATUSES.failed) {
     console.log(`[PIPELINE] Executing step: ${currentStep}`);

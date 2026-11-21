@@ -1,0 +1,219 @@
+# אישורטאבו - Nginx Configuration Template
+# Nginx reverse proxy configuration for Ishurtabu application
+# This file is a template - variables in {CURLY_BRACES} are replaced during deployment
+
+# HTTP server block - redirect to HTTPS
+# בלוק שרת HTTP - הפנה ל-HTTPS
+server {
+    listen 80;
+    listen [::]:80;
+    server_name {DOMAIN};
+
+    # Let's Encrypt challenge support / תמיכה בבדיקת Let's Encrypt
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    # Redirect all other traffic to HTTPS
+    # הפנה את כל התנועה האחרת ל-HTTPS
+    location / {
+        return 301 https://$server_name$request_uri;
+    }
+}
+
+# HTTPS server block - main application proxy
+# בלוק שרת HTTPS - proxy ראשי ליישום
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name {DOMAIN};
+
+    # SSL Certificate configuration / הגדרת תעודת SSL
+    # Using Let's Encrypt certificates / שימוש בתעודות Let's Encrypt
+    ssl_certificate /etc/letsencrypt/live/{DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/{DOMAIN}/privkey.pem;
+
+    # Fallback to self-signed if Let's Encrypt not available
+    # Fallback לעצמי חתום אם Let's Encrypt לא זמין
+    # ssl_certificate {CERTS_PATH}/fullchain.pem;
+    # ssl_certificate_key {CERTS_PATH}/privkey.pem;
+
+    # SSL Protocol configuration / הגדרת פרוטוקול SSL
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    # HSTS - HTTP Strict Transport Security
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Security headers / כותרות אבטחה
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header Referrer-Policy "no-referrer-when-downgrade" always;
+    add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline'" always;
+
+    # Logging / רישום
+    access_log /var/log/nginx/{DOMAIN}_access.log combined;
+    error_log /var/log/nginx/{DOMAIN}_error.log warn;
+
+    # Upload size limit / הגבלת גודל העלאה
+    client_max_body_size 50M;
+
+    # Gzip compression / דחיסת Gzip
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1000;
+    gzip_proxied any;
+    gzip_types text/plain text/css text/xml text/javascript application/x-javascript application/xml+rss application/javascript application/json;
+    gzip_disable "MSIE [1-6]\.";
+
+    # Timeouts / זמני קצובה
+    proxy_connect_timeout 60s;
+    proxy_send_timeout 60s;
+    proxy_read_timeout 60s;
+
+    # Root location
+    root {APP_HOME}/public;
+    index index.html;
+
+    # Static files with caching / קבצים סטטיים עם cache
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2|ttf|eot)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # Static assets directory / תיקיית נכסים סטטיים
+    location /public {
+        alias {APP_HOME}/public;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Uploaded files directory / תיקיית קבצים שהועלו
+    location /uploads {
+        alias {APP_HOME}/uploads;
+        expires 7d;
+        add_header Cache-Control "public";
+        limit_except GET HEAD {
+            deny all;
+        }
+    }
+
+    # Health check endpoint / נקודת סיום בדיקת בריאות
+    location /health {
+        access_log off;
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+    }
+
+    # WebSocket support configuration / תמיכה בתקשורת WebSocket
+    location /socket.io {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "Upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 86400;
+    }
+
+    # API endpoints / נקודות קצה של API
+    location /api {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+    }
+
+    # Reverse proxy to Node.js application / פרוקסי הפוך ליישום Node.js
+    location / {
+        # Forward to application / העבר ליישום
+        proxy_pass http://localhost:3000;
+
+        # Protocol version / גרסת פרוטוקול
+        proxy_http_version 1.1;
+
+        # Headers for proxying / כותרות עבור proxying
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $server_name;
+        proxy_set_header X-Forwarded-Port $server_port;
+
+        # Connection upgrade support / תמיכה בשדרוג חיבור
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        # Buffering configuration / הגדרת buffering
+        proxy_buffering on;
+        proxy_buffer_size 4k;
+        proxy_buffers 24 4k;
+        proxy_busy_buffers_size 8k;
+        proxy_max_temp_file_size 2048m;
+        proxy_temp_file_write_size 32k;
+
+        # Timeouts / זמני קצובה
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+
+        # Error handling / טיפול בשגיאות
+        proxy_intercept_errors on;
+    }
+
+    # Deny access to sensitive files / חסום גישה לקבצים רגישים
+    location ~ /\. {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location ~ ~$ {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    # Deny access to common non-public files
+    # חסום גישה לקבצים שאינם ציבוריים
+    location ~ /(config|src|build|scripts|tests)/ {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    # Error pages / דפי שגיאה
+    error_page 502 503 504 /50x.html;
+    location = /50x.html {
+        root /usr/share/nginx/html;
+        internal;
+    }
+}
+
+# Rate limiting and DOS protection / הגבלת קצב והגנה מפני DOS
+# Uncomment to enable / הסר הערה כדי להפעיל
+
+# limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
+# limit_req_zone $binary_remote_addr zone=general_limit:10m rate=30r/s;
+
+# In server block, add:
+# בבלוק השרת, הוסף:
+# location /api {
+#     limit_req zone=api_limit burst=20 nodelay;
+# }
+# location / {
+#     limit_req zone=general_limit burst=50 nodelay;
+# }

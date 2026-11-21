@@ -1206,7 +1206,7 @@
             <a href="#" onclick="showPage('home')" class="active">ראשי</a>
             <a href="#" onclick="showPage('order')">הזמנה חדשה</a>
             <a href="#" onclick="showPage('status')">מעקב הזמנה</a>
-            <a href="#" onclick="showPage('admin')" class="nav-cta">ניהול</a>
+            <a href="/admin" class="nav-cta">ניהול</a>
         </nav>
         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
     </div>
@@ -1218,20 +1218,20 @@
     <div class="page-section active" id="page-home">
         <div class="hero">
             <h1>אישור עירייה לטאבו<br>בלי לצאת מהבית</h1>
-            <p>שירות אוטומטי להוצאת אישור עירייה לרישום בטאבו. אנחנו מטפלים בכל התהליך — מהגשה ועד קבלת האישור.</p>
+            <p>שירות אוטומטי להוצאת אישור עירייה לרישום בטאבו. אנחנו מטפלים בכל התהליך - מהגשה ועד קבלת האישור.</p>
             <div class="hero-badges">
                 <span class="hero-badge">⚡ תוך 3-7 ימי עסקים</span>
                 <span class="hero-badge">🏛 90+ רשויות מקומיות</span>
                 <span class="hero-badge">🔒 מאובטח ומוצפן</span>
             </div>
             <div class="hero-buttons">
-                <a href="#" onclick="showPage('order')" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">הזמינו עכשיו</a>
+                <a href="#" onclick="showPage('order')" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">הזמינו עכשיו ב-199 ₪</a>
             </div>
         </div>
 
         <div class="how-it-works">
             <h2>איך זה עובד?</h2>
-            <p class="subtitle">תהליך פשוט בארבעה שלבים — אתם ממלאים, אנחנו מטפלים</p>
+            <p class="subtitle">תהליך פשוט בארבעה שלבים - אתם ממלאים, אנחנו מטפלים</p>
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-number">1</div>
@@ -1241,12 +1241,12 @@
                 <div class="step-card">
                     <div class="step-number">2</div>
                     <h3>מעלים מסמכים</h3>
-                    <p>צרפו את המסמכים הנדרשים — חוזה, נסח טאבו, אישורי מיסים.</p>
+                    <p>צרפו את המסמכים הנדרשים וחתמו באתר על ייפוי כוח לפנייה לעירייה ולוועדה המקומית.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">3</div>
                     <h3>משלמים בצורה מאובטחת</h3>
-                    <p>תשלום מאובטח דרך טרנזילה. קבלה מיידית למייל.</p>
+                    <p>תשלום מאובטח של 199 ₪ כולל מע"מ. חשבונית נשלחת למייל.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">4</div>
@@ -1284,8 +1284,8 @@
                             </div>
                             <div id="selectedMuni" class="show">
                                 <div>
-                                    <div id="selMuniName">—</div>
-                                    <div id="selMuniDetails">—</div>
+                                    <div id="selMuniName">-</div>
+                                    <div id="selMuniDetails">-</div>
                                 </div>
                                 <button class="clear-btn" onclick="clearMuni()">שינוי</button>
                             </div>
@@ -1305,7 +1305,18 @@
 
                         <div class="form-group">
                             <label>כתובת הנכס:</label>
-                            <input type="text" id="propertyAddress" placeholder="הזינו כתובת">
+                            <input type="text" id="propertyAddress" placeholder="רחוב, מספר בית, דירה, יישוב">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>גוש:</label>
+                                <input type="text" id="block" inputmode="numeric" placeholder="מספר גוש">
+                            </div>
+                            <div class="form-group">
+                                <label>חלקה (ותת-חלקה אם יש):</label>
+                                <input type="text" id="parcel" placeholder="לדוגמה: 25 או 25/3">
+                            </div>
                         </div>
 
                         <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px;">
@@ -1338,8 +1349,8 @@
                         </div>
 
                         <div class="upload-section">
-                            <label>ערנונה (אופציונלי):</label>
-                            <p>אם יש לכם, העלו עותק של פרטי הערנונה.</p>
+                            <label>ארנונה (אופציונלי):</label>
+                            <p>אם יש לכם, העלו עותק של פרטי הארנונה.</p>
                             <div class="upload-buttons">
                                 <button class="upload-btn" onclick="triggerUpload('arnona')">בחרו קובץ</button>
                             </div>
@@ -1366,6 +1377,10 @@
                                 <label>מספר ת.ז. של המוכר:</label>
                                 <input type="text" id="sellerId" placeholder="מספר ת.ז.">
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <label>כתובת מגורים של המוכר/ת (מייפה הכוח):</label>
+                            <input type="text" id="sellerAddress" placeholder="רחוב, מספר בית, יישוב">
                         </div>
 
                         <div class="form-row">
@@ -1408,22 +1423,22 @@
 <strong>תנאי שימוש - אישורטאבו</strong>
 
 <strong>1. הגדרות</strong>
-"השירות" — שירות להשגת אישור עירייה לטאבו מרשויות מקומיות בישראל.
-"הפלטפורמה" — אתר אישורטאבו.
-"הלקוח" — המשתמש בפלטפורמה ובשירותים.
-"המשרד" — משרד עורכי דין DML, עו"ד דרור מגן.
+"השירות" - שירות להשגת אישור עירייה לטאבו מרשויות מקומיות בישראל.
+"הפלטפורמה" - אתר אישורטאבו.
+"הלקוח" - המשתמש בפלטפורמה ובשירותים.
+"המשרד" - משרד עורכי דין DML, עו"ד דרור מנור.
 
 <strong>2. תיאור השירות</strong>
-השירות מיועד להשגת אישור עירייה לצורך רישום בטאבו. המשרד פועל בשם הלקוח מול הרשות המקומית הרלוונטית, כולל הגשת בקשות, מעקב וקבלת האישור.
+השירות מיועד להשגת אישור עירייה לצורך רישום בטאבו. המשרד פועל בשם הלקוח מול הרשות המקומית ומול הוועדה המקומית לתכנון ולבנייה, כולל הגשת בקשות, מעקב וקבלת האישור.
 
 <strong>3. הסמכה וייפוי כוח</strong>
-בחתימה על ייפוי הכוח בפלטפורמה, הלקוח מסמיך את המשרד לפעול בשמו להשגת אישור העירייה. ייפוי הכוח בתוקף עד להשלמת התהליך או ביטול בכתב.
+בחתימה על ייפוי הכוח בפלטפורמה, הלקוח מסמיך את המשרד לפעול בשמו מול הרשות המקומית ומול הוועדה המקומית לתכנון ולבנייה להשגת האישורים הנדרשים לרישום בטאבו. ייפוי הכוח בתוקף עד להשלמת התהליך או ביטול בכתב.
 
 <strong>4. מסמכים נדרשים</strong>
-הלקוח נדרש לספק: חוזה מכר חתום, צילום תעודת זהות, פרטי הנכס (גוש, חלקה, כתובת), ולפי הצורך — אישור תשלום ארנונה.
+הלקוח נדרש לספק: חוזה מכר חתום, צילום תעודת זהות, פרטי הנכס (גוש, חלקה, כתובת), ולפי הצורך - אישור תשלום ארנונה.
 
 <strong>5. תשלום</strong>
-עמלת השירות מוצגת לפני השלמת ההזמנה. ביטול תוך 24 שעות — זיכוי מלא. ביטול תוך 7 ימים — זיכוי 50%. לאחר מכן — לא יינתן זיכוי.
+מחיר השירות הוא 199 ש"ח, כולל מע"מ. אגרות ותשלומי חובה לרשות המקומית או לוועדה המקומית, ככל שיידרשו, אינם כלולים במחיר וישולמו על ידי הלקוח בנפרד. ביטול תוך 24 שעות - זיכוי מלא. ביטול תוך 7 ימים - זיכוי 50%. לאחר מכן - לא יינתן זיכוי.
 
 <strong>6. פרטיות ואבטחת מידע</strong>
 כל המסמכים נשמרים בהצפנה וישמשו אך ורק לצורך השגת אישור העירייה. המשרד לא יעביר מידע לצדדים שלישיים, למעט לרשויות הנדרשות לתהליך או על פי צו בית משפט.
@@ -1437,7 +1452,7 @@
 <strong>9. דין חל וסמכות שיפוט</strong>
 תנאים אלו כפופים לחוקי מדינת ישראל. לבתי המשפט המוסמכים בישראל סמכות שיפוט בלעדית.
 
-עו"ד דרור מגן | משרד עורכי דין DML
+עו"ד דרור מנור | משרד עורכי דין DML
                                 </div>
                             </div>
 
@@ -1482,15 +1497,15 @@
                         <div class="summary-box">
                             <div class="summary-row">
                                 <span class="summary-label">רשות מקומית:</span>
-                                <span class="summary-value" id="summaryMuni">—</span>
+                                <span class="summary-value" id="summaryMuni">-</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">סוג עסקה:</span>
-                                <span class="summary-value" id="summaryType">—</span>
+                                <span class="summary-value" id="summaryType">-</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">כתובת נכס:</span>
-                                <span class="summary-value" id="summaryAddress">—</span>
+                                <span class="summary-value" id="summaryAddress">-</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">קבצים מועלים:</span>
@@ -1499,10 +1514,10 @@
 
                             <div class="fee-row">
                                 <div class="summary-row">
-                                    <span class="summary-label">עלות השירות:</span>
+                                    <span class="summary-label">מחיר השירות (כולל מע"מ):</span>
                                     <span class="summary-value" id="serviceFee">₪0</span>
                                 </div>
-                                <div class="summary-row">
+                                <div class="summary-row" style="display:none;">
                                     <span class="summary-label">עלות הרשות:</span>
                                     <span class="summary-value" id="muniFee">₪0</span>
                                 </div>
@@ -1516,7 +1531,8 @@
                         <div class="payment-info">
                             <h4>תשלום מאובטח</h4>
                             <div class="payment-details">
-                                <p>התשלום מתבצע באמצעות דף תשלום מאובטח של טרנזילה.</p>
+                                <p>מחיר השירות 199 ₪ כולל מע"מ. התשלום מתבצע בדף תשלום מאובטח.</p>
+                                <p>אגרת הרשות המקומית, ככל שנדרשת, אינה כלולה במחיר ומשולמת בנפרד.</p>
                                 <p>פרטי כרטיס האשראי שלכם אינם נשמרים באתר שלנו.</p>
                             </div>
                         </div>
@@ -1550,8 +1566,8 @@
                             <div class="success-icon">✅</div>
                             <h3>ההזמנה התקבלה!</h3>
                             <p>תודה שבחרתם בנו. ההזמנה שלכם קיבלה מספר סידורי:</p>
-                            <div class="order-number" id="orderNum">—</div>
-                            <p>בקרוב נשלח לכם דוא"ל עם עדכוני ההתקדמות.</p>
+                            <div class="order-number" id="orderNum">-</div>
+                            <p id="successMsg">בקרוב נשלח לכם דוא"ל עם עדכוני ההתקדמות.</p>
                             <p>ניתן לעקוב אחר ההזמנה בעמוד <a href="#" onclick="showPage('status')" style="color: var(--primary); text-decoration: underline;">מעקב הזמנה</a>.</p>
                             <div class="success-buttons">
                                 <a href="#" onclick="showPage('home')" class="btn btn-primary">לדף הבית</a>
@@ -1572,7 +1588,7 @@
             <div class="track-form">
                 <div class="form-group">
                     <label>הזינו את מספר ההזמנה או טלפון ליצירת קשר:</label>
-                    <input type="text" id="trackInput" placeholder="ISH-20260407-001 או 05X-XXXXXXX">
+                    <input type="text" id="trackInput" placeholder="ORD-XXXXXXXX או 05X-XXXXXXX">
                 </div>
                 <button class="btn btn-primary" onclick="trackOrder()" style="width: 100%; margin-top: 16px;">חיפוש</button>
             </div>
@@ -1694,7 +1710,7 @@
         </div>
     </div>
     <div class="footer-bottom">
-        אישורטאבו — מבית DML עורכי דין | כל הזכויות שמורות © 2026
+        אישורטאבו - מבית DML עורכי דין | כל הזכויות שמורות © 2026
     </div>
 </footer>
 
@@ -1796,6 +1812,19 @@ function showPage(page) {
 // ==========================================
 // FORM STEPS
 // ==========================================
+function isValidIsraeliId(value) {
+    const id = String(value || '').replace(/\D/g, '');
+    if (id.length < 5 || id.length > 9) return false;
+    const padded = id.padStart(9, '0');
+    let sum = 0;
+    for (let i = 0; i < 9; i++) {
+        let n = Number(padded[i]) * ((i % 2) + 1);
+        if (n > 9) n -= 9;
+        sum += n;
+    }
+    return sum % 10 === 0;
+}
+
 function nextStep(step) {
     // Validation
     if (step === 2 && currentStep === 1) {
@@ -1806,6 +1835,12 @@ function nextStep(step) {
         if (!document.getElementById('transactionType').value) {
             notify('יש לבחור סוג עסקה');
             return;
+        }
+        for (const id of ['propertyAddress', 'block', 'parcel']) {
+            if (!document.getElementById(id).value.trim()) {
+                notify('יש למלא כתובת נכס, גוש וחלקה (מופיעים בנסח הטאבו ובחוזה)');
+                return;
+            }
         }
     }
 
@@ -1821,12 +1856,24 @@ function nextStep(step) {
     }
 
     if (step === 4 && currentStep === 3) {
-        const required = ['sellerName', 'sellerId', 'buyerName', 'buyerId', 'phone', 'email'];
+        const required = ['sellerName', 'sellerId', 'sellerAddress', 'buyerName', 'buyerId', 'phone', 'email'];
         for (const id of required) {
             if (!document.getElementById(id).value.trim()) {
                 notify('יש למלא את כל שדות החובה');
                 return;
             }
+        }
+        if (!isValidIsraeliId(document.getElementById('sellerId').value)) {
+            notify('מספר תעודת הזהות של מייפה הכוח אינו תקין');
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim())) {
+            notify('כתובת הדוא"ל אינה תקינה');
+            return;
+        }
+        if (document.getElementById('phone').value.replace(/\D/g, '').length < 9) {
+            notify('מספר הטלפון אינו תקין');
+            return;
         }
     }
 
@@ -1870,18 +1917,18 @@ function updateFormSteps() {
 }
 
 function populateSummary() {
-    document.getElementById('summaryMuni').textContent = selectedMunicipality?.name || '—';
+    document.getElementById('summaryMuni').textContent = selectedMunicipality?.name || '-';
 
     const typeMap = { sale: 'מכירה', gift: 'מתנה', inheritance: 'ירושה', divorce: 'גירושין', other: 'אחר' };
-    document.getElementById('summaryType').textContent = typeMap[document.getElementById('transactionType').value] || '—';
-    document.getElementById('summaryAddress').textContent = document.getElementById('propertyAddress').value || '—';
+    document.getElementById('summaryType').textContent = typeMap[document.getElementById('transactionType').value] || '-';
+    document.getElementById('summaryAddress').textContent = document.getElementById('propertyAddress').value || '-';
 
     const totalDocs = uploadedFiles.contract.length + uploadedFiles.id.length + uploadedFiles.arnona.length;
     document.getElementById('summaryDocs').textContent = totalDocs + ' קבצים';
 
     // Calculate fees
-    const serviceFee = 350;
-    const muniFee = selectedMunicipality?.fee || 0;
+    const serviceFee = 199;
+    const muniFee = 0; // municipal fees are not collected on the site
     document.getElementById('serviceFee').textContent = '₪' + serviceFee;
     document.getElementById('muniFee').textContent = '₪' + muniFee;
     document.getElementById('totalFee').textContent = '₪' + (serviceFee + muniFee);
@@ -2044,10 +2091,11 @@ async function submitOrder() {
 
         // Step 1: Create order (without payment yet)
         const orderData = {
-            municipality: selectedMunicipality?.name || '',
+            municipality: selectedMunicipality?.id || selectedMunicipality?.name || '',
             transactionType: document.getElementById('transactionType').value,
             sellerName: document.getElementById('sellerName').value,
             sellerId: document.getElementById('sellerId').value,
+            sellerAddress: document.getElementById('sellerAddress')?.value || '',
             buyerName: document.getElementById('buyerName').value,
             buyerId: document.getElementById('buyerId').value,
             phone: document.getElementById('phone').value,
@@ -2118,6 +2166,12 @@ async function initPayment() {
             showLoading: false
         });
 
+        if (result.success && result.data?.mode === 'manual') {
+            paymentLoading.style.display = 'none';
+            onOrderPendingPayment();
+            return;
+        }
+
         if (!result.success || !result.data?.url) {
             throw new Error(result.error || 'Failed to create payment page');
         }
@@ -2148,7 +2202,7 @@ function startPaymentCheck() {
                 showLoading: false
             });
 
-            if (result.success && result.data?.paymentStatus === 'paid') {
+            if (result.success && (result.data?.payment_status === 'completed' || result.data?.payment_status === 'paid' || result.data?.paymentStatus === 'paid')) {
                 clearInterval(paymentCheckInterval);
                 paymentCheckInterval = null;
                 onPaymentSuccess(result.data);
@@ -2165,6 +2219,18 @@ function startPaymentCheck() {
             paymentCheckInterval = null;
         }
     }, 10 * 60 * 1000);
+}
+
+function onOrderPendingPayment() {
+    document.getElementById('paymentContainer').style.display = 'none';
+    document.getElementById('orderNum').textContent = currentOrderId;
+    const msg = document.getElementById('successMsg');
+    if (msg) msg.textContent = 'ייפוי הכוח נחתם וההזמנה נקלטה. קישור לתשלום מאובטח על סך 199 ₪ (כולל מע"מ) יישלח אליכם בהקדם, והטיפול יחל עם קבלת התשלום.';
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-success').classList.add('active');
+    document.querySelectorAll('.form-progress-step').forEach(s => s.classList.add('completed'));
+    clearOrderForm();
+    currentOrderId = null;
 }
 
 function onPaymentSuccess(orderData) {
@@ -2201,7 +2267,7 @@ window.addEventListener('message', function(event) {
             setTimeout(() => {
                 apiCall(`/api/orders/${currentOrderId}`, { showLoading: false })
                     .then(result => {
-                        if (result.success && result.data?.paymentStatus === 'paid') {
+                        if (result.success && (result.data?.payment_status === 'completed' || result.data?.payment_status === 'paid' || result.data?.paymentStatus === 'paid')) {
                             onPaymentSuccess(result.data);
                         } else {
                             // Payment may not be confirmed yet via webhook, restart polling
@@ -2214,8 +2280,8 @@ window.addEventListener('message', function(event) {
 });
 
 function calculateTotalFee() {
-    const serviceFee = 350;
-    const muniFee = selectedMunicipality?.fee || 0;
+    const serviceFee = 199;
+    const muniFee = 0; // municipal fees are not collected on the site
     return serviceFee + muniFee;
 }
 
@@ -2262,12 +2328,14 @@ async function trackOrder() {
         let orderData;
 
         // Try to fetch by order ID or phone
-        if (input.startsWith('ISH-')) {
-            orderData = await apiCall(`/api/orders/${input}`, { showLoading: false });
+        if (input.startsWith('ORD-')) {
+            const result = await apiCall(`/api/orders/${input}`, { showLoading: false });
+            orderData = result.data || result;
         } else {
             // Assume it's a phone number
             const result = await apiCall(`/api/orders?phone=${encodeURIComponent(input)}`, { showLoading: false });
-            orderData = result[0]; // Get first result
+            const dataArr = result.data || result;
+            orderData = Array.isArray(dataArr) ? dataArr[0] : dataArr;
         }
 
         if (!orderData) {
@@ -2287,6 +2355,7 @@ async function trackOrder() {
 function updateTimeline(status, statusHistory) {
     const statusMap = {
         new: 0,
+        paid: 1,
         payment_confirmed: 1,
         processing: 2,
         submitted: 3,
@@ -2310,16 +2379,18 @@ function updateTimeline(status, statusHistory) {
 // ==========================================
 async function loadAdminData() {
     try {
+        const adminPass = document.getElementById('adminPassword')?.value || '';
         // Load stats
-        const stats = await apiCall('/api/admin/stats', { showLoading: false });
+        const statsResult = await apiCall(`/api/admin/stats?adminPassword=${encodeURIComponent(adminPass)}`, { showLoading: false });
+        const stats = statsResult.data || statsResult;
         document.getElementById('statTotal').textContent = stats.total || 0;
-        document.getElementById('statPending').textContent = stats.pending || 0;
+        document.getElementById('statPending').textContent = (stats.new || 0) + (stats.processing || 0);
         document.getElementById('statSubmitted').textContent = stats.submitted || 0;
         document.getElementById('statCompleted').textContent = stats.completed || 0;
 
         // Load orders
-        const ordersData = await apiCall('/api/admin/orders?limit=50&offset=0', { showLoading: false });
-        orders = ordersData.orders || [];
+        const ordersResult = await apiCall(`/api/admin/orders?limit=50&offset=0&adminPassword=${encodeURIComponent(adminPass)}`, { showLoading: false });
+        orders = ordersResult.data || ordersResult.orders || [];
         updateAdmin();
 
     } catch (error) {
@@ -2346,9 +2417,9 @@ function updateAdmin() {
     tbody.innerHTML = orders.map(o => `
         <tr>
             <td><strong>${o.id}</strong></td>
-            <td>${o.sellerName}</td>
-            <td>${o.municipality}</td>
-            <td>${o.date}</td>
+            <td>${o.seller_name || o.sellerName || o.client_name || ''}</td>
+            <td>${o.municipality_code || o.municipality || ''}</td>
+            <td>${o.created_at ? new Date(o.created_at).toLocaleDateString('he-IL') : (o.date || '')}</td>
             <td><span class="status-badge ${statusMap[o.status]?.class || 'new'}">${statusMap[o.status]?.label || o.status}</span></td>
         </tr>
     `).join('');
@@ -2540,7 +2611,7 @@ function updateSignatureUI() {
     if (status) {
         status.classList.remove('signed', 'unsigned');
         if (sigOk && termsOk) {
-            status.textContent = 'חתום — ייפוי הכוח אושר';
+            status.textContent = 'חתום - ייפוי הכוח אושר';
             status.classList.add('signed');
         } else {
             status.textContent = 'לא חתום';
@@ -2558,28 +2629,41 @@ function getSignatureData() {
 // POA PREVIEW
 // ==========================================
 function populatePOAPreview() {
-    const clientName = document.getElementById('sellerName').value || '—';
-    const clientId = document.getElementById('sellerId').value || '—';
-    const municipality = selectedMunicipality ? selectedMunicipality.name : '—';
-    const propertyAddress = document.getElementById('propertyAddress').value || '—';
+    const clientName = document.getElementById('sellerName').value || '-';
+    const clientId = document.getElementById('sellerId').value || '-';
+    const municipality = selectedMunicipality ? selectedMunicipality.name : '-';
+    const propertyAddress = document.getElementById('propertyAddress').value || '-';
+    const block = document.getElementById('block')?.value || '-';
+    const parcel = document.getElementById('parcel')?.value || '-';
     const today = new Date().toLocaleDateString('he-IL');
 
-    const poaText = 'ייפוי כוח\n\n' +
-        'אני הח"מ, ' + clientName + ', בעל/ת ת.ז. מספר ' + clientId +
-        ', מצהיר/ה בזאת כי אני מייפה את כוחו של עו"ד דרור מגן, ממשרד עורכי דין DML, ' +
-        'לפעול בשמי ובמקומי בכל הקשור להשגת אישור עירייה לטאבו עבור הנכס המפורט להלן:\n\n' +
-        'עירייה/רשות מקומית: ' + municipality + '\n' +
+    const poaText = 'ייפוי כוח\n' +
+        'לפנייה לרשות המקומית ולוועדה המקומית לתכנון ולבנייה לקבלת אישורים לרישום בטאבו\n\n' +
+        'אני הח"מ, ' + clientName + ', ת.ז. ' + clientId + ', מ' + (document.getElementById('sellerAddress')?.value || '-') + ', מצהיר/ה ומייפה/ה בזאת את כוחו של ' +
+        'עו"ד דרור מנור, מ"ר 99355, ממשרד עורכי דין DML (להלן: "מיופה הכוח"), לפעול בשמי ובמקומי מול הרשות המקומית ' +
+        'ומול הוועדה המקומית לתכנון ולבנייה שבתחומן מצוי הנכס המפורט להלן, בכל הקשור להשגת האישורים הנדרשים ' +
+        'לרישום זכויות בנכס בלשכת רישום המקרקעין (טאבו), ובכלל זה אישור הרשות המקומית לפי סעיף 324 לפקודת העיריות ' +
+        '[נוסח חדש] או לפי סעיף 21 לפקודת המועצות המקומיות [נוסח חדש], לפי העניין, ואישור הוועדה המקומית לפי ' +
+        'סעיף 10(א) לתוספת השלישית לחוק התכנון והבנייה, התשכ"ה-1965 (להלן יחד: "האישורים").\n\n' +
+        'פרטי הנכס:\n' +
+        'רשות מקומית: ' + municipality + '\n' +
+        'גוש: ' + block + '   חלקה: ' + parcel + '\n' +
         'כתובת הנכס: ' + propertyAddress + '\n\n' +
-        'סמכויות הנציג:\n' +
-        '• להגיש בקשות וטפסים לרשות המקומית לשם קבלת אישור עירייה לטאבו\n' +
-        '• לחתום בשמי על כל מסמך הנדרש לשם השלמת התהליך\n' +
-        '• לנהל התכתבות עם הרשות המקומית והרשויות הרלוונטיות\n' +
-        '• לקבל בשמי כל אישור, מסמך והודעה מהרשויות\n' +
-        '• לבצע כל פעולה סבירה הנדרשת להשלמת התהליך\n\n' +
-        'מגבלות: ייפוי כוח זה מוגבל אך ורק להשגת אישור עירייה לטאבו עבור הנכס המפורט לעיל. ' +
-        'הנציג אינו מוסמך לחתום על חוזי מכר או כל הסכם אחר.\n\n' +
-        'תוקף: ייפוי כוח זה בתוקף מיום חתימתו ועד להשלמת התהליך או ביטולו בכתב.\n\n' +
-        'חתימה דיגיטלית: אני מאשר/ת כי חתימתי הדיגיטלית על מסמך זה שקולה לחתימה פיזית ובעלת תוקף משפטי מחייב.\n\n' +
+        'סמכויות מיופה הכוח:\n' +
+        '1. להגיש בקשות, טפסים ומסמכים לרשות המקומית, לוועדה המקומית לתכנון ולבנייה ולכל גורם רלוונטי אחר, לשם קבלת האישורים.\n' +
+        '2. לחתום בשמי על כל מסמך, בקשה או הצהרה הנדרשים לשם השלמת ההליך.\n' +
+        '3. לנהל התכתבות ומגעים מול הרשות המקומית, לרבות מחלקת הגבייה ומחלקת ההנדסה, ומול הוועדה המקומית לתכנון ולבנייה.\n' +
+        '4. לקבל בשמי כל מידע, חשבון, שומה או דרישת תשלום בקשר לנכס, לרבות בעניין ארנונה, מים, היטלי פיתוח והיטל השבחה.\n' +
+        '5. לשלם בשמי, מכספים שאעמיד לרשות מיופה הכוח, אגרות ותשלומים הנדרשים לקבלת האישורים.\n' +
+        '6. לקבל בשמי את האישורים וכן כל מסמך, אישור או הודעה מהרשות המקומית ומהוועדה המקומית בקשר להליך.\n' +
+        '7. לבצע כל פעולה סבירה ונדרשת אחרת לשם השלמת הליך קבלת האישורים.\n\n' +
+        'היקף ומגבלות: ייפוי כוח זה מוגבל אך ורק להליך השגת האישורים עבור הנכס המפורט לעיל. מיופה הכוח אינו מוסמך ' +
+        'מכוח ייפוי כוח זה לחתום על חוזה מכר, להעביר זכויות בנכס, להגיש השגה או ערעור על שומה, או לבצע כל פעולה אחרת ' +
+        'שאינה קשורה במישרין לקבלת האישורים.\n\n' +
+        'תוקף: ייפוי כוח זה נכנס לתוקף ביום חתימתו ויעמוד בתוקפו עד להשלמת הליך קבלת האישורים, או עד לביטולו ' +
+        'בהודעה בכתב למיופה הכוח, לפי המוקדם מביניהם.\n\n' +
+        'הריני מאשר/ת כי חתימתי הדיגיטלית על מסמך זה נעשתה מרצוני החופשי, לאחר שקראתי והבנתי את תוכנו, וכי היא ' +
+        'שקולה לכל דבר ועניין לחתימה פיזית ובעלת תוקף משפטי מחייב.\n\n' +
         'תאריך: ' + today;
 
     const preview = document.getElementById('poaPreview');

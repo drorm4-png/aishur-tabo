@@ -782,7 +782,7 @@
         sessionStorage.setItem('adminPassword', password);
 
         // Try to load stats to verify auth
-        fetch('/api/admin/stats?adminPassword=' + encodeURIComponent(password))
+        fetch('/api/admin/stats', { headers: { 'x-admin-password': password } })
             .then(r => r.json())
             .then(data => {
                 if (data.success) {

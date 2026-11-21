@@ -1,379 +1,477 @@
 const PDFDocument = require('pdfkit');
 const fs = require('fs');
 const path = require('path');
+const bidiFactory = require('bidi-js');
 
 /**
- * Power of Attorney (ייפוי כוח) PDF Generator for Israeli Real Estate Transactions
+ * Power of Attorney (ייפוי כוח) PDF Generator - אישורטאבו / DML
+ * ------------------------------------------------------------------
+ * Generates a professional, legally-formatted Hebrew Power of Attorney
+ * authorizing עו"ד דרור מנור (DML Law Office) to obtain a municipal
+ * approval certificate (אישור עירייה) for real-estate title registration
+ * (טאבו) on behalf of the client.
  *
- * Generates a professional Hebrew Power of Attorney document that authorizes
- * DML (עו"ד דרור מגן - משרד עורכי דין) to act on behalf of the client to obtain
- * municipal approval certificates (אישור עירייה) for real estate title registration (טאבו).
+ * Hebrew is rendered correctly using:
+ *  - An embedded Hebrew TrueType font (Frank Ruhl Libre). pdfkit's built-in
+ *    fonts (Helvetica) cannot render Hebrew glyphs at all.
+ *  - The Unicode Bidi Algorithm (bidi-js) to convert logical-order text
+ *    into the visual order pdfkit draws left-to-right.
+ *  - A controlled single-line draw primitive (`place`) with manual word
+ *    wrapping and manual pagination - pdfkit's own line wrapper is bypassed
+ *    entirely so layout is deterministic.
  *
- * Supports embedding digital signatures as PNG images into the PDF.
+ * A client digital signature (PNG) can be embedded into the document.
  */
 
-/**
- * Formats a date in Hebrew format
- * @param {Date} date
- * @returns {string} Formatted date string
- */
+const bidi = bidiFactory();
+
+// ---------------------------------------------------------------------------
+// Firm details - DML Law Office (verified)
+// ---------------------------------------------------------------------------
+const FIRM = {
+  attorney: 'דרור מנור, עו"ד',
+  attorneyInline: 'עו"ד דרור מנור',
+  license: '99355',
+  office: 'משרד עורכי דין DML',
+  specialty: 'עורך דין מקרקעין',
+  address: 'רח\' עפרוני 32, קדימה-צורן',
+  phone: '054-777-3789',
+  fax: '03-9008677',
+  email: 'Dror@Manor.Law',
+};
+
+// ---------------------------------------------------------------------------
+// Fonts
+// ---------------------------------------------------------------------------
+const FONT_DIR = path.join(__dirname, 'assets', 'fonts');
+const FONTS = {
+  regular: path.join(FONT_DIR, 'FrankRuhlLibre_400Regular.ttf'),
+  medium: path.join(FONT_DIR, 'FrankRuhlLibre_500Medium.ttf'),
+  bold: path.join(FONT_DIR, 'FrankRuhlLibre_700Bold.ttf'),
+};
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+/** Formats a date as DD/MM/YYYY. */
 function formatHebrewDate(date = new Date()) {
-  const day = date.getDate();
-  const month = date.getMonth() + 1;
-  const year = date.getFullYear();
-  return `${day}/${month}/${year}`;
+  const d = date instanceof Date ? date : new Date(date);
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  return `${day}/${month}/${d.getFullYear()}`;
 }
 
 /**
- * Generates a Power of Attorney PDF document
- *
- * @param {object} orderData - Order/transaction data
- * @param {string} orderData.sellerName - Client name (the person granting POA)
- * @param {string} orderData.sellerId - Client ID number
- * @param {string} orderData.buyerName - Buyer name (optional)
- * @param {string} orderData.buyerId - Buyer ID number (optional)
- * @param {string} orderData.municipality - Municipality name
- * @param {string} orderData.block - Parcel block (גוש)
- * @param {string} orderData.parcel - Parcel number (חלקה)
- * @param {string} orderData.propertyAddress - Full property address
- * @param {string} orderData.transactionType - Type of transaction
- * @param {string} orderData.sellerAddress - Client's address (optional)
- * @param {string} [orderData.signatureData] - Base64 PNG of digital signature
- * @param {string} [orderData.signedAt] - ISO timestamp of when signature was made
- * @returns {PDFDocument} PDF document stream
+ * Converts a logical-order string into the visual order pdfkit must receive
+ * to display Hebrew / mixed Hebrew-Latin-numeric text correctly.
+ */
+function toVisual(str) {
+  if (str === null || str === undefined) return '';
+  const text = String(str);
+  if (!text) return '';
+  try {
+    const levels = bidi.getEmbeddingLevels(text, 'rtl');
+    const segments = bidi.getReorderSegments(text, levels);
+    const chars = text.split('');
+    // Bidi rule L4: brackets inside right-to-left runs are drawn mirrored
+    for (let i = 0; i < chars.length; i++) {
+      if (levels.levels[i] & 1) {
+        const mirrored = bidi.getMirroredCharacter(chars[i]);
+        if (mirrored) chars[i] = mirrored;
+      }
+    }
+    for (const [start, end] of segments) {
+      const slice = chars.slice(start, end + 1).reverse();
+      for (let i = start; i <= end; i++) chars[i] = slice[i - start];
+    }
+    return chars.join('');
+  } catch (err) {
+    return text;
+  }
+}
+
+const TRANSACTION_TYPES = {
+  sale: 'מכירה',
+  gift: 'מתנה',
+  inheritance: 'ירושה',
+  divorce: 'איזון משאבים / גירושין',
+  other: 'אחר',
+};
+
+function translateTransaction(type) {
+  if (!type) return '';
+  return TRANSACTION_TYPES[String(type).toLowerCase()] || String(type);
+}
+
+// ---------------------------------------------------------------------------
+// Core PDF generation
+// ---------------------------------------------------------------------------
+
+const REQUIRED_FIELDS = ['sellerName', 'sellerId', 'municipality', 'block', 'parcel', 'propertyAddress'];
+
+/**
+ * Generates the Power of Attorney PDF document (returns a PDFDocument stream).
  */
 function generatePOA(orderData) {
   if (!orderData || typeof orderData !== 'object') {
     throw new Error('orderData must be a valid object');
   }
-
-  const requiredFields = ['sellerName', 'sellerId', 'municipality', 'block', 'parcel', 'propertyAddress'];
-  for (const field of requiredFields) {
-    if (!orderData[field]) {
+  for (const field of REQUIRED_FIELDS) {
+    if (!orderData[field] || String(orderData[field]).trim() === '') {
       throw new Error(`Missing required field: ${field}`);
     }
   }
+  for (const key of ['regular', 'medium', 'bold']) {
+    if (!fs.existsSync(FONTS[key])) {
+      throw new Error(`Hebrew font missing: ${FONTS[key]}`);
+    }
+  }
 
-  const doc = new PDFDocument({
-    size: 'A4',
-    margin: 50,
-    bufferPages: true
-  });
+  const doc = new PDFDocument({ size: 'A4', margin: 56, bufferPages: true });
+  doc.registerFont('frl', FONTS.regular);
+  doc.registerFont('frl-med', FONTS.medium);
+  doc.registerFont('frl-bold', FONTS.bold);
 
+  // The text is converted to visual order by toVisual() (full bidi algorithm).
+  // Newer fontkit versions also reverse Hebrew glyph runs on their own, which
+  // would mirror every word. Force plain left-to-right glyph placement.
+  for (const name of ['frl', 'frl-med', 'frl-bold']) {
+    doc.font(name);
+    const fk = doc._font && doc._font.font;
+    if (fk && typeof fk.layout === 'function' && !fk.__forcedLtr) {
+      const original = fk.layout.bind(fk);
+      fk.layout = (str, features, script, language) => original(str, features, script, language, 'ltr');
+      fk.__forcedLtr = true;
+    }
+  }
+
+  const margin = 56;
   const pageWidth = doc.page.width;
-  const margin = 50;
+  const pageHeight = doc.page.height;
   const contentWidth = pageWidth - 2 * margin;
+  const right = pageWidth - margin;
+  const bottomLimit = pageHeight - margin - 46; // leave room for footer
+
   const today = formatHebrewDate();
-  const signedAt = orderData.signedAt ? new Date(orderData.signedAt).toLocaleString('he-IL') : today;
+  const signedAt = orderData.signedAt
+    ? `${new Date(orderData.signedAt).toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' })} בשעה ${new Date(orderData.signedAt).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' })}`
+    : today;
 
-  // Helper
-  const addSpacing = (space = 12) => {
-    const lh = doc.currentLineHeight() || 14;
-    doc.moveDown(space / lh);
-  };
+  // -- primitives -----------------------------------------------------------
 
-  const textOpts = { align: 'right', width: contentWidth, lineGap: 5 };
-
-  // ==================== TITLE ====================
-  doc.fontSize(22)
-    .font('Helvetica-Bold')
-    .text('ייפוי כוח', margin, 50, { align: 'center', width: contentWidth });
-
-  addSpacing(6);
-
-  doc.fontSize(11)
-    .font('Helvetica')
-    .text('Power of Attorney', margin, doc.y, { align: 'center', width: contentWidth });
-
-  addSpacing(20);
-
-  // ==================== OPENING ====================
-  doc.fontSize(10)
-    .font('Helvetica')
-    .text('אני הח"מ:', margin, doc.y, textOpts);
-
-  addSpacing(8);
-
-  // Client details table
-  const details = [
-    ['שם:', orderData.sellerName],
-    ['ת.ז.:', orderData.sellerId],
-    ['כתובת:', orderData.sellerAddress || '—']
-  ];
-
-  doc.fontSize(10);
-  for (const [label, value] of details) {
-    doc.font('Helvetica').text(label, margin + 20, doc.y, { width: 80, align: 'left', continued: false });
-    const ly = doc.y - 14;
-    doc.font('Helvetica-Bold').text(value, margin + 110, ly, { width: contentWidth - 130, align: 'left' });
+  /** Adds a page when fewer than `needed` px remain. */
+  function ensureSpace(needed) {
+    if (doc.y + needed > bottomLimit) {
+      doc.addPage();
+      doc.y = margin;
+    }
   }
 
-  addSpacing(16);
-
-  // ==================== DECLARATION ====================
-  doc.fontSize(10)
-    .font('Helvetica')
-    .text(
-      'מצהיר/ה בזאת כי אני מייפה את כוחו של עו"ד דרור מגן, ממשרד עורכי דין DML ' +
-      '(להלן: "הנציג"), לפעול בשמי ובמקומי בכל הקשור להשגת אישור עירייה לטאבו ' +
-      'עבור הנכס המפורט להלן.',
-      margin, doc.y, textOpts
-    );
-
-  addSpacing(18);
-
-  // ==================== PROPERTY DETAILS ====================
-  doc.fontSize(11)
-    .font('Helvetica-Bold')
-    .text('פרטי הנכס:', margin, doc.y, textOpts);
-
-  addSpacing(8);
-
-  const propDetails = [
-    ['עירייה/רשות מקומית:', orderData.municipality],
-    ['גוש:', orderData.block],
-    ['חלקה:', orderData.parcel],
-    ['כתובת הנכס:', orderData.propertyAddress]
-  ];
-
-  doc.fontSize(10);
-  for (const [label, value] of propDetails) {
-    doc.font('Helvetica').text(label, margin + 20, doc.y, { width: 120, align: 'left', continued: false });
-    const ly = doc.y - 14;
-    doc.font('Helvetica-Bold').text(value, margin + 150, ly, { width: contentWidth - 170, align: 'left' });
+  /**
+   * Draws ONE already-visual line at the current doc.y. Does not advance y,
+   * does not wrap, does not auto-paginate. Font/size must be set beforehand.
+   */
+  function place(visual, align = 'right', indent = 0) {
+    const w = doc.widthOfString(visual);
+    let x;
+    if (align === 'center') x = margin + (contentWidth - w) / 2;
+    else if (align === 'left') x = margin + indent;
+    else x = right - w - indent;
+    doc.text(visual, x, doc.y, { lineBreak: false });
   }
 
-  addSpacing(18);
-
-  // ==================== ATTORNEY DETAILS ====================
-  doc.fontSize(11)
-    .font('Helvetica-Bold')
-    .text('פרטי הנציג המורשה:', margin, doc.y, textOpts);
-
-  addSpacing(8);
-
-  doc.fontSize(10).font('Helvetica');
-  doc.text('שם: עו"ד דרור מגן', margin + 20, doc.y, textOpts);
-  doc.text('משרד: משרד עורכי דין DML', margin + 20, doc.y, textOpts);
-
-  addSpacing(18);
-
-  // ==================== POWERS ====================
-  doc.fontSize(11)
-    .font('Helvetica-Bold')
-    .text('סמכויות הנציג:', margin, doc.y, textOpts);
-
-  addSpacing(8);
-
-  const powers = [
-    'להגיש בקשות וטפסים לרשות המקומית לשם קבלת אישור עירייה לטאבו.',
-    'לחתום בשמי על כל מסמך הנדרש לשם השלמת התהליך.',
-    'לנהל התכתבות עם הרשות המקומית והרשויות הרלוונטיות.',
-    'לקבל בשמי כל אישור, מסמך והודעה מהרשויות.',
-    'לבצע כל פעולה סבירה הנדרשת להשלמת התהליך.'
-  ];
-
-  doc.fontSize(10).font('Helvetica');
-  for (let i = 0; i < powers.length; i++) {
-    doc.text(`${i + 1}. ${powers[i]}`, margin + 20, doc.y, { ...textOpts, width: contentWidth - 40 });
-    addSpacing(4);
+  /** Word-wraps a logical string to fit `maxWidth` at the current font. */
+  function wrap(text, maxWidth) {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      const candidate = cur ? `${cur} ${w}` : w;
+      if (cur && doc.widthOfString(candidate) > maxWidth) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = candidate;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
   }
 
-  addSpacing(14);
+  /** Renders a wrapped RTL paragraph. opts: font,size,lineGap,gapAfter,indent,color,align */
+  function rtlText(text, opts = {}) {
+    const font = opts.font || 'frl';
+    const size = opts.size || 11.5;
+    const lineGap = opts.lineGap != null ? opts.lineGap : 4;
+    const indent = opts.indent || 0;
+    const color = opts.color || '#1a1a1a';
+    const align = opts.align || 'right';
+    doc.font(font).fontSize(size).fillColor(color);
+    const lh = doc.currentLineHeight();
+    const lines = wrap(text, contentWidth - indent);
+    for (const line of lines) {
+      ensureSpace(lh);
+      place(toVisual(line), align, indent);
+      doc.y += lh + lineGap;
+    }
+    if (opts.gapAfter) doc.y += opts.gapAfter;
+  }
 
-  // ==================== LIMITATIONS ====================
-  doc.fontSize(11)
-    .font('Helvetica-Bold')
-    .text('מגבלות:', margin, doc.y, textOpts);
+  /** Renders a numbered RTL list. */
+  function rtlList(items, opts = {}) {
+    items.forEach((item, idx) => {
+      rtlText(`${idx + 1}.  ${item}`, { size: opts.size || 11.5, lineGap: 3, gapAfter: 5 });
+    });
+  }
 
-  addSpacing(8);
+  /** Horizontal rule at current y. */
+  function rule(color = '#c9a84a', width = 0.7) {
+    ensureSpace(8);
+    doc.moveTo(margin, doc.y).lineTo(right, doc.y).lineWidth(width).strokeColor(color).stroke();
+  }
 
-  doc.fontSize(10)
-    .font('Helvetica')
-    .text(
-      'ייפוי כוח זה מוגבל אך ורק להשגת אישור עירייה לטאבו עבור הנכס המפורט לעיל. ' +
-      'הנציג אינו מוסמך לחתום על חוזי מכר או כל הסכם אחר שאינו קשור ישירות לקבלת האישור.',
-      margin, doc.y, textOpts
-    );
+  // =========================================================================
+  // HEADER
+  // =========================================================================
+  doc.y = margin;
+  doc.font('frl-bold').fontSize(20).fillColor('#0d2c54');
+  place(toVisual(FIRM.office), 'center');
+  doc.y += doc.currentLineHeight() + 2;
 
-  addSpacing(14);
+  doc.font('frl-med').fontSize(10.5).fillColor('#555');
+  place(toVisual(`${FIRM.attorney}   |   ${FIRM.specialty}   |   מ.ר. ${FIRM.license}`), 'center');
+  doc.y += doc.currentLineHeight() + 8;
 
-  // ==================== VALIDITY ====================
-  doc.fontSize(11)
-    .font('Helvetica-Bold')
-    .text('תוקף:', margin, doc.y, textOpts);
+  rule();
+  doc.y += 22;
 
-  addSpacing(8);
+  // =========================================================================
+  // TITLE
+  // =========================================================================
+  doc.font('frl-bold').fontSize(27).fillColor('#0d2c54');
+  place(toVisual('ייפוי כוח'), 'center');
+  doc.y += doc.currentLineHeight() + 4;
 
-  doc.fontSize(10)
-    .font('Helvetica')
-    .text(
-      'ייפוי כוח זה בתוקף מיום חתימתו ועד להשלמת תהליך קבלת אישור העירייה לטאבו, ' +
-      'או עד לביטולו בכתב על ידי החותם.',
-      margin, doc.y, textOpts
-    );
+  doc.font('frl-med').fontSize(10.5).fillColor('#8a8a8a');
+  place(toVisual('לפנייה לרשות המקומית ולוועדה המקומית לתכנון ולבנייה לקבלת אישורים לרישום בטאבו'), 'center');
+  doc.y += doc.currentLineHeight() + 18;
 
-  addSpacing(14);
+  // Reference line
+  doc.font('frl').fontSize(10).fillColor('#666');
+  const refParts = [];
+  if (orderData.orderId) refParts.push(`מס' הזמנה: ${orderData.orderId}`);
+  refParts.push(`תאריך: ${today}`);
+  place(toVisual(refParts.join('       ')), 'right');
+  doc.y += doc.currentLineHeight() + 14;
 
-  // ==================== DIGITAL SIGNATURE CLAUSE ====================
-  doc.fontSize(10)
-    .font('Helvetica')
-    .text(
-      'אני מאשר/ת כי חתימתי הדיגיטלית על מסמך זה שקולה לחתימה פיזית ובעלת תוקף משפטי מחייב.',
-      margin, doc.y, textOpts
-    );
+  // =========================================================================
+  // GRANTOR
+  // =========================================================================
+  rtlText('אני הח"מ:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
+  rtlText(`שם מלא:  ${orderData.sellerName}`, { lineGap: 3, indent: 14 });
+  rtlText(`תעודת זהות:  ${orderData.sellerId}`, { lineGap: 3, indent: 14 });
+  rtlText(`כתובת:  ${orderData.sellerAddress || '___________________________'}`, { lineGap: 3, indent: 14, gapAfter: 14 });
 
-  addSpacing(24);
+  // =========================================================================
+  // DECLARATION
+  // =========================================================================
+  rtlText(
+    `מצהיר/ה ומייפה/ה בזאת את כוחו של ${FIRM.attorneyInline}, מ"ר ${FIRM.license}, מ${FIRM.office} ` +
+    '(להלן: "מיופה הכוח"), לפעול בשמי ובמקומי מול הרשות המקומית ומול הוועדה המקומית לתכנון ולבנייה ' +
+    'שבתחומן מצוי הנכס המפורט להלן, בכל הקשור להשגת האישורים הנדרשים לרישום זכויות בנכס בלשכת רישום ' +
+    'המקרקעין (טאבו), ובכלל זה אישור הרשות המקומית לפי סעיף 324 לפקודת העיריות [נוסח חדש] או לפי סעיף 21 ' +
+    'לפקודת המועצות המקומיות [נוסח חדש], לפי העניין, ואישור הוועדה המקומית לפי סעיף 10(א) לתוספת השלישית ' +
+    'לחוק התכנון והבנייה, התשכ"ה-1965 (להלן יחד: "האישורים"), וזאת בהתאם לסמכויות המפורטות בייפוי כוח זה.',
+    { lineGap: 4, gapAfter: 16 }
+  );
 
-  // ==================== SIGNATURE SECTION ====================
-  doc.fontSize(10).font('Helvetica');
-  doc.text(`תאריך חתימה: ${signedAt}`, margin, doc.y, textOpts);
+  // =========================================================================
+  // PROPERTY DETAILS
+  // =========================================================================
+  rtlText('פרטי הנכס:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
+  rtlText(`רשות מקומית:  ${orderData.municipality}`, { lineGap: 3, indent: 14 });
+  const blockLine = orderData.subParcel
+    ? `גוש:  ${orderData.block}       חלקה:  ${orderData.parcel}       תת-חלקה:  ${orderData.subParcel}`
+    : `גוש:  ${orderData.block}       חלקה:  ${orderData.parcel}`;
+  rtlText(blockLine, { lineGap: 3, indent: 14 });
+  rtlText(`כתובת הנכס:  ${orderData.propertyAddress}`, { lineGap: 3, indent: 14 });
+  if (orderData.transactionType) {
+    rtlText(`סוג העסקה:  ${translateTransaction(orderData.transactionType)}`, { lineGap: 3, indent: 14 });
+  }
+  if (orderData.buyerName) {
+    rtlText(`הצד הנגדי לעסקה:  ${orderData.buyerName}`, { lineGap: 3, indent: 14 });
+  }
+  doc.y += 14;
 
-  addSpacing(14);
+  // =========================================================================
+  // POWERS
+  // =========================================================================
+  rtlText('סמכויות מיופה הכוח:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
+  rtlText('הריני מסמיך/ה את מיופה הכוח לבצע בשמי ובמקומי את הפעולות הבאות:', { lineGap: 3, gapAfter: 7 });
+  rtlList([
+    'להגיש בקשות, טפסים ומסמכים לרשות המקומית, לוועדה המקומית לתכנון ולבנייה ולכל גורם רלוונטי אחר, לשם קבלת האישורים.',
+    'לחתום בשמי על כל מסמך, בקשה או הצהרה הנדרשים לשם השלמת ההליך.',
+    'לנהל התכתבות ומגעים מול הרשות המקומית, לרבות מחלקת הגבייה ומחלקת ההנדסה, ומול הוועדה המקומית לתכנון ולבנייה.',
+    'לקבל בשמי כל מידע, חשבון, שומה או דרישת תשלום בקשר לנכס, לרבות בעניין ארנונה, מים, היטלי פיתוח והיטל השבחה.',
+    'לשלם בשמי, מכספים שאעמיד לרשות מיופה הכוח, אגרות ותשלומים הנדרשים לקבלת האישורים.',
+    'לקבל בשמי את האישורים וכן כל מסמך, אישור או הודעה מהרשות המקומית ומהוועדה המקומית בקשר להליך.',
+    'לבצע כל פעולה סבירה ונדרשת אחרת לשם השלמת הליך קבלת האישורים.',
+  ]);
+  doc.y += 8;
 
-  doc.text('חתימה:', margin, doc.y, textOpts);
+  // =========================================================================
+  // SCOPE & LIMITATIONS
+  // =========================================================================
+  rtlText('היקף ומגבלות:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
+  rtlText(
+    'ייפוי כוח זה מוגבל אך ורק להליך השגת האישורים עבור הנכס המפורט לעיל. ' +
+    'מיופה הכוח אינו מוסמך מכוח ייפוי כוח זה לחתום על חוזה מכר, להעביר זכויות בנכס, ' +
+    'להגיש השגה או ערעור על שומה, או לבצע כל פעולה אחרת שאינה קשורה במישרין לקבלת האישורים.',
+    { lineGap: 4, gapAfter: 14 }
+  );
 
-  addSpacing(6);
+  // =========================================================================
+  // VALIDITY
+  // =========================================================================
+  rtlText('תוקף:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
+  rtlText(
+    'ייפוי כוח זה נכנס לתוקף ביום חתימתו ויעמוד בתוקפו עד להשלמת הליך קבלת האישורים, ' +
+    'או עד לביטולו בהודעה בכתב למיופה הכוח, לפי המוקדם מביניהם.',
+    { lineGap: 4, gapAfter: 14 }
+  );
 
-  // Embed digital signature image if provided
+  // =========================================================================
+  // DIGITAL SIGNATURE CLAUSE
+  // =========================================================================
+  rtlText(
+    'הריני מאשר/ת כי חתימתי הדיגיטלית על מסמך זה נעשתה מרצוני החופשי, לאחר שקראתי והבנתי ' +
+    'את תוכנו, וכי היא שקולה לכל דבר ועניין לחתימה פיזית ובעלת תוקף משפטי מחייב.',
+    { lineGap: 4, gapAfter: 22 }
+  );
+
+  // =========================================================================
+  // SIGNATURE BLOCK
+  // =========================================================================
+  ensureSpace(170);
+  rule('#dddddd', 0.6);
+  doc.y += 18;
+
+  doc.font('frl').fontSize(11).fillColor('#1a1a1a');
+  place(toVisual(`תאריך החתימה:  ${signedAt}`), 'right');
+  doc.y += doc.currentLineHeight() + 16;
+
+  doc.font('frl-bold').fontSize(11).fillColor('#1a1a1a');
+  place(toVisual('חתימת מייפה הכוח:'), 'right');
+  doc.y += doc.currentLineHeight() + 6;
+
+  const sigBoxWidth = 230;
+  const sigBoxHeight = 64;
+  const sigX = right - sigBoxWidth;
+  const sigTopY = doc.y;
+  let signaturePlaced = false;
+
   if (orderData.signatureData) {
     try {
-      // Remove data URL prefix to get raw base64
-      const base64Data = orderData.signatureData.replace(/^data:image\/\w+;base64,/, '');
-      const sigBuffer = Buffer.from(base64Data, 'base64');
-
-      doc.image(sigBuffer, margin + 150, doc.y, {
-        width: 200,
-        height: 80,
-        fit: [200, 80]
-      });
-
-      doc.moveDown(6);
+      const base64 = String(orderData.signatureData).replace(/^data:image\/\w+;base64,/, '');
+      const sigBuffer = Buffer.from(base64, 'base64');
+      doc.image(sigBuffer, sigX + 15, sigTopY, { fit: [sigBoxWidth - 30, sigBoxHeight] });
+      signaturePlaced = true;
     } catch (err) {
-      // If signature embedding fails, leave a line for manual signature
-      doc.text('________________________', margin + 150, doc.y);
-      addSpacing(8);
+      signaturePlaced = false;
     }
-  } else {
-    // No digital signature — leave blank line
-    doc.text('________________________', margin + 150, doc.y);
-    addSpacing(8);
   }
 
-  doc.text(orderData.sellerName, margin + 150, doc.y, { width: 200, align: 'center' });
+  const lineY = sigTopY + sigBoxHeight + 2;
+  doc.moveTo(sigX, lineY).lineTo(right, lineY).lineWidth(0.8).strokeColor('#1a1a1a').stroke();
+  doc.y = lineY + 7;
 
-  addSpacing(20);
+  doc.font('frl-med').fontSize(11).fillColor('#1a1a1a');
+  const nameVis = toVisual(orderData.sellerName);
+  doc.text(nameVis, right - sigBoxWidth / 2 - doc.widthOfString(nameVis) / 2, doc.y, { lineBreak: false });
+  doc.y += doc.currentLineHeight() + 2;
 
-  // ==================== FOOTER ====================
-  const footerY = doc.page.height - 80;
+  doc.font('frl').fontSize(9).fillColor('#666');
+  const idVis = toVisual(`ת.ז. ${orderData.sellerId}`);
+  doc.text(idVis, right - sigBoxWidth / 2 - doc.widthOfString(idVis) / 2, doc.y, { lineBreak: false });
+  doc.y += doc.currentLineHeight() + 18;
 
-  doc.fontSize(8)
-    .font('Helvetica')
-    .text(
-      'מסמך זה נוצר באופן דיגיטלי בפלטפורמת אישורטאבו. ' +
-      'החתימה הדיגיטלית מאומתת ונשמרת במערכת לצורכי תיעוד.',
-      margin, footerY,
-      { align: 'center', width: contentWidth, lineGap: 3 }
-    );
+  if (!signaturePlaced) {
+    doc.font('frl').fontSize(8.5).fillColor('#aa7a2a');
+    place(toVisual('* המסמך ממתין לחתימה דיגיטלית של מייפה הכוח באתר אישורטאבו.'), 'right');
+  }
 
-  doc.fontSize(7)
-    .text(
-      `Generated by אישורטאבו | ${formatHebrewDate()} | DML Law Firm`,
-      margin, doc.page.height - 30,
-      { align: 'center', width: contentWidth }
-    );
+  // =========================================================================
+  // FOOTER - on every page
+  // =========================================================================
+  const range = doc.bufferedPageRange();
+  for (let i = range.start; i < range.start + range.count; i++) {
+    doc.switchToPage(i);
+    const fy = pageHeight - margin + 4;
+    doc.moveTo(margin, fy).lineTo(right, fy).lineWidth(0.7).strokeColor('#c9a84a').stroke();
+
+    doc.font('frl-med').fontSize(8.5).fillColor('#0d2c54');
+    let t = toVisual(`${FIRM.office}   |   ${FIRM.attorney}   |   ${FIRM.address}`);
+    doc.text(t, margin + (contentWidth - doc.widthOfString(t)) / 2, fy + 7, { lineBreak: false });
+
+    doc.font('frl').fontSize(8).fillColor('#777');
+    t = toVisual(`טלפון: ${FIRM.phone}   |   פקס: ${FIRM.fax}   |   דוא"ל: ${FIRM.email}`);
+    doc.text(t, margin + (contentWidth - doc.widthOfString(t)) / 2, fy + 19, { lineBreak: false });
+
+    doc.fontSize(7.5).fillColor('#aaa');
+    t = toVisual('מסמך זה הופק באמצעות פלטפורמת אישורטאבו. החתימה הדיגיטלית מאומתת ונשמרת לצורכי תיעוד.');
+    doc.text(t, margin + (contentWidth - doc.widthOfString(t)) / 2, fy + 31, { lineBreak: false });
+  }
 
   doc.end();
   return doc;
 }
 
-/**
- * Generates a Power of Attorney PDF and returns it as a Buffer
- */
+/** Generates the POA and resolves to a Buffer. */
 function generatePOABuffer(orderData) {
   return new Promise((resolve, reject) => {
     try {
       const doc = generatePOA(orderData);
       const chunks = [];
-      doc.on('data', chunk => chunks.push(chunk));
+      doc.on('data', (c) => chunks.push(c));
       doc.on('end', () => resolve(Buffer.concat(chunks)));
       doc.on('error', reject);
-    } catch (error) {
-      reject(error);
+    } catch (err) {
+      reject(err);
     }
   });
 }
 
-/**
- * Generates a Power of Attorney PDF and saves it to file
- */
+/** Generates the POA and writes it to `filePath`. */
 function generatePOAToFile(orderData, filePath) {
   return new Promise((resolve, reject) => {
     try {
-      const dirPath = path.dirname(filePath);
-      if (!fs.existsSync(dirPath)) {
-        fs.mkdirSync(dirPath, { recursive: true });
-      }
-
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
       const doc = generatePOA(orderData);
-      const writeStream = fs.createWriteStream(filePath);
-      doc.pipe(writeStream);
-
-      writeStream.on('finish', () => resolve(filePath));
-      writeStream.on('error', reject);
+      const stream = fs.createWriteStream(filePath);
+      doc.pipe(stream);
+      stream.on('finish', () => resolve(filePath));
+      stream.on('error', reject);
       doc.on('error', reject);
-    } catch (error) {
-      reject(error);
+    } catch (err) {
+      reject(err);
     }
   });
 }
 
-/**
- * Validates order data structure
- */
+/** Validates order data; returns { valid, errors }. */
 function validateOrderData(orderData) {
   const errors = [];
-
   if (!orderData || typeof orderData !== 'object') {
     return { valid: false, errors: ['orderData must be an object'] };
   }
-
-  const requiredFields = {
-    sellerName: 'string',
-    sellerId: 'string',
-    municipality: 'string',
-    block: 'string',
-    parcel: 'string',
-    propertyAddress: 'string'
-  };
-
-  for (const [field, type] of Object.entries(requiredFields)) {
-    if (!orderData[field]) {
+  for (const field of REQUIRED_FIELDS) {
+    if (!orderData[field] || String(orderData[field]).trim() === '') {
       errors.push(`Missing required field: ${field}`);
-    } else if (typeof orderData[field] !== type) {
-      errors.push(`Field ${field} must be ${type}, got ${typeof orderData[field]}`);
     }
   }
-
-  const optionalFields = {
-    buyerName: 'string',
-    buyerId: 'string',
-    transactionType: 'string',
-    sellerAddress: 'string',
-    signatureData: 'string',
-    signedAt: 'string'
-  };
-
-  for (const [field, type] of Object.entries(optionalFields)) {
-    if (orderData[field] && typeof orderData[field] !== type) {
-      errors.push(`Optional field ${field} must be ${type}, got ${typeof orderData[field]}`);
-    }
-  }
-
-  return {
-    valid: errors.length === 0,
-    errors
-  };
+  return { valid: errors.length === 0, errors };
 }
 
 module.exports = {
@@ -381,5 +479,7 @@ module.exports = {
   generatePOABuffer,
   generatePOAToFile,
   validateOrderData,
-  formatHebrewDate
+  formatHebrewDate,
+  toVisual,
+  FIRM,
 };

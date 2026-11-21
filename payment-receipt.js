@@ -7,8 +7,8 @@ const PDFDocument = require('pdfkit');
 
 // Configuration
 const CONFIG = {
-  VAT_RATE: 0.17,
-  SERVICE_FEE: parseInt(process.env.SERVICE_FEE || '350')
+  VAT_RATE: 0.18,
+  SERVICE_FEE: parseInt(process.env.SERVICE_FEE || '199')
 };
 
 /**
@@ -72,11 +72,12 @@ async function generatePaymentReceiptPDF(paymentData) {
       doc.moveDown(0.5);
 
       doc.fontSize(10).font('Helvetica');
-      const subtotal = paymentData.subtotal || 0;
-      const serviceFee = paymentData.serviceFee || CONFIG.SERVICE_FEE;
-      const subtotalWithFee = subtotal + serviceFee;
-      const vat = paymentData.vat || Math.round(subtotalWithFee * CONFIG.VAT_RATE);
-      const total = paymentData.amount || (subtotalWithFee + vat);
+      // Price is final and VAT-inclusive
+      const total = Number(paymentData.amount) || CONFIG.SERVICE_FEE;
+      const subtotal = 0;
+      const subtotalWithFee = Math.round((total / (1 + CONFIG.VAT_RATE)) * 100) / 100;
+      const serviceFee = subtotalWithFee;
+      const vat = Math.round((total - subtotalWithFee) * 100) / 100;
 
       const paymentLines = [
         ['סכום בסיס:', `₪ ${subtotal.toLocaleString('he-IL')}`],
@@ -140,11 +141,12 @@ function generatePaymentReceiptHTML(paymentData) {
   const dateStr = now.toLocaleDateString('he-IL');
   const timeStr = now.toLocaleTimeString('he-IL');
 
-  const subtotal = paymentData.subtotal || 0;
-  const serviceFee = paymentData.serviceFee || CONFIG.SERVICE_FEE;
-  const subtotalWithFee = subtotal + serviceFee;
-  const vat = paymentData.vat || Math.round(subtotalWithFee * CONFIG.VAT_RATE);
-  const total = paymentData.amount || (subtotalWithFee + vat);
+  // Price is final and VAT-inclusive
+  const total = Number(paymentData.amount) || CONFIG.SERVICE_FEE;
+  const subtotal = 0;
+  const subtotalWithFee = Math.round((total / (1 + CONFIG.VAT_RATE)) * 100) / 100;
+  const serviceFee = subtotalWithFee;
+  const vat = Math.round((total - subtotalWithFee) * 100) / 100;
 
   return `
     <!DOCTYPE html>

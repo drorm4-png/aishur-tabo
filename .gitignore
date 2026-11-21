@@ -1,8 +1,41 @@
+# Dependencies
 node_modules/
-data/
-logs/
-uploads/
+
+# Environment variables
 .env
-*.backup
-package-lock.json
+.env.local
+.env.production
+
+# Database files
+data/*.db
+data/*.db-journal
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
 coverage/
+
+# Screenshots from automation
+uploads/screenshots/
+
+backups/
+_to_delete/
