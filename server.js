@@ -451,14 +451,14 @@ function loadParcels() {
   } catch (e) { logger.error('Parcel index failed to load', { error: e.message }); }
 }
 
-function startParcelBuild(source) {
+function startParcelBuild(source, onDone) {
   if (parcelBuild.running) return false;
   Object.assign(parcelBuild, { running: true, startedAt: new Date().toISOString(), finishedAt: null, log: [], error: null });
   const log = (m) => { parcelBuild.log.push(`${new Date().toISOString().slice(11, 19)} ${m}`); if (parcelBuild.log.length > 60) parcelBuild.log.shift(); };
   parcelBuilder.build(source || parcelBuilder.DEFAULT_SOURCE, parcels.DIR, log)
     .then(() => { parcels.close(); loadParcels(); log('המאגר נטען ופעיל'); })
     .catch((e) => { parcelBuild.error = e.message; log('שגיאה: ' + e.message); logger.error('Parcel build failed', { error: e.message }); })
-    .then(() => { parcelBuild.running = false; parcelBuild.finishedAt = new Date().toISOString(); });
+    .then(() => { parcelBuild.running = false; parcelBuild.finishedAt = new Date().toISOString(); if (onDone) onDone(); });
   return true;
 }
 
@@ -508,8 +508,41 @@ app.get('/api/admin/parcels', (req, res) => {
   res.json({ success: true, data: { index: parcels.status(), build: parcelBuild } });
 });
 
+/*
+ * data.gov.il blocks requests from cloud servers, so the admin's browser can
+ * fetch the zip and pass it on here in pieces. The file is kept only until
+ * the index is built.
+ */
+const PARCEL_ZIP = path.join(path.dirname(parcels.DIR), 'parcels-source.zip');
+app.post('/api/admin/parcels/upload', (req, res, next) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  next();
+}, express.raw({ type: 'application/octet-stream', limit: '20mb' }), (req, res) => {
+  if (parcelBuild.running) return res.status(409).json({ success: false, error: 'בנייה רצה כרגע' });
+  const offset = parseInt(req.query.offset, 10);
+  const total = parseInt(req.query.total, 10);
+  const body = req.body;
+  if (!Buffer.isBuffer(body) || !body.length || !(offset >= 0) || !(total > 0) || total > 2e9 || offset + body.length > total) {
+    return res.status(400).json({ success: false, error: 'חלק לא תקין' });
+  }
+  try {
+    fs.mkdirSync(path.dirname(PARCEL_ZIP), { recursive: true });
+    if (offset === 0) fs.writeFileSync(PARCEL_ZIP, Buffer.alloc(0));
+    const fd = fs.openSync(PARCEL_ZIP, 'r+');
+    try { fs.writeSync(fd, body, 0, body.length, offset); } finally { fs.closeSync(fd); }
+    res.json({ success: true, received: offset + body.length, size: fs.statSync(PARCEL_ZIP).size });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
 app.post('/api/admin/parcels/rebuild', (req, res) => {
   if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  if (req.body && req.body.uploaded === true) {
+    if (!fs.existsSync(PARCEL_ZIP)) return res.status(400).json({ success: false, error: 'לא הועלה קובץ' });
+    const started = startParcelBuild(PARCEL_ZIP, () => { try { fs.unlinkSync(PARCEL_ZIP); } catch (e) { /* ignore */ } });
+    return res.json({ success: true, started, build: parcelBuild });
+  }
   const src = req.body && req.body.source;
   if (src && !/^https:\/\/(e\.)?data\.gov\.il\//.test(src)) return res.status(400).json({ success: false, error: 'מקור לא מורשה' });
   const started = startParcelBuild(src);
