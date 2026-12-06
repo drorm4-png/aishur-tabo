@@ -224,13 +224,13 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://www.govmap.gov.il'],
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
       scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
-      imgSrc: ["'self'", 'data:', 'blob:', 'https://*.govmap.gov.il'],
-      connectSrc: ["'self'", 'https://www.govmap.gov.il', 'https://*.govmap.gov.il'],
-      frameSrc: ["'self'", 'https://www.govmap.gov.il'].concat((process.env.PAYMENT_FRAME_ORIGINS || 'https://direct.tranzila.com https://secure.cardcom.solutions').split(/\s+/).filter(Boolean)),
+      imgSrc: ["'self'", 'data:', 'blob:'],
+      connectSrc: ["'self'"],
+      frameSrc: ["'self'"].concat((process.env.PAYMENT_FRAME_ORIGINS || 'https://direct.tranzila.com https://secure.cardcom.solutions').split(/\s+/).filter(Boolean)),
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"]
@@ -425,6 +425,95 @@ function signatureLooksReal(dataUrl) {
 // Public, non-secret settings for the browser (the GovMap token is bound to this domain)
 app.get('/api/public-config', (req, res) => {
   res.json({ govmapToken: process.env.GOVMAP_TOKEN || null });
+});
+
+/*
+ * Block/parcel completion from the Survey of Israel open parcels layer
+ * (data.gov.il, open licence). No GovMap key needed. Address search uses
+ * Nominatim (OSM) or Google when GOOGLE_GEOCODING_KEY is set.
+ */
+const parcels = require('./parcels');
+const geocoder = require('./parcels/geocode');
+const parcelBuilder = require('./parcels/build');
+const parcelBuild = { running: false, startedAt: null, finishedAt: null, log: [], error: null };
+const geoLimiter = rateLimit({ windowMs: 60 * 1000, max: 30 });
+
+function sameTown(a, b) {
+  const n = (s) => geocoder.norm(s).replace(/^(עיריית|עירית|מועצה מקומית|מועצה אזורית|מ\.?א\.?|מ\.?מ\.?)\s*/, '').replace(/[־\s]+/g, ' ').replace(/יי/g, 'י').replace(/וו/g, 'ו');
+  const x = n(a), y = n(b);
+  return !!x && !!y && (x === y || x.includes(y) || y.includes(x));
+}
+
+function loadParcels() {
+  try {
+    const s = parcels.load();
+    if (s && s.ready) logger.info('Parcel index loaded', { count: s.count, builtAt: s.builtAt });
+  } catch (e) { logger.error('Parcel index failed to load', { error: e.message }); }
+}
+
+function startParcelBuild(source) {
+  if (parcelBuild.running) return false;
+  Object.assign(parcelBuild, { running: true, startedAt: new Date().toISOString(), finishedAt: null, log: [], error: null });
+  const log = (m) => { parcelBuild.log.push(`${new Date().toISOString().slice(11, 19)} ${m}`); if (parcelBuild.log.length > 60) parcelBuild.log.shift(); };
+  parcelBuilder.build(source || parcelBuilder.DEFAULT_SOURCE, parcels.DIR, log)
+    .then(() => { parcels.close(); loadParcels(); log('המאגר נטען ופעיל'); })
+    .catch((e) => { parcelBuild.error = e.message; log('שגיאה: ' + e.message); logger.error('Parcel build failed', { error: e.message }); })
+    .then(() => { parcelBuild.running = false; parcelBuild.finishedAt = new Date().toISOString(); });
+  return true;
+}
+
+app.get('/api/geo/status', (req, res) => {
+  res.json({ parcels: parcels.status(), geocoder: process.env.GOOGLE_GEOCODING_KEY ? 'google+osm' : 'osm' });
+});
+
+// Block + parcel -> locality, authority and an approximate street address
+app.get('/api/geo/by-parcel', geoLimiter, async (req, res) => {
+  const st = parcels.status();
+  if (!st.ready) return res.json({ found: false, reason: 'not_ready' });
+  const gush = String(req.query.gush || '').replace(/\D/g, '');
+  const helka = String(req.query.helka || '').split(/[\/\\\-\s]/)[0].replace(/\D/g, '');
+  if (!gush || !helka) return res.status(400).json({ found: false, reason: 'bad_input' });
+  const rows = parcels.byParcel(gush, helka) || [];
+  if (!rows.length) return res.json({ found: false, reason: 'no_parcel' });
+  const p = rows[0];
+  let address = null;
+  if (p.point && req.query.address !== '0') {
+    const r = await geocoder.reverse(p.point.lat, p.point.lon);
+    if (r && r.street) address = { street: r.street, number: r.number, city: p.locality || r.city, approx: true };
+  }
+  res.json({ found: true, gush: p.gush, helka: p.helka, locality: p.locality, authority: p.authority, legalArea: p.legalArea, multiple: rows.length > 1, address, attribution: st.attribution });
+});
+
+// Street address -> block + parcel (only when the address resolves to a building)
+app.get('/api/geo/by-address', geoLimiter, async (req, res) => {
+  const st = parcels.status();
+  if (!st.ready) return res.json({ found: false, reason: 'not_ready' });
+  const a = geocoder.parseAddress(String(req.query.address || '').slice(0, 200), String(req.query.city || '').slice(0, 80));
+  if (req.query.street) a.street = String(req.query.street).slice(0, 80);
+  if (req.query.number) a.number = String(req.query.number).replace(/\D/g, '').slice(0, 5);
+  if (!a.street || !a.number || !a.city) return res.json({ found: false, reason: 'incomplete_address' });
+  const g = await geocoder.geocode(a);
+  if (!g) return res.json({ found: false, reason: 'address_not_found' });
+  if (g.precision === 'street') return res.json({ found: false, reason: 'house_not_found' });
+  const p = parcels.byPoint(g.lat, g.lon);
+  if (!p) return res.json({ found: false, reason: 'no_parcel' });
+  if (!sameTown(p.locality, a.city) && !sameTown(p.authority, a.city)) {
+    return res.json({ found: false, reason: 'town_mismatch' });
+  }
+  res.json({ found: true, gush: p.gush, helka: p.helka, locality: p.locality, authority: p.authority, precision: g.precision, provider: g.provider, attribution: st.attribution });
+});
+
+app.get('/api/admin/parcels', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  res.json({ success: true, data: { index: parcels.status(), build: parcelBuild } });
+});
+
+app.post('/api/admin/parcels/rebuild', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const src = req.body && req.body.source;
+  if (src && !/^https:\/\/(e\.)?data\.gov\.il\//.test(src)) return res.status(400).json({ success: false, error: 'מקור לא מורשה' });
+  const started = startParcelBuild(src);
+  res.json({ success: true, started, build: parcelBuild });
 });
 
 function isAdmin(req) {
@@ -2003,6 +2092,10 @@ app.use((err, req, res, next) => {
 if (require.main === module) {
   // Initialize database first (async)
   initializeDatabase().then(() => {
+  setImmediate(() => {
+    loadParcels();
+    if (!parcels.status().ready && process.env.PARCELS_AUTOBUILD === '1') startParcelBuild();
+  });
   const server = app.listen(PORT, () => {
     const message = `
 ╔════════════════════════════════════════════════════════════════╗
