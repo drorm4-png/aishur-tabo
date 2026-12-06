@@ -1002,6 +1002,7 @@
                                 ${o.signedAt ? `<button class="btn btn-small btn-success" onclick="openModal('certify', '${esc(o.id)}')">✍️ ${o.attorneyCert && o.attorneyCert.certifiedAt ? 'אשר חתימה מחדש' : 'אישור חתימת עו"ד'}</button>` : ''}
                                 <button class="btn btn-small" onclick="openModal('updateStatus', '${esc(o.id)}')">🔄 עדכן סטטוס</button>
                                 <button class="btn btn-small" onclick="openModal('approval', '${esc(o.id)}')">📤 העלה אישור עירייה ללקוח</button>
+                                <button class="btn btn-small" onclick="openModal('debt', '${esc(o.id)}')">🧾 דרישת תשלום מהרשות</button>
                             </div>
                             <div class="detail-label" style="margin-top:16px;">משלוח לרשות ולוועדה</div>
                             <div id="dispatch-${esc(o.id)}" style="font-size:14px;">טוען...</div>
@@ -1170,6 +1171,15 @@
                     <input type="checkbox" id="certConfirm" style="margin-top:3px;">
                     <span>אני מאשר שזיהיתי את החותם ושהחתימה על ייפוי הכוח היא שלו.</span>
                 </label>`;
+        } else if (action === 'debt') {
+            const o = ordersCache.find(x => x.id === orderId) || {};
+            title.textContent = 'העברת דרישת תשלום מהרשות ללקוח';
+            body.innerHTML = `
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">הלקוח יקבל מייל: "התקבלה מהרשות ... דרישת תשלום בסך ... ש"ח בגין הנכס ב...". התשלום נעשה ישירות לרשות, והלקוח מתבקש להחזיר אסמכתה. ${o.email ? "יישלח אל " + esc(o.email) + '.' : '<strong>להזמנה אין כתובת מייל, ההודעה לא תישלח.</strong>'}</p>
+                <div class="form-group"><label>הרשות</label><input type="text" id="debtAuthority" value="${esc(o.municipality || '')}"></div>
+                <div class="form-group"><label>סכום בש"ח</label><input type="text" id="debtAmount" inputmode="decimal" placeholder="לדוגמה: 1,250"></div>
+                <div class="form-group"><label>כתובת הנכס</label><input type="text" id="debtAddress" value="${esc(o.propertyAddress || '')}"></div>
+                <div class="form-group"><label>דרישת התשלום מהרשות (PDF או תמונה)</label><input type="file" id="debtFile" accept="application/pdf,.pdf,image/png,image/jpeg"></div>`;
         } else if (action === 'approval') {
             title.textContent = 'העלאת אישור עירייה ללקוח';
             body.innerHTML = `
@@ -1218,6 +1228,17 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ form: document.getElementById('certForm').value, identityCheck: document.getElementById('certIdentity').value, identityConfirmed: true })
             }).then(r => r.json()).then(d => afterAction(d, 'החתימה אושרה וייפוי הכוח הופק מחדש')).catch(e => alert('שגיאה: ' + e.message));
+        } else if (currentAction === 'debt') {
+            const amount = document.getElementById('debtAmount').value.trim();
+            if (!amount) { alert('יש להזין סכום'); return; }
+            const fd = new FormData();
+            fd.append('authority', document.getElementById('debtAuthority').value.trim());
+            fd.append('amount', amount);
+            fd.append('propertyAddress', document.getElementById('debtAddress').value.trim());
+            const f = document.getElementById('debtFile').files[0];
+            if (f) fd.append('file', f);
+            fetchAdmin(`/api/admin/orders/${id}/debt-notice`, { method: 'POST', body: fd })
+                .then(r => r.json()).then(d => afterAction(d, 'דרישת התשלום נשלחה ללקוח')).catch(e => alert('שגיאה: ' + e.message));
         } else if (currentAction === 'approval') {
             const f = document.getElementById('approvalFile').files[0];
             if (!f) { alert('יש לבחור קובץ PDF'); return; }

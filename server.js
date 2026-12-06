@@ -87,7 +87,7 @@ if (IS_PROD) {
 /**
  * E-mail the office (non-blocking helper). Silent no-op until SMTP is configured.
  */
-async function sendMailTo(to, subject, text) {
+async function sendMailTo(to, subject, text, attachments) {
   try {
     if (!to || !process.env.SMTP_USER || !process.env.SMTP_PASS) return false;
     if (process.env.SMTP_USER === 'test@test.com') return false;
@@ -99,7 +99,11 @@ async function sendMailTo(to, subject, text) {
       secure: port === 465,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
     });
-    await transport.sendMail({ from: process.env.SENDER_EMAIL || process.env.SMTP_USER, to, subject, text });
+    await transport.sendMail({
+      from: process.env.SENDER_EMAIL || process.env.SMTP_USER, to, subject, text,
+      replyTo: process.env.REPLY_TO_EMAIL || undefined,
+      attachments: (attachments || []).filter((a) => a && a.path && fs.existsSync(a.path)),
+    });
     return true;
   } catch (e) {
     console.error('sendMailTo failed:', e.message);
@@ -1760,6 +1764,48 @@ app.post('/api/admin/orders/:id/approval', (req, res, next) => {
   } catch (err) {
     console.error('Error uploading approval:', err);
     res.status(500).json({ success: false, error: 'Failed to upload approval' });
+  }
+});
+
+/**
+ * POST /api/admin/orders/:id/debt-notice
+ * Passes the authority's payment demand on to the client (the debt is paid
+ * by the client directly to the authority, not through the site)
+ */
+app.post('/api/admin/orders/:id/debt-notice', (req, res, next) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  next();
+}, upload.single('file'), async (req, res) => {
+  const tmp = req.file && req.file.path;
+  try {
+    const order = db.getOrderById(req.params.id);
+    if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
+    if (!order.client_email) return res.status(400).json({ success: false, error: 'להזמנה אין כתובת מייל' });
+    const b = req.body || {};
+    const amount = String(b.amount || '').replace(/[^\d.,]/g, '').slice(0, 20);
+    if (!amount) return res.status(400).json({ success: false, error: 'יש להזין סכום' });
+    const authority = String(b.authority || order.municipality_code || '').slice(0, 80) || 'הרשות';
+    const address = String(b.propertyAddress || order.property_address || '').slice(0, 200);
+    const attachments = [];
+    if (req.file) {
+      const ext = (path.extname(req.file.originalname || '').toLowerCase().match(/^\.(pdf|png|jpe?g)$/) || ['.pdf'])[0];
+      attachments.push({ filename: `דרישת-תשלום-${authority}${ext}`, path: tmp });
+    }
+    const name = order.seller_name || order.client_name || '';
+    const text = `שלום${name ? ' ' + name : ''},\n\n` +
+      `התקבלה מהרשות ${authority} דרישת תשלום בסך ${amount} ש"ח בגין הנכס ב${address || 'נכס שבהזמנה'}. האישור יונפק לאחר התשלום. ` +
+      `התשלום נעשה ישירות לרשות, לפי הפרטים במסמך המצורף. אחרי התשלום שלח לנו את האסמכתה במענה להודעה זו, ונמשיך בטיפול.\n\n` +
+      `מספר הזמנה: ${order.id}\n\nאישורטאבו, דרור מנור\nטלפון 054-7773789 | dror@manor.law`;
+    const sent = await sendMailTo(order.client_email, `דרישת תשלום מ${authority} לפני הנפקת האישור | הזמנה ${order.id}`, text, attachments);
+    if (!sent) return res.status(502).json({ success: false, error: 'שליחת המייל נכשלה' });
+    db.updateOrder(order.id, { notes: `${order.notes ? order.notes + '\n' : ''}${new Date().toISOString().slice(0, 10)}: נשלחה ללקוח דרישת תשלום מ${authority} בסך ${amount} ש"ח. ממתין לאסמכתה.` });
+    db.logAudit(order.id, 'debt_notice_sent', { authority, amount, attached: !!req.file });
+    res.json({ success: true, data: adminOrderView(db.getOrderById(order.id)) });
+  } catch (err) {
+    console.error('Error sending debt notice:', err);
+    res.status(500).json({ success: false, error: 'Failed to send debt notice' });
+  } finally {
+    if (tmp) { try { fs.unlinkSync(tmp); } catch (e) { /* ignore */ } }
   }
 });
 
