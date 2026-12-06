@@ -290,7 +290,7 @@ const DOC_TYPES = ['id', 'buyerId', 'contract', 'nesach', 'arnona', 'lease', 'tx
 const DOC_LABELS_HE = { id: 'ת"ז מוכר', buyerId: 'ת"ז קונה', contract: 'חוזה', nesach: 'נסח', arnona: 'ארנונה', lease: 'חוזה שכירות', txDocs: 'מסמך עסקה', other: 'מסמך נוסף' };
 
 function cleanUploadedFiles(files) {
-  const out = {};
+  const out = Object.fromEntries(DOC_TYPES.map((t) => [t, []]));
   if (!files || typeof files !== 'object' || Array.isArray(files)) return out;
   for (const type of DOC_TYPES) {
     out[type] = [].concat(files[type] || []).filter((u) => {
