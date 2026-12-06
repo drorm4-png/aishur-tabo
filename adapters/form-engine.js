@@ -144,7 +144,7 @@ async function firstVisible(page, selectors) {
  * contact: { portalUrl }
  */
 async function run(profile, packet, contact, opts = {}) {
-  const pre = profile.precheck ? profile.precheck(packet) : null;
+  const pre = profile.precheck ? profile.precheck(packet, contact) : null;
   if (pre) return { status: 'manual_required', reason: pre };
 
   const dir = path.join(path.dirname(packet.poaPath), profile.name);
@@ -164,6 +164,9 @@ async function run(profile, packet, contact, opts = {}) {
   try {
     await page.goto(contact.portalUrl, { waitUntil: 'networkidle' });
     await page.waitForTimeout(profile.loadWait || 3000);
+    // Never fill a page that is not a land registry (טאבו) form, e.g. a general payment gateway
+    const firstText = await page.evaluate(() => `${document.title} ${document.body.innerText}`);
+    if (!(profile.expectText || /טאבו|רשם המקרקעין|לשכת רישום/).test(firstText)) return stop('הדף שנפתח אינו טופס אישור לטאבו');
     const rules = profile.rules(packet.order).filter((r) => r.kind === 'radio' || (r.kind === 'select' && r.option) || (r.value !== undefined && r.value !== null && String(r.value).trim() !== ''))
       .map((r) => ({ ...r, label: r.label.source || r.label, notLabel: r.notLabel && (r.notLabel.source || r.notLabel), group: r.group && (r.group.source || r.group), option: r.option && (r.option.source || r.option) }));
     const fileRules = profile.files(packet);

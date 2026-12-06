@@ -92,7 +92,10 @@ const profiles = {
     match: /cityforms\.co\.il/i,
     next: ['input[id^=btnNextStep]', 'input[value*="לשלב הבא"]', 'button:has-text("לשלב הבא")'],
     submit: ['input[type=submit][value*="שלח"]', 'input[type=submit][value*="שליחה"]', 'button:has-text("שליחה")', 'input[value*="שליחת"]', 'button:has-text("שלח")', 'input[type=submit]'],
-    precheck: (p) => {
+    precheck: (p, contact) => {
+      // ProcessOneClick without a subject (SUG) is City4U's general payment gateway, not the tabu form
+      const url = String((contact && contact.portalUrl) || '');
+      if (!/Process=[A-Za-z]*Tabo|SUG=\d+/i.test(url)) return 'קישור CityForms ללא קוד תהליך של טאבו. יש להשלים במאגר הרשויות את הקישור לטופס הטאבו עצמו';
       const q = p.order.questionnaire || {};
       return (q.payerNumber || q.arnonaAccount) && q.propertyNumber ? null : 'חסרים מספר משלם ומספר נכס מחשבון הארנונה, שנדרשים לזיהוי בטופס';
     },
