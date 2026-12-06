@@ -334,6 +334,19 @@ async function dispatchToAuthority(orderId, target, opts = {}) {
   if (already && !opts.resend) return { sent: false, reason: `כבר נשלח ב-${already.sent_at}`, dispatch: already };
 
   const c = resolveContact(p.authority, target);
+
+  // Online form adapters (CityForms first). Live submission needs PORTAL_SUBMIT=1.
+  if (!c.ok && c.channel === 'portal' && c.portalUrl && /cityforms\.co\.il/i.test(c.portalUrl)) {
+    if (getDispatches(orderId).some((d) => d.target === target && d.status === 'sent') && !opts.resend) return { sent: false, reason: 'כבר הוגש' };
+    const live = process.env.PORTAL_SUBMIT === '1';
+    const r = await require('./adapters/cityforms').run(p, c, { submit: live });
+    const status = r.status === 'submitted' ? 'sent' : r.status === 'dry_run' ? 'dry_run' : 'manual_required';
+    recordDispatch({ order_id: orderId, target, authority_name: p.authority.name, channel: 'cityforms', recipient: c.portalUrl, status, message_id: r.reference, attachments: r.screenshots && r.screenshots.map((s) => path.basename(s)), error: r.reason, approved_by: opts.approvedBy || 'auto', sent_at: status === 'sent' ? new Date().toISOString() : null });
+    db.logAudit(orderId, 'portal_run', { target, status: r.status, reason: r.reason, reference: r.reference });
+    if (status === 'sent' && !p.row.submitted_at) db.updateOrder(orderId, { status: 'submitted', submitted_at: new Date().toISOString() });
+    return { sent: status === 'sent', reason: r.reason || (status === 'dry_run' ? 'מצב ניסיון: הטופס מולא ונעצר לפני שליחה' : undefined), reference: r.reference, screenshots: r.screenshots };
+  }
+
   if (!c.ok) {
     const st = c.skip ? 'not_needed' : 'manual_required';
     if (getDispatches(orderId).some((d) => d.target === target && d.status === st)) return { sent: false, reason: c.reason, portalUrl: c.portalUrl };

@@ -1353,9 +1353,15 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>מספר חשבון ארנונה (מופיע בחשבון הארנונה):</label>
-                                <input type="text" id="q-arnonaAccount" inputmode="numeric" placeholder="מספר משלם או מספר נכס">
+                                <label>מספר משלם בארנונה (מופיע בחשבון הארנונה):</label>
+                                <input type="text" id="q-payerNumber" inputmode="numeric" placeholder="מספר משלם">
                             </div>
+                            <div class="form-group">
+                                <label>מספר נכס בארנונה (מופיע בחשבון הארנונה):</label>
+                                <input type="text" id="q-propertyNumber" inputmode="numeric" placeholder="מספר נכס">
+                            </div>
+                        </div>
+                        <div class="form-row">
                             <div class="form-group">
                                 <label>סכום העסקה בש"ח:</label>
                                 <input type="text" id="q-salePrice" inputmode="numeric" placeholder="לדוגמה: 2500000">
@@ -2166,7 +2172,7 @@ let paymentCheckInterval = null;
 
 function collectQuestionnaire() {
     const q = {};
-    ['subParcel', 'propertyUse', 'arnonaAccount', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges'].forEach(k => {
+    ['subParcel', 'propertyUse', 'payerNumber', 'propertyNumber', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges'].forEach(k => {
         const el = document.getElementById('q-' + k);
         if (el && String(el.value).trim()) q[k] = String(el.value).trim();
     });

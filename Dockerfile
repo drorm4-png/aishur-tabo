@@ -1,8 +1,8 @@
 # אישורטאבו - production image
-FROM node:20-slim
+# Playwright base image: Chromium is needed for the online-form adapters (adapters/cityforms.js)
+FROM mcr.microsoft.com/playwright:v1.59.1-noble
 ENV NODE_ENV=production \
     TZ=Asia/Jerusalem \
-    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
     PORT=3000
 WORKDIR /app
 COPY package*.json ./

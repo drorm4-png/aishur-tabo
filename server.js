@@ -26,7 +26,7 @@ const authorityDispatch = require('./authority-dispatch');
 function cleanQuestionnaire(q) {
   const out = {};
   if (!q || typeof q !== 'object') return out;
-  const allowed = ['subParcel', 'propertyUse', 'arnonaAccount', 'contractDate', 'possessionDate', 'salePrice', 'buildingChanges', 'rmiRegistered', 'sellerIsRegisteredOwner', 'certificateDelivery', 'notes'];
+  const allowed = ['payerNumber', 'propertyNumber', 'subParcel', 'propertyUse', 'arnonaAccount', 'contractDate', 'possessionDate', 'salePrice', 'buildingChanges', 'rmiRegistered', 'sellerIsRegisteredOwner', 'certificateDelivery', 'notes'];
   for (const k of allowed) {
     if (q[k] !== undefined && q[k] !== null && String(q[k]).trim() !== '') out[k] = String(q[k]).trim().slice(0, 500);
   }

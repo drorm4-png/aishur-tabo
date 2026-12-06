@@ -176,7 +176,9 @@ function generateRequestLetter(order, target, authority) {
     `סוג העסקה: ${txType}`,
   ];
   if (q.propertyUse) details.push(`שימוש בנכס: ${PROPERTY_USE[q.propertyUse] || q.propertyUse}`);
-  if (q.arnonaAccount) details.push(`מספר חשבון ארנונה או מספר נכס: ${q.arnonaAccount}`);
+  if (q.payerNumber || q.arnonaAccount) details.push(`מספר משלם בארנונה: ${q.payerNumber || q.arnonaAccount}`);
+  if (q.propertyNumber) details.push(`מספר נכס בארנונה: ${q.propertyNumber}`);
+  if (q.possessionDate) details.push(`תאריך מסירת החזקה: ${formatHebrewDate(q.possessionDate)}`);
   if (q.contractDate) details.push(`תאריך ההסכם: ${formatHebrewDate(q.contractDate)}`);
   if (q.salePrice && target === 'committee') details.push(`תמורה לפי ההסכם: ${Number(q.salePrice).toLocaleString('he-IL')} ש"ח`);
   if (target === 'committee' && q.buildingChanges) {
