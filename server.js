@@ -106,7 +106,7 @@ async function sendMailTo(to, subject, text) {
   }
 }
 
-async function notifyOffice(subject, text) {
+async function notifyOffice(subject, text, attachments) {
   try {
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.ADMIN_EMAIL) return;
     if (process.env.SMTP_USER === 'test@test.com') return;
@@ -118,12 +118,14 @@ async function notifyOffice(subject, text) {
       secure: port === 465,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
     });
-    await transport.sendMail({
+    const info = await transport.sendMail({
       from: process.env.SENDER_EMAIL || process.env.SMTP_USER,
       to: process.env.ADMIN_EMAIL,
       subject,
-      text
+      text,
+      attachments: (attachments || []).filter((a) => a && a.path && fs.existsSync(a.path))
     });
+    console.log(`[MAIL] office notified: ${subject} (${info.messageId})`);
   } catch (e) {
     console.error('notifyOffice failed:', e.message);
   }
@@ -258,23 +260,45 @@ const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 }, // 10MB per file
   fileFilter: (req, file, cb) => {
-    // Accept common document types
-    const allowedMimes = [
-      'application/pdf',
-      'image/jpeg',
-      'image/png',
-      'image/jpg',
-      'application/msword',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-    ];
-
-    if (allowedMimes.includes(file.mimetype)) {
-      cb(null, true);
-    } else {
-      cb(new Error('Invalid file type. Only PDF, images, and documents are allowed.'));
-    }
+    // First pass by extension; the real type is checked from the file bytes after saving
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    if (['.pdf', '.jpg', '.jpeg', '.png', '.heic', '.heif', '.doc', '.docx'].includes(ext)) cb(null, true);
+    else cb(new Error('UNSUPPORTED_TYPE'));
   }
 });
+
+/** Real file type from its first bytes (never trust the client's mimetype or name). */
+function sniffFileType(filepath) {
+  const fd = fs.openSync(filepath, 'r');
+  const b = Buffer.alloc(16);
+  fs.readSync(fd, b, 0, 16, 0);
+  fs.closeSync(fd);
+  if (b.slice(0, 4).toString('latin1') === '%PDF') return 'pdf';
+  if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return 'jpg';
+  if (b.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]))) return 'png';
+  if (b.slice(4, 8).toString('latin1') === 'ftyp' && /^(heic|heix|hevc|mif1|msf1|heim|heis)/.test(b.slice(8, 12).toString('latin1'))) return 'heic';
+  if (b.slice(0, 4).equals(Buffer.from([0xD0, 0xCF, 0x11, 0xE0]))) return 'doc';
+  if (b[0] === 0x50 && b[1] === 0x4B && b[2] === 0x03 && b[3] === 0x04) return 'docx';
+  return null;
+}
+
+/** Keep only files this site uploaded and signed (blocks attaching other orders' files). */
+function cleanUploadedFiles(files) {
+  const out = {};
+  if (!files || typeof files !== 'object' || Array.isArray(files)) return out;
+  for (const type of ['contract', 'id', 'arnona', 'nesach']) {
+    out[type] = [].concat(files[type] || []).filter((u) => {
+      const str = String(u || '');
+      const fname = decodeURIComponent(str.split('?')[0].split('/').pop() || '');
+      const t = (str.split('?')[1] || '').split('&').map((kv) => kv.split('=')).find(([k]) => k === 't');
+      return /^upl-[\w-]+\.(pdf|jpg|png|heic|doc|docx)$/.test(fname) && t && verifyFileToken(fname, t[1]);
+    }).slice(0, 10).map((u) => {
+      const fname = decodeURIComponent(String(u).split('?')[0].split('/').pop());
+      return `/api/uploads/${encodeURIComponent(fname)}?t=${fileToken(fname)}`;
+    });
+  }
+  return out;
+}
 
 // Rate limiting
 const limiter = rateLimit({
@@ -352,9 +376,10 @@ function validateOrderData(data) {
   }
 
   // Validate phone format (basic Israeli format)
-  const phoneRegex = /^(\+?972|0)?[1-9]\d{1,2}-?\d{3}-?\d{4}$/;
-  if (data.phone && !phoneRegex.test(data.phone.replace(/\s/g, ''))) {
-    errors.push('Invalid phone format');
+  // Israeli phone: mobile (10 digits) or landline (9 digits), with or without +972
+  if (has('phone')) {
+    const d = String(data.phone).replace(/\D/g, '').replace(/^972/, '0');
+    if (!/^0[2-9]\d{7,8}$/.test(d)) errors.push('Invalid phone format');
   }
 
   return errors;
@@ -363,9 +388,37 @@ function validateOrderData(data) {
 /**
  * Check admin authorization
  */
+/**
+ * A real handwritten signature, not a tap or a blank canvas (QA 6.12).
+ * Counts drawn pixels and the width they span.
+ */
+function signatureLooksReal(dataUrl) {
+  return new Promise((resolve) => {
+    try {
+      const PNG = require('png-js');
+      const png = new PNG(Buffer.from(String(dataUrl).split(',')[1] || '', 'base64'));
+      png.decode((px) => {
+        let ink = 0, minX = Infinity, maxX = -1;
+        for (let i = 3, p = 0; i < px.length; i += 4, p++) {
+          if (px[i] > 0) {
+            ink++;
+            const x = p % png.width;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+          }
+        }
+        const area = png.width * png.height || 1;
+        resolve(ink / area >= 0.0015 && (maxX - minX) >= png.width * 0.1);
+      });
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
+
 function isAdmin(req) {
   const expected = process.env.ADMIN_PASSWORD;
-  const given = req.headers['x-admin-password'] || req.query.adminPassword;
+  const given = req.headers['x-admin-password'];
   if (!expected || !given || typeof given !== 'string') return false;
   const a = crypto.createHash('sha256').update(given).digest();
   const b = crypto.createHash('sha256').update(expected).digest();
@@ -378,7 +431,9 @@ function isAdmin(req) {
 app.get('/health', (req, res) => {
   try {
     const health = monitoring.healthCheck();
-    const statusCode = health.status === 'healthy' ? 200 : 503;
+    const statusCode = health.status === 'error' ? 503 : 200;
+    // Public view: status only. Order counts and internals are for the admin.
+    if (!isAdmin(req)) return res.status(statusCode).json({ status: health.status, timestamp: health.timestamp || new Date().toISOString() });
     res.status(statusCode).json(health);
   } catch (err) {
     logger.error('Health check failed', { error: err.message });
@@ -422,8 +477,7 @@ app.get('/api/municipalities', (req, res) => {
     const { search } = req.query;
 
     // Real directory of all 256 local authorities (authorities.json)
-    let result = authorityDispatch.listAuthorities(search);
-    if (!result.length && search) result = searchMunicipalities(search);
+    const result = authorityDispatch.listAuthorities(search);
 
     res.json({
       success: true,
@@ -469,7 +523,14 @@ app.post('/api/orders', async (req, res) => {
       return res.status(400).json({
         success: false,
         error: 'Validation failed',
-        details: errors
+        details: errors,
+        message: errors.map((e) => ({
+          'Missing required field: sellerName': 'יש למלא את שם המוכר',
+          'Missing required field: phone or email': 'יש למלא טלפון או דוא"ל',
+          'Missing required field: propertyAddress or block and parcel': 'יש למלא כתובת נכס, או גוש וחלקה',
+          'Invalid email format': 'כתובת הדוא"ל אינה תקינה',
+          'Invalid phone format': 'מספר הטלפון אינו תקין'
+        })[e] || e).join('. ')
       });
     }
 
@@ -491,27 +552,27 @@ app.post('/api/orders', async (req, res) => {
         message: 'יש לאשר את תנאי השימוש ולחתום על ייפוי הכוח לפני פתיחת ההזמנה'
       });
     }
+    if (!(await signatureLooksReal(sig))) {
+      return res.status(400).json({
+        success: false,
+        error: 'Signature too short',
+        message: 'החתימה קצרה מדי. יש לחתום בחתימה מלאה בתיבת החתימה'
+      });
+    }
     const signedAt = new Date().toISOString();
     const questionnaire = cleanQuestionnaire(req.body.questionnaire);
     const sellerAddress = String(req.body.sellerAddress || '').trim().slice(0, 200);
     const cleanPhone = String(req.body.phone || '').replace(/\D/g, '');
 
-    // Verify municipality exists: first the real authorities directory, then the legacy list
-    let municipality = authorityDispatch.resolveAuthority(req.body.municipality);
-    if (!municipality) municipality = getMunicipalityById(req.body.municipality);
-    if (!municipality && /^\d+$/.test(String(req.body.municipality))) {
-      municipality = getMunicipalityById(Number(req.body.municipality));
-    }
-    if (!municipality) {
-      // Try searching by name
-      const found = searchMunicipalities(req.body.municipality);
-      municipality = found.length > 0 ? found[0] : null;
-    }
+    // Resolve the authority only against the real directory (authorities.json).
+    // The client sends the authority name; numeric ids are directory positions only.
+    let municipality = authorityDispatch.resolveAuthority(req.body.municipalityName || req.body.municipality);
     // Municipality is optional at order time; the office completes it later
     if (!municipality) {
       municipality = { name: '' };
     }
-    const missingDetails = missingOrderDetails(req.body, municipality);
+    const cleanFiles = cleanUploadedFiles(req.body.files);
+    const missingDetails = missingOrderDetails({ ...req.body, files: cleanFiles }, municipality);
 
     // Create new order
     const orderId = generateOrderId();
@@ -536,7 +597,7 @@ app.post('/api/orders', async (req, res) => {
       signature_data: sig,
       terms_accepted: true,
       signed_at: signedAt,
-      documents: req.body.files || []
+      documents: cleanFiles
     });
 
     // Log audit entry
@@ -609,10 +670,41 @@ app.post('/api/orders', async (req, res) => {
       // Non-blocking: order still created even if pipeline start fails
     }
 
-    notifyOffice(
-      `אישורטאבו: הזמנה חדשה ${orderId}`,
-      `התקבלה הזמנה חדשה וייפוי כוח חתום.${missingDetails.length ? `\n\nחסרים פרטים להשלמה: ${missingDetails.join(', ')}` : ''}\n\nמספר הזמנה: ${orderId}\nלקוח: ${req.body.sellerName}\nטלפון: ${cleanPhone}\nדוא"ל: ${req.body.email}\nרשות: ${municipality.name || req.body.municipality}\nנכס: ${req.body.propertyAddress} (גוש ${req.body.block} חלקה ${req.body.parcel})\nסכום: ${SERVICE_PRICE} ש"ח כולל מע"מ\nמצב תשלום: ממתין\n\nלניהול: ${(process.env.BASE_URL || '')}/admin`
-    );
+    // New lead -> office mailbox, with the signed POA and the client's files attached
+    {
+      const val = (v) => (v == null || String(v).trim() === '' ? '-' : String(v).trim());
+      const uploadsDir = path.join(__dirname, 'uploads');
+      const docLabel = { contract: 'חוזה', id: 'תעודת-זהות', arnona: 'ארנונה', nesach: 'נסח' };
+      const attachments = [{ filename: `ייפוי-כוח-חתום-${orderId}.pdf`, path: path.join(uploadsDir, `poa-${orderId}.pdf`) }];
+      for (const [type, list] of Object.entries(cleanFiles)) {
+        list.forEach((u, i) => {
+          const fname = decodeURIComponent(String(u).split('?')[0].split('/').pop());
+          attachments.push({ filename: `${docLabel[type] || type}-${i + 1}${path.extname(fname)}`, path: path.join(uploadsDir, fname) });
+        });
+      }
+      notifyOffice(
+        `ליד חדש באישורטאבו: ${val(req.body.sellerName)} | ${val(municipality.name || req.body.municipality)} | ${orderId}`,
+        [
+          'התקבלה הזמנה חדשה באתר, וייפוי הכוח החתום מצורף.',
+          missingDetails.length ? `\nחסרים פרטים להשלמה: ${missingDetails.join(', ')}` : '',
+          '',
+          `מספר הזמנה: ${orderId}`,
+          `שם: ${val(req.body.sellerName)}`,
+          `ת.ז.: ${val(req.body.sellerId)}`,
+          `טלפון: ${val(cleanPhone)}`,
+          `דוא"ל: ${val(req.body.email)}`,
+          `רשות: ${val(municipality.name || req.body.municipality)}`,
+          `נכס: ${val(req.body.propertyAddress)}`,
+          `גוש: ${val(req.body.block)}  חלקה: ${val(req.body.parcel)}${req.body.subParcel ? `  תת חלקה: ${req.body.subParcel}` : ''}`,
+          `קונה: ${val(req.body.buyerName)}`,
+          `סכום: ${SERVICE_PRICE} ש"ח כולל מע"מ (מצב תשלום: ממתין)`,
+          `קבצים מצורפים: ${attachments.length}`,
+          '',
+          `לניהול ההזמנה: ${(process.env.BASE_URL || 'https://www.ishurtabu.co.il')}/admin`
+        ].join('\n'),
+        attachments
+      );
+    }
 
     res.status(201).json({
       success: true,
@@ -659,8 +751,12 @@ app.get('/api/orders', (req, res) => {
   try {
     const { phone } = req.query;
 
+    if (phone && !isAdmin(req)) {
+      // A phone number alone must never reveal orders (QA 6.12). Clients track with order id + phone.
+      return res.status(403).json({ success: false, error: 'Order id required', message: 'למעקב יש להזין מספר הזמנה וטלפון בעמוד מעקב הזמנה' });
+    }
     if (phone) {
-      // Search by phone
+      // Search by phone (admin only)
       const digits = String(phone).replace(/\D/g, '');
       if (digits.length < 9) {
         return res.status(400).json({ success: false, error: 'Full phone number required', message: 'יש להזין מספר טלפון מלא' });
@@ -713,7 +809,7 @@ app.put('/api/orders/:id/status', (req, res) => {
     }
 
     const { status, notes } = req.body;
-    const validStatuses = ['new', 'paid', 'processing', 'submitted', 'completed', 'failed', 'rejected', 'cancelled'];
+    const validStatuses = ['new', 'paid', 'processing', 'submitted', 'completed', 'failed', 'rejected', 'cancelled', 'cancel_requested'];
 
     if (!status || !validStatuses.includes(status)) {
       return res.status(400).json({
@@ -759,36 +855,50 @@ app.put('/api/orders/:id/status', (req, res) => {
  * POST /api/upload
  * Upload documents
  */
-app.post('/api/upload', upload.single('file'), (req, res) => {
-  try {
-    if (!req.file) {
+app.post('/api/upload', (req, res) => {
+  upload.single('file')(req, res, (uploadErr) => {
+    if (uploadErr) {
+      const tooBig = uploadErr.code === 'LIMIT_FILE_SIZE';
       return res.status(400).json({
         success: false,
-        error: 'No file uploaded'
+        error: tooBig ? 'File too large' : 'Unsupported file type',
+        message: tooBig ? 'הקובץ גדול מ-10MB' : 'סוג הקובץ אינו נתמך. אפשר להעלות PDF, תמונה (JPG, PNG, HEIC) או Word'
       });
     }
+    try {
+      if (!req.file) {
+        return res.status(400).json({ success: false, error: 'No file uploaded', message: 'לא נבחר קובץ' });
+      }
+      const kind = sniffFileType(req.file.path);
+      if (!kind) {
+        try { fs.unlinkSync(req.file.path); } catch (e) { /* ignore */ }
+        return res.status(400).json({
+          success: false,
+          error: 'Unsupported file type',
+          message: 'הקובץ אינו PDF, תמונה או מסמך Word תקין'
+        });
+      }
+      const safeName = `upl-${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${kind}`;
+      fs.renameSync(req.file.path, path.join(path.dirname(req.file.path), safeName));
+      const url = `/api/uploads/${safeName}?t=${fileToken(safeName)}`;
 
-    const fileInfo = {
-      filename: req.file.filename,
-      originalName: req.file.originalname,
-      size: req.file.size,
-      mimetype: req.file.mimetype,
-      uploadedAt: new Date().toISOString(),
-      url: `${process.env.BASE_URL || 'http://localhost:' + PORT}/api/uploads/${req.file.filename}`
-    };
-
-    res.status(201).json({
-      success: true,
-      message: 'File uploaded successfully',
-      data: fileInfo
-    });
-  } catch (err) {
-    console.error('Error uploading file:', err);
-    res.status(500).json({
-      success: false,
-      error: err.message || 'Failed to upload file'
-    });
-  }
+      res.status(201).json({
+        success: true,
+        message: 'File uploaded successfully',
+        data: {
+          filename: safeName,
+          originalName: req.file.originalname,
+          size: req.file.size,
+          type: kind,
+          uploadedAt: new Date().toISOString(),
+          url
+        }
+      });
+    } catch (err) {
+      console.error('Error uploading file:', err);
+      res.status(500).json({ success: false, error: 'Failed to upload file', message: 'שגיאה בהעלאת הקובץ, נסו שוב' });
+    }
+  });
 });
 
 /**
@@ -796,6 +906,8 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
  * Generate payment receipt PDF
  */
 app.post('/api/payment/receipt', async (req, res) => {
+  // Admin only: this endpoint renders order details into a PDF (QA 6.12)
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
   try {
     let { orderId, amount, customerName, customerEmail, customerPhone, subtotal, serviceFee, vat } = req.body;
 
@@ -1677,9 +1789,22 @@ app.post('/api/cancellation', (req, res) => {
     const order = data.orderId ? db.getOrderById(data.orderId) : null;
     db.logAudit(order ? order.id : null, 'cancellation_requested', Object.assign({ ref, ip: req.ip, at: receivedAt.toISOString() }, data));
 
+    // Flag the order and stop any further sending, but only when the requester matches the order
+    let flagged = false;
+    if (order && !['cancelled', 'completed'].includes(order.status)) {
+      const digits = (v) => String(v || '').replace(/\D/g, '').replace(/^972/, '0');
+      const idMatch = data.idNumber && digits(order.seller_id) && digits(order.seller_id).padStart(9, '0') === data.idNumber.padStart(9, '0');
+      const phoneMatch = digits(data.phone).length >= 9 && digits(data.phone) === digits(order.client_phone);
+      const emailMatch = data.email && data.email.toLowerCase() === String(order.client_email || '').toLowerCase();
+      if (idMatch || phoneMatch || emailMatch) {
+        db.updateOrder(order.id, { status: 'cancel_requested', notes: `${order.notes ? order.notes + '\n' : ''}בקשת ביטול ${ref} (${when}). המשלוח לרשויות הופסק.` });
+        flagged = true;
+      }
+    }
+
     notifyOffice(
       `אישורטאבו: הודעת ביטול עסקה ${ref}`,
-      `התקבלה הודעת ביטול עסקה באתר.\n\nאסמכתה: ${ref}\nהתקבלה: ${when}\nשם: ${data.name}\nת"ז: ${data.idNumber}\nמספר הזמנה: ${data.orderId || '-'}${order ? '' : (data.orderId ? ' (לא נמצאה במערכת)' : '')}\nכתובת נכס: ${data.propertyAddress || '-'}\nדוא"ל: ${data.email || '-'}\nטלפון: ${data.phone || '-'}\nסיבה: ${data.reason || '-'}\n\nיש להשיב את הכסף בתוך 14 ימים לפי מדיניות הביטולים.`
+      `התקבלה הודעת ביטול עסקה באתר.${flagged ? ' ההזמנה סומנה "בקשת ביטול" והמשלוח לרשויות הופסק.' : (order ? ' הפרטים לא תאמו להזמנה, ההזמנה לא סומנה. יש לבדוק ידנית.' : '')}\n\nאסמכתה: ${ref}\nהתקבלה: ${when}\nשם: ${data.name}\nת"ז: ${data.idNumber}\nמספר הזמנה: ${data.orderId || '-'}${order ? '' : (data.orderId ? ' (לא נמצאה במערכת)' : '')}\nכתובת נכס: ${data.propertyAddress || '-'}\nדוא"ל: ${data.email || '-'}\nטלפון: ${data.phone || '-'}\nסיבה: ${data.reason || '-'}\n\nיש להשיב את הכסף בתוך 14 ימים לפי מדיניות הביטולים.`
     );
     if (data.email) {
       sendMailTo(

@@ -1023,7 +1023,8 @@
             'completed': { text: 'הושלם', class: 'completed' },
             'rejected': { text: 'נדחה', class: 'failed' },
             'failed': { text: 'נכשל', class: 'failed' },
-            'cancelled': { text: 'בוטל', class: 'failed' }
+            'cancelled': { text: 'בוטל', class: 'failed' },
+            'cancel_requested': { text: 'בקשת ביטול', class: 'failed' }
         };
         const badge = badgeMap[status] || { text: status, class: 'new' };
         return `<span class="badge ${badge.class}">${esc(badge.text)}</span>`;
@@ -1082,6 +1083,7 @@
                         <option value="submitted">הוגש לרשות</option>
                         <option value="completed">הושלם</option>
                         <option value="rejected">נדחה</option>
+                        <option value="cancel_requested">בקשת ביטול</option>
                         <option value="cancelled">בוטל</option>
                     </select>
                 </div>

@@ -7,8 +7,13 @@ const router = express.Router();
 
 // Helper: Check admin authorization
 function isAdmin(req) {
-  const adminPassword = req.headers['x-admin-password'] || req.query.adminPassword;
-  return adminPassword === process.env.ADMIN_PASSWORD;
+  const expected = process.env.ADMIN_PASSWORD;
+  const given = req.headers['x-admin-password'];
+  if (!expected || !given || typeof given !== 'string') return false;
+  const crypto = require('crypto');
+  const a = crypto.createHash('sha256').update(given).digest();
+  const b = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
 }
 
 // ===== ADMIN ENDPOINTS =====
@@ -144,7 +149,7 @@ router.put('/orders/:id/status', (req, res) => {
     }
 
     const { status, notes } = req.body;
-    const validStatuses = ['new', 'paid', 'processing', 'submitted', 'completed', 'rejected', 'cancelled'];
+    const validStatuses = ['new', 'paid', 'processing', 'submitted', 'completed', 'rejected', 'cancelled', 'cancel_requested', 'failed'];
 
     if (!status || !validStatuses.includes(status)) {
       return res.status(400).json({

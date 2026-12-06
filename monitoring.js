@@ -85,7 +85,8 @@ function healthCheck() {
       health.status = 'degraded';
     }
 
-    if (memUsage.heapUsed > memUsage.heapTotal * 0.9) {
+    // heapUsed close to heapTotal is normal for V8; only flag real memory pressure
+    if (memUsage.rss > 1.5 * 1024 * 1024 * 1024) {
       health.status = 'degraded';
     }
 

@@ -747,20 +747,33 @@
 </div>
 
 <script>
+    // Real order of the process: the POA is signed when the order is placed, then payment, submission, approval
     const statusSteps = [
-        { id: 'received', label: 'הזמנה התקבלה', emoji: '📩' },
-        { id: 'payment', label: 'תשלום בוצע', emoji: '💳' },
-        { id: 'signed', label: 'ייפוי כוח נחתם', emoji: '✍️' },
-        { id: 'submitted', label: 'הוגש לעירייה', emoji: '📤' },
-        { id: 'approved', label: 'אישור התקבל', emoji: '✅' }
+        { id: 'received', emoji: '✍️',
+          done: 'ההזמנה התקבלה וייפוי הכוח נחתם', future: 'קליטת ההזמנה וחתימת ייפוי הכוח' },
+        { id: 'payment', emoji: '💳',
+          done: 'התשלום התקבל', active: 'ממתין לתשלום', future: 'תשלום' },
+        { id: 'submitted', emoji: '📤',
+          done: 'הבקשה הוגשה לרשות ולוועדה', active: 'הבקשה בטיפול ובהגשה לרשות', future: 'הגשה לרשות המקומית ולוועדה' },
+        { id: 'approved', emoji: '✅',
+          done: 'האישור לטאבו התקבל', active: 'ממתינים לאישור מהרשות', future: 'קבלת האישור לטאבו' }
     ];
 
+    // Order status -> the step currently in progress
     const statusMap = {
-        'new': 'received',
-        'paid': 'payment',
-        'processing': 'signed',
-        'submitted': 'submitted',
-        'completed': 'approved'
+        'new': 'payment',
+        'pending': 'payment',
+        'paid': 'submitted',
+        'processing': 'submitted',
+        'submitted': 'approved',
+        'completed': 'done'
+    };
+
+    const terminalStatus = {
+        'cancelled': 'ההזמנה בוטלה',
+        'cancel_requested': 'התקבלה בקשת ביטול, המשרד מטפל בה',
+        'rejected': 'הרשות דחתה את הבקשה. המשרד ייצור איתכם קשר',
+        'failed': 'הטיפול נעצר. המשרד ייצור איתכם קשר'
     };
 
     function handleLookup() {
@@ -831,7 +844,7 @@
         // Update details
         document.getElementById('detailAddress').textContent = order.propertyAddress;
         document.getElementById('detailMunicipality').textContent = order.municipality;
-        document.getElementById('detailBlock').textContent = `${order.block} / ${order.parcel}`;
+        document.getElementById('detailBlock').textContent = (order.block || order.parcel) ? `${order.block || '-'} / ${order.parcel || '-'}` : '-';
         document.getElementById('detailTransaction').textContent = ({ sale: 'מכירה', gift: 'מתנה', inheritance: 'ירושה', divorce: 'גירושין', other: 'אחר' })[order.transactionType] || order.transactionType || '-';
         document.getElementById('detailSeller').textContent = order.sellerName;
         document.getElementById('detailBuyer').textContent = order.buyerName;
@@ -844,28 +857,36 @@
 
     function renderTimeline(order) {
         const container = document.getElementById('statusTimeline');
-        const currentStep = statusMap[order.status] || 'received';
         const toDate = (v) => { const d = new Date(String(v || '').replace(' ', 'T') + (String(v || '').includes('Z') ? '' : 'Z')); return isNaN(d) ? '' : d.toLocaleDateString('he-IL'); };
         const createdDate = toDate(order.createdAt);
         const updatedDate = toDate(order.updatedAt || order.createdAt);
+        const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+        let current = statusMap[order.status] || 'payment';
+        // Paid orders never wait on payment
+        if (current === 'payment' && order.paymentStatus === 'paid') current = 'submitted';
+        const currentIdx = current === 'done' ? statusSteps.length : statusSteps.findIndex(s => s.id === current);
 
         let html = '';
+        if (terminalStatus[order.status]) {
+            html += `<div class="timeline-item active"><div class="timeline-dot">⚠️</div><div class="timeline-content"><h4>${esc(terminalStatus[order.status])}</h4><div class="timeline-date">עודכן: ${updatedDate}</div></div></div>`;
+        }
 
         statusSteps.forEach((step, index) => {
-            const isCompleted = statusSteps.findIndex(s => s.id === currentStep) > index;
-            const isActive = step.id === currentStep;
+            const isCompleted = index < currentIdx;
+            const isActive = index === currentIdx && !terminalStatus[order.status];
             const statusClass = isCompleted ? 'completed' : isActive ? 'active' : '';
+            const label = isCompleted ? step.done : isActive ? (step.active || step.future) : step.future;
 
             let dateText = '';
             if (step.id === 'received') dateText = `<div class="timeline-date">${createdDate}</div>`;
-            if (step.id === currentStep) dateText = `<div class="timeline-date">עודכן: ${updatedDate}</div>`;
+            else if (isActive) dateText = `<div class="timeline-date">עודכן: ${updatedDate}</div>`;
 
             html += `
                 <div class="timeline-item ${statusClass}">
                     <div class="timeline-dot">${step.emoji}</div>
                     <div class="timeline-content">
-                        <h4>${step.label}</h4>
-                        ${getStepDescription(step.id, order)}
+                        <h4>${esc(label)}</h4>
                         ${dateText}
                     </div>
                 </div>
@@ -873,19 +894,6 @@
         });
 
         container.innerHTML = html;
-    }
-
-    function getStepDescription(stepId, order) {
-        const descriptions = {
-            'received': '<p>ההזמנה שלך התקבלה בהצלחה במערכת</p>',
-            'payment': order.paymentStatus === 'paid'
-                ? '<p>התשלום התקבל, תודה</p>'
-                : '<p>ממתין לביצוע התשלום</p>',
-            'signed': '<p>ייפוי הכוח חתום על ידיך</p>',
-            'submitted': '<p>המסמכים הוגשו לעירייה</p>',
-            'approved': '<p>אישור העירייה התקבל! 🎉</p>'
-        };
-        return descriptions[stepId] || '';
     }
 
     function loadDocuments(orderId, phone, email) {
