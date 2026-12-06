@@ -184,7 +184,10 @@ function createTables() {
     failed_at: 'TEXT',
     failure_reason: 'TEXT',
     municipality_response: 'TEXT',
-    total_amount: 'REAL'
+    total_amount: 'REAL',
+    seller_address: 'TEXT',
+    sub_parcel: 'TEXT',
+    questionnaire: 'TEXT'
   };
   const existingCols = [];
   const colStmt = db.prepare(`PRAGMA table_info(orders)`);
@@ -198,6 +201,27 @@ function createTables() {
       console.log(`[DATABASE] Migration: added orders.${col}`);
     }
   }
+
+  db.run(`
+    CREATE TABLE IF NOT EXISTS authority_dispatches (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      order_id TEXT NOT NULL,
+      target TEXT NOT NULL,
+      authority_name TEXT,
+      channel TEXT,
+      recipient TEXT,
+      status TEXT NOT NULL,
+      message_id TEXT,
+      attachments TEXT,
+      error TEXT,
+      approved_by TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      sent_at TEXT,
+      response_status TEXT,
+      response_note TEXT,
+      response_at TEXT
+    )
+  `);
 
   saveDatabase();
   console.log('[DATABASE] All tables created successfully');

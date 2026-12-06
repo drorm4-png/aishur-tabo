@@ -944,6 +944,8 @@
                                 <button class="btn btn-small" onclick="openModal('updateStatus', '${esc(o.id)}')">🔄 עדכן סטטוס</button>
                                 <button class="btn btn-small" onclick="openModal('approval', '${esc(o.id)}')">📤 העלה אישור עירייה ללקוח</button>
                             </div>
+                            <div class="detail-label" style="margin-top:16px;">משלוח לרשות ולוועדה</div>
+                            <div id="dispatch-${esc(o.id)}" style="font-size:14px;">טוען...</div>
                         </div>
                     </td>
                 </tr>`;
@@ -961,7 +963,55 @@
         if (!isVisible) {
             row.style.display = 'table-row';
             row.classList.add('expanded');
+            loadDispatch(orderId);
         }
+    }
+
+    const TARGET_HE = { municipality: 'רשות מקומית', committee: 'ועדה מקומית' };
+    const DISPATCH_STATUS_HE = { sent: 'נשלח', failed: 'נכשל', manual_required: 'נדרש טיפול ידני', not_needed: 'לא נדרש' };
+    const MODE_HE = { off: 'כבוי, לא נשלח דבר לרשויות', review: 'באישור ידני, כל משלוח מאושר כאן', auto: 'אוטומטי, נשלח מיד אחרי תשלום' };
+
+    function loadDispatch(orderId) {
+        const box = document.getElementById('dispatch-' + orderId);
+        if (!box) return;
+        fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/dispatches`).then(r => r.json()).then(res => {
+            if (!res.success) { box.textContent = res.error || 'שגיאה'; return; }
+            const d = res.data;
+            let h = `<div>מצב מערכת: <b>${esc(MODE_HE[d.mode] || d.mode)}</b>. רשות במאגר: <b>${esc(d.authority || 'לא נמצאה')}</b></div><ul style="margin:8px 0;">`;
+            for (const t of ['municipality', 'committee']) {
+                const c = d.contacts[t] || {};
+                const where = c.ok ? `דוא"ל ${esc(c.email)}` : `${esc(c.reason || '')}${c.portalUrl ? ` <a href="${esc(c.portalUrl)}" target="_blank" rel="noopener">לטופס המקוון</a>` : ''}`;
+                h += `<li>${TARGET_HE[t]}: ${where} ${c.ok ? `<button class="btn btn-small btn-success" onclick="sendDispatch('${esc(orderId)}','${t}')">📨 אשר ושלח</button>` : ''}</li>`;
+            }
+            h += `</ul><button class="btn btn-small" onclick="resendPacket('${esc(orderId)}')">📦 שלח שוב את החבילה המלאה למשרד</button>`;
+            if (d.dispatches.length) {
+                h += `<table style="margin-top:8px;"><thead><tr><th>יעד</th><th>נמען</th><th>מצב</th><th>מועד</th><th>תשובת הרשות</th></tr></thead><tbody>`;
+                d.dispatches.forEach(x => {
+                    h += `<tr><td>${TARGET_HE[x.target] || esc(x.target)}</td><td>${esc(x.recipient || '')}</td><td>${esc(DISPATCH_STATUS_HE[x.status] || x.status)}${x.error ? ` (${esc(x.error)})` : ''}</td><td>${esc(fmtDate(x.sent_at || x.created_at))}</td><td>${x.response_status ? esc(x.response_status + (x.response_note ? ': ' + x.response_note : '')) : (x.status === 'sent' ? `<button class="btn btn-small" onclick="recordResponse('${esc(orderId)}',${Number(x.id)})">רשום תשובה</button>` : '')}</td></tr>`;
+                });
+                h += `</tbody></table>`;
+            }
+            box.innerHTML = h;
+        }).catch(() => { box.textContent = 'שגיאה בטעינת נתוני המשלוח'; });
+    }
+
+    function sendDispatch(orderId, target) {
+        if (!confirm(`לשלוח עכשיו את חבילת המסמכים ל${TARGET_HE[target]}? הפעולה שולחת דוא"ל אמיתי לרשות.`)) return;
+        fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/dispatch`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ target }) })
+            .then(r => r.json()).then(res => { alert(res.success ? 'נשלח' : ('לא נשלח: ' + ((res.data && res.data.reason) || res.error))); loadDispatch(orderId); });
+    }
+
+    function resendPacket(orderId) {
+        fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/packet`, { method: 'POST' })
+            .then(r => r.json()).then(res => alert(res.success ? 'החבילה נשלחה לתיבת המשרד' : ('שגיאה: ' + res.error)));
+    }
+
+    function recordResponse(orderId, dispatchId) {
+        const status = prompt('מצב התשובה: approved (אושר), debt (קיים חוב), missing_docs (חסרים מסמכים), rejected (נדחה)');
+        if (!status) return;
+        const note = prompt('הערה (לא חובה)') || '';
+        fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/dispatch-response`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dispatchId, status, note }) })
+            .then(() => loadDispatch(orderId));
     }
 
     function getStatusBadge(status) {

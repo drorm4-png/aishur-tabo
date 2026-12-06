@@ -20,6 +20,18 @@ try {
   processOrder = async () => ({ success: false, error: 'Automation not available - install Playwright' });
 }
 const { generatePOA, generatePOAToFile } = require('./poa-generator');
+const authorityDispatch = require('./authority-dispatch');
+
+/** Whitelisted questionnaire answers, exactly as the client typed them. */
+function cleanQuestionnaire(q) {
+  const out = {};
+  if (!q || typeof q !== 'object') return out;
+  const allowed = ['subParcel', 'propertyUse', 'arnonaAccount', 'contractDate', 'possessionDate', 'salePrice', 'buildingChanges', 'rmiRegistered', 'sellerIsRegisteredOwner', 'certificateDelivery', 'notes'];
+  for (const k of allowed) {
+    if (q[k] !== undefined && q[k] !== null && String(q[k]).trim() !== '') out[k] = String(q[k]).trim().slice(0, 500);
+  }
+  return out;
+}
 const { router: smsRouter } = require('./sms-webhook');
 const { processPayment, createPaymentPage, handleWebhook: handlePaymentWebhook, processRefund, calculateTotal } = require('./payment');
 
@@ -397,10 +409,9 @@ app.get('/api/municipalities', (req, res) => {
   try {
     const { search } = req.query;
 
-    let result = municipalities;
-    if (search) {
-      result = searchMunicipalities(search);
-    }
+    // Real directory of all 256 local authorities (authorities.json)
+    let result = authorityDispatch.listAuthorities(search);
+    if (!result.length && search) result = searchMunicipalities(search);
 
     res.json({
       success: true,
@@ -469,10 +480,13 @@ app.post('/api/orders', async (req, res) => {
       });
     }
     const signedAt = new Date().toISOString();
+    const questionnaire = cleanQuestionnaire(req.body.questionnaire);
+    const sellerAddress = String(req.body.sellerAddress || '').trim().slice(0, 200);
     const cleanPhone = String(req.body.phone || '').replace(/\D/g, '');
 
-    // Verify municipality exists (accept ID or name)
-    let municipality = getMunicipalityById(req.body.municipality);
+    // Verify municipality exists: first the real authorities directory, then the legacy list
+    let municipality = authorityDispatch.resolveAuthority(req.body.municipality);
+    if (!municipality) municipality = getMunicipalityById(req.body.municipality);
     if (!municipality && /^\d+$/.test(String(req.body.municipality))) {
       municipality = getMunicipalityById(Number(req.body.municipality));
     }
@@ -533,13 +547,17 @@ app.post('/api/orders', async (req, res) => {
       signatureSha256: crypto.createHash('sha256').update(sig).digest('hex')
     });
     try { db.updateOrder(orderId, { total_amount: SERVICE_PRICE }); } catch (e) { /* column may not exist on old DBs */ }
+    try {
+      db.updateOrder(orderId, { seller_address: sellerAddress, sub_parcel: questionnaire.subParcel || null, questionnaire: JSON.stringify(questionnaire) });
+    } catch (e) { console.error('Failed to store questionnaire:', e.message); }
 
     // Generate POA PDF automatically (with digital signature if available)
     try {
       const poaPath = path.join(__dirname, 'uploads', `poa-${orderId}.pdf`);
       await generatePOAToFile({
         orderId,
-        sellerAddress: String(req.body.sellerAddress || '').slice(0, 200),
+        sellerAddress,
+        subParcel: questionnaire.subParcel,
         municipality: municipality.name || req.body.municipality,
         sellerName: req.body.sellerName,
         sellerId: req.body.sellerId,
@@ -550,7 +568,7 @@ app.post('/api/orders', async (req, res) => {
         propertyAddress: req.body.propertyAddress,
         transactionType: req.body.transactionType,
         phone: cleanPhone,
-        planningCommittee: municipality.planningCommittee,
+        planningCommittee: (municipality.committee && municipality.committee.name) || municipality.planningCommittee,
         signIp: req.ip,
         signatureData: sig,
         signedAt
@@ -902,7 +920,8 @@ app.post('/api/poa/generate', (req, res) => {
       email: order.client_email,
       signatureData: order.signature_data,
       signedAt: order.signed_at,
-      sellerAddress: ((order.notes || '').match(/כתובת מייפה הכוח: ([^|]*)/) || [])[1]?.trim(),
+      sellerAddress: order.seller_address || ((order.notes || '').match(/כתובת מייפה הכוח: ([^|]*)/) || [])[1]?.trim(),
+      subParcel: order.sub_parcel || undefined,
       signIp: ((db.getAuditLog(order.id, 200) || []).find(a => a.action === 'poa_signed') || {}).details?.ip
     }, poaPath).catch(err => {
       console.error('POA generation failed for order', orderId, err.message);
@@ -1290,11 +1309,54 @@ app.post('/api/admin/orders/:id/mark-paid', (req, res) => {
     }
     db.updateOrder(order.id, { payment_status: 'completed', status: order.status === 'new' ? 'paid' : order.status });
     db.logAudit(order.id, 'payment_marked_paid', { via: 'admin', amount: order.total_amount || SERVICE_PRICE });
+    startPipeline(order.id).catch(err => console.error('Pipeline start error after mark-paid:', order.id, err));
     res.json({ success: true, data: adminOrderView(db.getOrderById(order.id)) });
   } catch (err) {
     console.error('Error marking order paid:', err);
     res.status(500).json({ success: false, error: 'Failed to mark order as paid' });
   }
+});
+
+// ============ Authority dispatch (admin) ============
+
+/** GET dispatch log, authority contact status and mode for an order */
+app.get('/api/admin/orders/:id/dispatches', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const order = db.getOrderById(req.params.id);
+  if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
+  const authority = authorityDispatch.findAuthority(order.municipality_code);
+  const contacts = {};
+  for (const t of authorityDispatch.TARGETS) contacts[t] = authorityDispatch.resolveContact(authority, t);
+  res.json({ success: true, data: { mode: authorityDispatch.mode(), authority: authority ? authority.name : null, contacts, dispatches: authorityDispatch.getDispatches(order.id) } });
+});
+
+/** POST send the full packet to the office mailbox again */
+app.post('/api/admin/orders/:id/packet', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  try {
+    const r = await authorityDispatch.sendPacketToOffice(req.params.id, 'manual');
+    res.json({ success: true, data: r });
+  } catch (e) { res.status(400).json({ success: false, error: e.message }); }
+});
+
+/** POST approve and send the packet to the authority. body: { target: 'municipality'|'committee', resend?: bool } */
+app.post('/api/admin/orders/:id/dispatch', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  try {
+    const target = (req.body && req.body.target) || 'municipality';
+    const r = await authorityDispatch.dispatchToAuthority(req.params.id, target, { approvedBy: 'admin', resend: !!(req.body && req.body.resend) });
+    res.json({ success: r.sent === true, data: r });
+  } catch (e) { res.status(400).json({ success: false, error: e.message }); }
+});
+
+/** POST record the authority's answer. body: { dispatchId, status: approved|debt|missing_docs|rejected, note } */
+app.post('/api/admin/orders/:id/dispatch-response', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const { dispatchId, status, note } = req.body || {};
+  if (!dispatchId || !status) return res.status(400).json({ success: false, error: 'dispatchId and status are required' });
+  authorityDispatch.recordResponse(dispatchId, String(status).slice(0, 40), note ? String(note).slice(0, 1000) : null);
+  db.logAudit(req.params.id, 'authority_response', { dispatchId, status, note });
+  res.json({ success: true, data: authorityDispatch.getDispatches(req.params.id) });
 });
 
 /**

@@ -1333,6 +1333,63 @@
                             </div>
                         </div>
 
+                        <h4 style="margin-top: 28px;">שאלון קצר על העסקה</h4>
+                        <p style="font-size: 13px; color: var(--text-secondary);">הפרטים ממלאים אוטומטית את הבקשה לעירייה ולוועדה. מה שאינכם יודעים אפשר להשאיר ריק.</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>תת חלקה (אם יש):</label>
+                                <input type="text" id="q-subParcel" inputmode="numeric" placeholder="לדוגמה: 3">
+                            </div>
+                            <div class="form-group">
+                                <label>שימוש בנכס:</label>
+                                <select id="q-propertyUse">
+                                    <option value="residential">מגורים</option>
+                                    <option value="commercial">מסחר</option>
+                                    <option value="office">משרדים</option>
+                                    <option value="land">קרקע</option>
+                                    <option value="other">אחר</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>מספר חשבון ארנונה (מופיע בחשבון הארנונה):</label>
+                                <input type="text" id="q-arnonaAccount" inputmode="numeric" placeholder="מספר משלם או מספר נכס">
+                            </div>
+                            <div class="form-group">
+                                <label>סכום העסקה בש"ח:</label>
+                                <input type="text" id="q-salePrice" inputmode="numeric" placeholder="לדוגמה: 2500000">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>תאריך חתימת ההסכם:</label>
+                                <input type="date" id="q-contractDate">
+                            </div>
+                            <div class="form-group">
+                                <label>תאריך מסירת החזקה בנכס:</label>
+                                <input type="date" id="q-possessionDate">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>האם המוכר/ת רשום/ה כבעלים בנסח הטאבו?</label>
+                                <select id="q-sellerIsRegisteredOwner">
+                                    <option value="yes">כן</option>
+                                    <option value="no">לא, יש רצף עסקאות</option>
+                                    <option value="unknown">לא יודע/ת</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>האם בוצעו בנכס תוספות או שינויי בנייה מאז שנרכש?</label>
+                                <select id="q-buildingChanges">
+                                    <option value="no">לא</option>
+                                    <option value="yes">כן</option>
+                                    <option value="unknown">לא יודע/ת</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px;">
                             <button class="btn btn-primary" onclick="nextStep(2)">הבא</button>
                         </div>
@@ -1360,6 +1417,16 @@
                             </div>
                             <input type="file" id="file-id" style="display:none" accept=".pdf,.doc,.docx,.jpg,.png" onchange="handleFile('id', this)">
                             <div class="uploaded-files" id="files-id"></div>
+                        </div>
+
+                        <div class="upload-section">
+                            <label>נסח טאבו עדכני (מומלץ):</label>
+                            <p>נסח רישום שהופק ב-30 הימים האחרונים. אם אין לכם, נפיק אותו עבורכם.</p>
+                            <div class="upload-buttons">
+                                <button class="upload-btn" onclick="triggerUpload('nesach')">בחרו קובץ</button>
+                            </div>
+                            <input type="file" id="file-nesach" style="display:none" accept=".pdf,.jpg,.png" onchange="handleFile('nesach', this)">
+                            <div class="uploaded-files" id="files-nesach"></div>
                         </div>
 
                         <div class="upload-section">
@@ -1783,8 +1850,8 @@ function showLoadingState(loading) {
 // ==========================================
 let currentStep = 1;
 let selectedMunicipality = null;
-let uploadedFiles = { contract: [], id: [], arnona: [] };
-let uploadedFilePaths = { contract: [], id: [], arnona: [] };
+let uploadedFiles = { contract: [], id: [], arnona: [], nesach: [] };
+let uploadedFilePaths = { contract: [], id: [], arnona: [], nesach: [] };
 let orders = [];
 
 // Debounce function for municipality search
@@ -2097,6 +2164,16 @@ function removeFile(type, name, el) {
 let currentOrderId = null;
 let paymentCheckInterval = null;
 
+function collectQuestionnaire() {
+    const q = {};
+    ['subParcel', 'propertyUse', 'arnonaAccount', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges'].forEach(k => {
+        const el = document.getElementById('q-' + k);
+        if (el && String(el.value).trim()) q[k] = String(el.value).trim();
+    });
+    if (q.salePrice) q.salePrice = q.salePrice.replace(/[^\d.]/g, '');
+    return q;
+}
+
 async function submitOrder() {
     // Terms and signature already validated in step 4
 
@@ -2120,8 +2197,10 @@ async function submitOrder() {
             files: {
                 contract: uploadedFilePaths?.contract || [],
                 id: uploadedFilePaths?.id || [],
-                arnona: uploadedFilePaths?.arnona || []
+                arnona: uploadedFilePaths?.arnona || [],
+                nesach: uploadedFilePaths?.nesach || []
             },
+            questionnaire: collectQuestionnaire(),
             signatureData: getSignatureData(),
             termsAccepted: true,
             consents: {
@@ -2328,8 +2407,8 @@ function clearOrderForm() {
     document.getElementById('submitBtn').style.display = 'block';
     currentOrderId = null;
     if (paymentCheckInterval) { clearInterval(paymentCheckInterval); paymentCheckInterval = null; }
-    uploadedFiles = { contract: [], id: [], arnona: [] };
-    uploadedFilePaths = { contract: [], id: [], arnona: [] };
+    uploadedFiles = { contract: [], id: [], arnona: [], nesach: [] };
+    uploadedFilePaths = { contract: [], id: [], arnona: [], nesach: [] };
     document.getElementById('files-contract').innerHTML = '';
     document.getElementById('files-id').innerHTML = '';
     document.getElementById('files-arnona').innerHTML = '';
@@ -2678,8 +2757,9 @@ function populatePOAPreview() {
         propertyAddress: val('propertyAddress'),
         block: val('block'),
         parcel: val('parcel'),
+        subParcel: val('q-subParcel'),
         municipality: selectedMunicipality ? selectedMunicipality.name : '',
-        planningCommittee: selectedMunicipality ? selectedMunicipality.planningCommittee : ''
+        planningCommittee: selectedMunicipality ? ((selectedMunicipality.committee && selectedMunicipality.committee.name) || selectedMunicipality.planningCommittee || '') : ''
     });
     const lines = [poa.title, poa.subtitle, '', poa.grantorHeading].concat(poa.grantorLines, ['', poa.propertyHeading], poa.propertyLines, ['']);
     POAText.numbered(poa.sections).forEach(function (l) {

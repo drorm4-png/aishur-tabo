@@ -74,6 +74,8 @@ function rowToOrder(row) {
     parcel: row.parcel_number,
     propertyAddress: row.property_address,
     signatureData: row.signature_data,
+    sellerAddress: row.seller_address || '',
+    subParcel: row.sub_parcel || '',
     signedAt: row.signed_at,
     email: row.client_email,
     phone: row.client_phone,
@@ -318,6 +320,14 @@ async function stepWaitPOASignature(orderId) {
       orders[idx].status = 'processing';
       saveOrders(orders);
       recordStep(orderId, PIPELINE_STEPS.WAIT_POA_SIGNATURE, 'completed', { signedOnSite: true });
+      // Signed and paid: send the full packet to the office and, in auto mode, to the authorities
+      try {
+        const dispatch = require('./authority-dispatch');
+        const r = await dispatch.onOrderReady(orderId);
+        recordStep(orderId, PIPELINE_STEPS.SUBMIT_TO_MUNICIPALITY, 'dispatch', r);
+      } catch (e) {
+        console.error('[PIPELINE] authority dispatch failed:', e.message);
+      }
       return { success: false, error: 'Paid and signed - waiting for office handling', retry: false, waiting: true };
     }
 

@@ -1,0 +1,5316 @@
+{
+ "_readme": "מאגר ערוצי ההגשה לרשויות ולוועדות. משלוח אוטומטי בדוא\"ל יוצא רק כש-channel=email ו-verified=true. channel=portal מסומן לטיפול דרך הטופס המקוון של הרשות. כל שינוי כאן מחייב מקור (source) ותאריך בדיקה (checked). מקור: מיפוי-רשויות-אישור-טאבו.xlsx (6.12.2026).",
+ "updated": "2026-12-06",
+ "authorities": [
+  {
+   "name": "ירושלים",
+   "aliases": [],
+   "type": "city",
+   "population": 1063278,
+   "wave": 3,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://jeronlineforms.jerusalem.muni.il/TaboOnline",
+    "platform": "מערכת עירונית ייעודית (jeronlineforms)",
+    "adapter": "מתאם ייעודי",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.jerusalem.muni.il/he/residents/arnona/certificatesandcertificates/",
+    "requiredDocs": "הסכם מכר, נסח רישום (או אישור זכויות כשאין טאבו)",
+    "fee": "אגרה משולמת בתוך הטופס (סכום לא פורסם בדף)",
+    "turnaround": "עד 60 יום כשנדרשת בדיקת היטל השבחה",
+    "poaAccepted": "לא צוין במפורש",
+    "altChannels": "טופס מקוון בלבד (מאז 2021 אין הגשה ידנית). מוקד 02-6296333",
+    "source": "https://www.jerusalem.muni.il/he/residents/arnona/certificatesandcertificates/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "תל אביב-יפו",
+   "aliases": [
+    "יפו",
+    "תל אביב",
+    "תל אביב יפו",
+    "תל-אביב"
+   ],
+   "type": "city",
+   "municipality": {
+    "addressee": "עיריית תל אביב-יפו",
+    "department": "אגף הגבייה, מוקד טאבו",
+    "channel": "portal",
+    "portalUrl": "https://www5.tel-aviv.gov.il/TlvFormCollection/TlvArnona/OnlineTaboo/default.aspx",
+    "platform": "דיגיתל שלי / טופס מקוון באתר העירייה",
+    "otherChannels": "פקס או דואר עם טופס פנייה מודפס",
+    "notes": "התעודה של העירייה בודקת גם היטל השבחה, ולכן אין צורך בפנייה נפרדת לוועדה. נדרש נסח טאבו עד 30 יום, הסכם מלא עם תאריך מסירת חזקה, סכום העסקה, מספר חשבון ארנונה, ייפוי כוח וצילום תעודה מזהה של מיופה הכוח. אגרה 131.80 ש\"ח (2026).",
+    "verified": false,
+    "source": "https://www.tel-aviv.gov.il/Residents/Assets/Pages/TransferringRights.aspx",
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.tel-aviv.gov.il/Residents/Assets/Pages/TransferringRights.aspx"
+   },
+   "committee": {
+    "name": "הוועדה המקומית לתכנון ולבנייה תל אביב-יפו",
+    "channel": "included_in_municipality",
+    "notes": "נבדק במסגרת התעודה העירונית",
+    "verified": false,
+    "source": "https://www.tel-aviv.gov.il/Residents/Assets/Pages/TransferringRights.aspx",
+    "checked": "2026-12-06"
+   },
+   "wave": 3
+  },
+  {
+   "name": "חיפה",
+   "aliases": [],
+   "type": "city",
+   "population": 294748,
+   "wave": 1,
+   "municipality": {
+    "channel": "email",
+    "portalUrl": "https://haifaforms.haifa.muni.il/?page_id=264",
+    "platform": "haifaforms (וורדפרס עירוני) ותשלומים ב-City4U",
+    "adapter": "מתאם מייל",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": true,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.haifa.muni.il/resident-service/arnona/tabu/",
+    "requiredDocs": "חוזה קניה או נסח טאבו",
+    "fee": "אגרת אישור (סכום לא פורסם בדף)",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "לא צוין",
+    "altChannels": "מייל Tabu@haifa.muni.il, פקס 04-8357195, דואר ת.ד. 4811 חיפה. מגרשים ריקים: מח' תקבולים 04-8356118",
+    "source": "https://www.haifa.muni.il/resident-service/arnona/tabu/",
+    "email": "Tabu@haifa.muni.il"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "פתח תקווה",
+   "aliases": [],
+   "type": "city",
+   "population": 270237,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "CityForms",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "cityforms.co.il (קישור 'בקשה לאישור לטאבו' בדף)",
+    "infoUrl": "https://www.petah-tikva.muni.il/arnona/taboo",
+    "requiredDocs": "נסח טאבו, חוזה מכר",
+    "fee": "אגרה המתעדכנת מעת לעת",
+    "turnaround": "עד 30 ימי עבודה, יותר בדירות גג, מקבלן, צמודי קרקע, מגרשים ועסקים",
+    "poaAccepted": "לא צוין",
+    "altChannels": "וואטסאפ ארנונה, טופס פניה לאגף המגורים",
+    "source": "https://www.petah-tikva.muni.il/arnona/taboo"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ראשון לציון",
+   "aliases": [],
+   "type": "city",
+   "population": 260852,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://por141.cityforms.co.il/appbuilder/forms?code=B81EFCA877B871BE11CCAAAC44ECBDA1&Process=TaboCertificate141",
+    "platform": "CityForms (por141)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.rishonlezion.muni.il/Residents/arnona/Pages/TaboDocuments.aspx",
+    "requiredDocs": "ת.ז. של שני הצדדים כולל ספח, קריאת מד מים ליום העזיבה, נסח עדכני, ייפוי כוח מבעל הנכס, חוזה מכר עם תאריך מסירה. לפי סוג: תצהירים מאומתים, חוזה חכירה, הסכם נאמנות, הסכם שיתוף",
+    "fee": "אגרה (סכום לא פורסם בדף)",
+    "turnaround": "לא פורסם. נכסים מיוחדים עוברים למחלקת אישורים לטאבו",
+    "poaAccepted": "כן, ייפוי כוח מבעל הנכס",
+    "altChannels": "tabu@rishonlezion.muni.il לבירור סטטוס. הארכה: Haaracht.ishurim@rishonlezion.muni.il",
+    "source": "https://www.rishonlezion.muni.il/Residents/arnona/Pages/TaboDocuments.aspx"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בני ברק",
+   "aliases": [],
+   "type": "city",
+   "population": 236383,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://forms.bbm.org.il/95/?preview=d5ew6s16a41w15",
+    "platform": "בינה (forms.bbm.org.il, forms-bbm.binaa.co.il)",
+    "adapter": "מתאם בינה",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.bnei-brak.muni.il/הנחיות-להגשת-בקשה-לקבלת-תעודה-לרשם-המק-3/",
+    "requiredDocs": "שלב 1 להיטל השבחה: טופס, חוזה מכר, נסח, ת.ז. מוכר וקונה. שלב 2 לגבייה: מספר נכס, חוזה מלא, ת.ז. שני הצדדים, נסח מרוכז, ייפוי כוח וצילומי ת.ז. מייפה ומיופה, אישור פירעון הוראת קבע",
+    "fee": "99 ש\"ח צמוד למדד",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "כן",
+    "altChannels": "טלפון 03-6170300",
+    "source": "https://www.bnei-brak.muni.il/הנחיות-להגשת-בקשה-לקבלת-תעודה-לרשם-המק-3/"
+   },
+   "committee": {
+    "channel": "included_in_municipality",
+    "notes": "טופס אחד עובר מהשבחה לגבייה",
+    "verified": false
+   }
+  },
+  {
+   "name": "נתניה",
+   "aliases": [],
+   "type": "city",
+   "population": 236252,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://por138.cityforms.co.il/appbuilder/forms?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1&TAT=101&SUG=4",
+    "platform": "CityForms (por138), תשלומים City4U",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.netanya.muni.il/Residents/Arnona/CustomerService/Pages/default.aspx",
+    "requiredDocs": "טופס, חוזה מכר, נסח עדכני או רישום זכויות במנהל, טלפון ומייל",
+    "fee": "75 ש\"ח (לפי דף מוסדות ועמותות)",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "כן",
+    "altChannels": "בדיקת סטטוס היטל השבחה: netanyagis.co.il/enhancement/CitizenForm.aspx",
+    "source": "https://www.netanya.muni.il/Residents/Arnona/CustomerService/Pages/default.aspx"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אשדוד",
+   "aliases": [],
+   "type": "city",
+   "population": 229944,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://digital.ashdod.muni.il/page/TabuAprovement-form",
+    "platform": "פורטל דיגיטלי עירוני (digital.ashdod) וטפסי בינה",
+    "adapter": "מתאם בינה",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.ashdod.muni.il/he-il/אתר-העיר/מינהל-הכספים/אגף-הגבייה/ארנונה-כללית/החלפות-בעלים-ואישורים-לטאבו/",
+    "requiredDocs": "חוזה עם תאריך מסירה, ת.ז. קונים, נסח או אישור זכויות, חוזה שכירות אם מושכר. מגרש: סקיצה. מתנה: תצהיר. גירושין: הסכם מאושר. כונס: צו מינוי",
+    "fee": "אגרה (סכום לא פורסם)",
+    "turnaround": "דירה בבניין רווי שאינה קומה ראשונה או אחרונה: במקום. אחרים: עד 45 ימי עבודה",
+    "poaAccepted": "לא צוין",
+    "altChannels": "forms-ashdod.binaa.co.il/smartforms/16/",
+    "source": "https://www.ashdod.muni.il/he-il/אתר-העיר/מינהל-הכספים/אגף-הגבייה/ארנונה-כללית/החלפות-בעלים-ואישורים-לטאבו/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "באר שבע",
+   "aliases": [],
+   "type": "city",
+   "population": 223688,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://por162.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1001&TAT=10&SUG=21",
+    "platform": "CityForms (por162)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx",
+    "requiredDocs": "נסח או אישור זכויות, חוזה מכר חתום ומסמכים לפי סוג עסקה. בעסקים: שני הצדדים או עו\"ד עם ייפוי כוח",
+    "fee": "בית פרטי או עסק 63 ש\"ח, דירה בבניין משותף 51 ש\"ח (צמוד מדד)",
+    "turnaround": "צמודי קרקע, גן, פנטהאוז ועסקים: עד 3 שבועות. דירה רגילה מהירה",
+    "poaAccepted": "כן",
+    "altChannels": "פקס, דואר, דוא\"ל או עמדת מסמכים",
+    "source": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חולון",
+   "aliases": [],
+   "type": "city",
+   "population": 190762,
+   "wave": 1,
+   "municipality": {
+    "channel": "email",
+    "portalUrl": null,
+    "platform": "ללא טופס מקוון, מייל",
+    "adapter": "מתאם מייל",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": true,
+    "checked": "2026-12-06",
+    "portalHint": "tabo@holon.muni.il (מגורים), shumasakim@holon.muni.il (עסקים)",
+    "infoUrl": "https://www.holon.muni.il/Residents/TaxesWater/pages/certificateoftaboo.aspx",
+    "requiredDocs": "שחרור מהיטל השבחה (בנפרד), חוזה עם תאריך מסירה קלנדרי, ת.ז. שני הצדדים, תשלום ארנונה אחרון, נסח, ייפוי כוח, כתובת המוכר. PDF או ZIP",
+    "fee": "שובר נשלח אחרי הגשה. תשלום במוקד 073-2088800 או באתר",
+    "turnaround": "להגיש כחודש לפני המסירה",
+    "poaAccepted": "כן",
+    "altChannels": "עסקים: פקס 03-5027018. השבחה: hashbacha@Holon.muni.il",
+    "source": "https://www.holon.muni.il/Residents/TaxesWater/pages/certificateoftaboo.aspx",
+    "email": "tabo@holon.muni.il",
+    "notes": "מגורים. עסקים: shumasakim@holon.muni.il. נדרש קודם שחרור מהיטל השבחה"
+   },
+   "committee": {
+    "name": "הוועדה המקומית לתכנון ולבנייה חולון",
+    "channel": "email",
+    "email": "hashbacha@Holon.muni.il",
+    "verified": true,
+    "order": "first",
+    "source": "https://www.holon.muni.il/Residents/TaxesWater/pages/certificateoftaboo.aspx",
+    "checked": "2026-12-06"
+   }
+  },
+  {
+   "name": "בית שמש",
+   "aliases": [],
+   "type": "city",
+   "population": 187035,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://www.mast.co.il/29/form/8e7afc84-805e-4fde-8e9a-dfb32342b205",
+    "platform": "MAST (mast.co.il/29), תשלום PayKal",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.betshemesh.muni.il/100574/",
+    "requiredDocs": "נסח או אישור זכויות, הסכם מכר מלא עם תאריך מסירה, חוזה שכירות אם יש שוכר",
+    "fee": "אגרת טאבו ב-PayKal, בנוסף תשלום ארנונה שנתית מראש",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "לא צוין",
+    "altChannels": "תור במחלקת הגבייה mast.co.il/29/appointments",
+    "source": "https://www.betshemesh.muni.il/100574/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רמת גן",
+   "aliases": [],
+   "type": "city",
+   "population": 172693,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "CityForms (por759), תור Qnomy",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "por759.cityforms.co.il (קישור 'בקשה לאישור טאבו')",
+    "infoUrl": "https://www.ramat-gan.muni.il/services",
+    "requiredDocs": "לבדיקה בטופס",
+    "fee": "לא פורסם",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "לא צוין",
+    "altChannels": "תור ארנונה מגורים ואישורי טאבו ב-qnomy",
+    "source": "https://www.ramat-gan.muni.il/services"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אשקלון",
+   "aliases": [],
+   "type": "city",
+   "population": 171496,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://forms-ashkelon.binaa.co.il/אישור-לטאבו-מגורים/",
+    "platform": "בינה (forms-ashkelon.binaa.co.il), אתר MuniSites",
+    "adapter": "מתאם בינה",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://ashkelon.muni.gov.il/שירותים-לתושב/ארנונה/אישור-לטאבו",
+    "requiredDocs": "נסח או אישור זכויות, ת.ז. שני הצדדים, ייפוי כוח, ומסמכים לפי סוג עסקה (13 סוגים)",
+    "fee": "אגרה (לא פורסם)",
+    "turnaround": "בית פרטי עד 30 ימי עסקים, עסקים עד 90",
+    "poaAccepted": "כן",
+    "altChannels": "תור 1-599-500-280. בתים פרטיים ועסקים רק בתור",
+    "source": "https://ashkelon.muni.gov.il/שירותים-לתושב/ארנונה/אישור-לטאבו"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רחובות",
+   "aliases": [],
+   "type": "city",
+   "population": 155207,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://www.rehovot.muni.il/flowmateapp.php?name=אישורי טאבו",
+    "platform": "Flowmate עירוני, אתר בינה. מידע הנדסי Complot",
+    "adapter": "מתאם בינה",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.rehovot.muni.il/154/",
+    "requiredDocs": "פרטי מוכר וקונה, גוש חלקה, חוזה מכר, חוזה רכישה קודם, מספר חשבון ארנונה",
+    "fee": "לא פורסם",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "לא צוין",
+    "altChannels": "קבלת קהל א-ה 8:15-12:15, ג' גם 16:00-18:00. צריך גם מנהל הנדסה",
+    "source": "https://www.rehovot.muni.il/154/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בת ים",
+   "aliases": [],
+   "type": "city",
+   "population": 128573,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://forms.milgam.co.il/bat-yam/forms/326/",
+    "platform": "מילגם (forms.milgam.co.il/bat-yam)",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.bat-yam.muni.il/he/123/",
+    "requiredDocs": "נסח היסטורי, הסכם מכר עם תאריך מסירה, ת.ז. שני הצדדים כולל ספח, מסמכי תאגיד, תקנון לבית משותף, ייפוי כוח",
+    "fee": "לפי חוק עזר לבת ים (אגרת תעודת אישור) תשכ\"ז-1967",
+    "turnaround": "לא פורסם, תיתכן מדידה",
+    "poaAccepted": "כן",
+    "altChannels": "תור טלפוני",
+    "source": "https://www.bat-yam.muni.il/he/123/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הרצליה",
+   "aliases": [],
+   "type": "city",
+   "population": 111885,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "http://por131.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=80EB0050568A4D01119985F21BB6E40D&Process=DigitalServices131",
+    "platform": "CityForms (por131)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.herzliya.muni.il/אישור-לטאבו/",
+    "requiredDocs": "טופס חתום, חוזה מכר, נסח, חוזה רכישה של המוכרים (להשבחה). ללא תמורה: תצהירים מאומתים. בית משותף: טיוטת צו",
+    "fee": "לא פורסם",
+    "turnaround": "תלוי בבדיקות מדידה והשבחה",
+    "poaAccepted": "כן, עו\"ד עם ייפוי כוח",
+    "altChannels": "קופה עירונית",
+    "source": "https://www.herzliya.muni.il/אישור-לטאבו/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חדרה",
+   "aliases": [],
+   "type": "city",
+   "population": 108157,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://forms.milgam.co.il/hadera/forms/656/",
+    "platform": "מילגם (forms.milgam.co.il/hadera/forms/656) ו-forms.hadera.muni.il",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.hadera.muni.il/forms/טופס-מס-50-בקשה-למתן-אישור-לטאבו/",
+    "requiredDocs": "לפי רשימת 'מסמכים לקבלת אישור עירייה' באתר",
+    "fee": "לא פורסם",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "לא צוין",
+    "altChannels": "טופס 50 PDF",
+    "source": "https://www.hadera.muni.il/forms/טופס-מס-50-בקשה-למתן-אישור-לטאבו/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מודיעין-מכבים-רעות",
+   "aliases": [
+    "מודיעין"
+   ],
+   "type": "city",
+   "population": 102382,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://por256.cityforms.co.il/ApplicationBuilder/eFormRender.html",
+    "platform": "CityForms (por256)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.modiin.muni.il/modiinwebsite/ChannelArticle.aspx",
+    "requiredDocs": "לבדיקה",
+    "fee": "96.50 ש\"ח (12.3.2024)",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "לא צוין",
+    "altChannels": "לבדיקה",
+    "source": "https://www.modiin.muni.il/modiinwebsite/ChannelArticle.aspx"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר סבא",
+   "aliases": [],
+   "type": "city",
+   "population": 98927,
+   "wave": 3,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://forms.kfar-saba.muni.il/1718/",
+    "platform": "טפסים עירוניים (forms.kfar-saba.muni.il)",
+    "adapter": "מתאם ייעודי",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.kfar-saba.muni.il/טאבו/",
+    "requiredDocs": "חוזה עם תאריך מסירה (או הצהרה), חוזה שכירות אם יש, נסח עד חודש",
+    "fee": "55 ש\"ח לתת חלקה, 378 ש\"ח לחלקה שלמה",
+    "turnaround": "דירת ביניים 7 ימי עסקים, דירה מיוחדת 30, שמאי חיצוני עד 90",
+    "poaAccepted": "לא צוין",
+    "altChannels": "דירות מיוחדות: forms.kfar-saba.muni.il/1785/. הארכה: /1823/. בית משותף פיזית",
+    "source": "https://www.kfar-saba.muni.il/טאבו/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "לוד",
+   "aliases": [],
+   "type": "city",
+   "population": 97161,
+   "wave": 3,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://tiktak.metropolinet.co.il/#!form/213462263856459/71",
+    "platform": "מטרופולינט (tiktak), גם MAST",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.lod.muni.il/106/",
+    "requiredDocs": "לבדיקה",
+    "fee": "לפי חוק העזר",
+    "turnaround": "לא פורסם",
+    "poaAccepted": "לא צוין",
+    "altChannels": "חוק עזר (אגרת תעודת אישור) התשנ\"ט-1999",
+    "source": "https://www.lod.muni.il/106/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מודיעין עילית",
+   "aliases": [],
+   "type": "city",
+   "population": 91323,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "mast.co.il/11/forms"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רמלה",
+   "aliases": [],
+   "type": "city",
+   "population": 86561,
+   "wave": 3,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "ramla.metropolinet.co.il"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רעננה",
+   "aliases": [],
+   "type": "city",
+   "population": 84020,
+   "wave": 1,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": "https://por176.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=4&TAT=4001&SUG=115",
+    "platform": "CityForms (por176), תשלום PayKal",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נבדק באתר הרשות",
+    "verified": false,
+    "checked": "2026-12-06",
+    "infoUrl": "https://www.raanana.muni.il/residents/forms/requestapprovaloftabooform/",
+    "requiredDocs": "קבלת תשלום אגרה מראש (PayKal), נסח היסטורי, תצהיר מקור (ללא תמורה), חוזה רמ\"י",
+    "fee": "משולמת מראש ב-PayKal (סכום לא פורסם)",
+    "turnaround": "עד 90 ימים (כולל שמאי הוועדה)",
+    "poaAccepted": "לא צוין",
+    "altChannels": "אגף ההכנסות, קלאוזנר 2",
+    "source": "https://www.raanana.muni.il/residents/forms/requestapprovaloftabooform/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רהט",
+   "aliases": [],
+   "type": "city",
+   "population": 80591,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "mast.co.il/114/resident-approval"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ראש העין",
+   "aliases": [],
+   "type": "city",
+   "population": 80449,
+   "wave": 3,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "tiktak.metropolinet.co.il (דף מידע: rin.bartech-net.co.il/העברות-בטאבו/)"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נצרת",
+   "aliases": [],
+   "type": "city",
+   "population": 75168,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "mast.co.il StatusNetForms"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית גת",
+   "aliases": [],
+   "type": "city",
+   "population": 74620,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "mast.co.il/37/services (דף מידע: qiryat-gat.muni.il/המרכז-לתשלומים-עירוניים-וארנונה/)"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ביתר עילית",
+   "aliases": [],
+   "type": "city",
+   "population": 73220,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": "לא זוהה",
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "נסרק, לא זוהה ספק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נהריה",
+   "aliases": [],
+   "type": "city",
+   "population": 69284,
+   "wave": 3,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "tiktak.metropolinet.co.il (דף מידע: nahariya.muni.il/ארנונה-ומים/)"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עפולה",
+   "aliases": [],
+   "type": "city",
+   "population": 68114,
+   "wave": 3,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "tiktak.metropolinet.co.il (דף מידע: afula.muni.il/1024/)"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הוד השרון",
+   "aliases": [],
+   "type": "city",
+   "population": 66593,
+   "wave": 4,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "לא זוהה",
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "נסרק, לא זוהה ספק",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "hod-hasharon.muni.il/1573/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית אתא",
+   "aliases": [],
+   "type": "city",
+   "population": 62612,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אום אל-פחם",
+   "aliases": [],
+   "type": "city",
+   "population": 61025,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נתיבות",
+   "aliases": [],
+   "type": "city",
+   "population": 58862,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יבנה",
+   "aliases": [],
+   "type": "city",
+   "population": 58457,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גבעתיים",
+   "aliases": [],
+   "type": "city",
+   "population": 58295,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אילת",
+   "aliases": [],
+   "type": "city",
+   "population": 57034,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עכו",
+   "aliases": [],
+   "type": "city",
+   "population": 52726,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "טבריה",
+   "aliases": [],
+   "type": "city",
+   "population": 52722,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית מוצקין",
+   "aliases": [],
+   "type": "city",
+   "population": 51359,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אלעד",
+   "aliases": [],
+   "type": "city",
+   "population": 51207,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רמת השרון",
+   "aliases": [],
+   "type": "city",
+   "population": 49091,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "בינה",
+    "adapter": "מתאם בינה",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "forms-ramathasharon.binaa.co.il/טאבו/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית ביאליק",
+   "aliases": [],
+   "type": "city",
+   "population": 47783,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כרמיאל",
+   "aliases": [],
+   "type": "city",
+   "population": 47747,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "טייבה",
+   "aliases": [],
+   "type": "city",
+   "population": 47378,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נס ציונה",
+   "aliases": [],
+   "type": "city",
+   "population": 47133,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית אונו",
+   "aliases": [],
+   "type": "city",
+   "population": 46481,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נוף הגליל",
+   "aliases": [],
+   "type": "city",
+   "population": 46286,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שפרעם",
+   "aliases": [],
+   "type": "city",
+   "population": 44207,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חריש",
+   "aliases": [],
+   "type": "city",
+   "population": 42684,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אור יהודה",
+   "aliases": [],
+   "type": "city",
+   "population": 42133,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית ים",
+   "aliases": [],
+   "type": "city",
+   "population": 42060,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אופקים",
+   "aliases": [],
+   "type": "city",
+   "population": 41739,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "דימונה",
+   "aliases": [],
+   "type": "city",
+   "population": 40202,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "באר יעקב",
+   "aliases": [],
+   "type": "city",
+   "population": 40024,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שדרות",
+   "aliases": [],
+   "type": "city",
+   "population": 38862,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "צפת",
+   "aliases": [],
+   "type": "city",
+   "population": 38813,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "טמרה",
+   "aliases": [],
+   "type": "city",
+   "population": 37458,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מעלה אדומים",
+   "aliases": [],
+   "type": "city",
+   "population": 36185,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "סח'נין",
+   "aliases": [],
+   "type": "city",
+   "population": 34195,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "טירת כרמל",
+   "aliases": [],
+   "type": "city",
+   "population": 32475,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יהוד-מונוסון",
+   "aliases": [],
+   "type": "city",
+   "population": 31804,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "באקה אל-גרבייה",
+   "aliases": [],
+   "type": "city",
+   "population": 31530,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גבעת שמואל",
+   "aliases": [],
+   "type": "city",
+   "population": 30409,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ערד",
+   "aliases": [],
+   "type": "city",
+   "population": 30246,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר יונה",
+   "aliases": [],
+   "type": "city",
+   "population": 29818,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית מלאכי",
+   "aliases": [],
+   "type": "city",
+   "population": 29097,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מגדל העמק",
+   "aliases": [],
+   "type": "city",
+   "population": 28911,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר קאסם",
+   "aliases": [],
+   "type": "city",
+   "population": 28489,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "טירה",
+   "aliases": [],
+   "type": "city",
+   "population": 28083,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עראבה",
+   "aliases": [],
+   "type": "city",
+   "population": 27578,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אור עקיבא",
+   "aliases": [],
+   "type": "city",
+   "population": 26695,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גבעת זאב",
+   "aliases": [],
+   "type": "city",
+   "population": 25850,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קלנסווה",
+   "aliases": [],
+   "type": "city",
+   "population": 25539,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גני תקווה",
+   "aliases": [],
+   "type": "city",
+   "population": 25534,
+   "wave": 4,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "לא זוהה",
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "נסרק, לא זוהה ספק",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "ganeytikva.org.il/אישור-היעדר-חובות-אישור-לטאבו/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יקנעם עילית",
+   "aliases": [],
+   "type": "city",
+   "population": 24858,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "forms.milgam.co.il/yoqneam/forms/154/"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מע'אר",
+   "aliases": [],
+   "type": "city",
+   "population": 23820,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית שמונה",
+   "aliases": [],
+   "type": "city",
+   "population": 23567,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מעלות-תרשיחא",
+   "aliases": [],
+   "type": "city",
+   "population": 23121,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נשר",
+   "aliases": [],
+   "type": "city",
+   "population": 22804,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אריאל",
+   "aliases": [],
+   "type": "city",
+   "population": 22383,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר קרע",
+   "aliases": [],
+   "type": "city",
+   "population": 21425,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בית שאן",
+   "aliases": [],
+   "type": "city",
+   "population": 20430,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "פרדס חנה-כרכור",
+   "aliases": [],
+   "type": "local_council",
+   "population": 47554,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גדרה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 31650,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מבשרת ציון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 27193,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גן יבנה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 26003,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר כנא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 25764,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "תל שבע",
+   "aliases": [],
+   "type": "local_council",
+   "population": 25576,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "זכרון יעקב",
+   "aliases": [],
+   "type": "local_council",
+   "population": 24509,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חורה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 23833,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שוהם",
+   "aliases": [],
+   "type": "local_council",
+   "population": 23566,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר מנדא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 22620,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קדימה-צורן",
+   "aliases": [
+    "צורן",
+    "קדימה",
+    "קדימה צורן"
+   ],
+   "type": "local_council",
+   "municipality": {
+    "addressee": "המועצה המקומית קדימה-צורן",
+    "department": "מחלקת גבייה וארנונה",
+    "channel": "portal",
+    "portalUrl": "https://www.mast.co.il/63/forms",
+    "platform": "MAST, טופס אישור לטאבו",
+    "verified": false,
+    "source": "https://www.mast.co.il/63/forms",
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "name": "הוועדה המרחבית לתכנון ולבנייה שרונים",
+    "department": "מחלקת אישורים לרשם המקרקעין",
+    "channel": "portal",
+    "portalUrl": "https://www.sharonim.org.il",
+    "platform": "אתר הוועדה, דרישות אישורים לטאבו ובקשה לפתיחת בקשה להעברה בטאבו",
+    "notes": "ועדה מרחבית משותפת לאבן יהודה, אליכין, פרדסיה, קדימה-צורן ותל מונד",
+    "verified": false,
+    "source": "https://www.sharonim.org.il",
+    "checked": "2026-12-06"
+   },
+   "wave": 4
+  },
+  {
+   "name": "כסייפה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 22520,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ערערה בנגב",
+   "aliases": [],
+   "type": "local_council",
+   "population": 21935,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ערערה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 21031,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ריינה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 20757,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ג'דיידה-מכר",
+   "aliases": [],
+   "type": "local_council",
+   "population": 20404,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "לקייה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 20010,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית טבעון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 19474,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יפיע",
+   "aliases": [],
+   "type": "local_council",
+   "population": 19060,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "דאלית אל-כרמל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 18461,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שגב שלום",
+   "aliases": [],
+   "type": "local_council",
+   "population": 17173,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ירכא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 16960,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מזכרת בתיה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 16319,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בנימינה-גבעת עדה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15939,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ג'סר א-זרקא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15918,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מעלה עירון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15792,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רכסים",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15648,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מג'ד אל-כרום",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15561,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אבן יהודה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15453,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אכסאל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15277,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "תל מונד",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15230,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "טורעאן",
+   "aliases": [],
+   "type": "local_council",
+   "population": 15173,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אבו סנאן",
+   "aliases": [],
+   "type": "local_council",
+   "population": 14678,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עין מאהל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 14215,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נחף",
+   "aliases": [],
+   "type": "local_council",
+   "population": 14177,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אעבלין",
+   "aliases": [],
+   "type": "local_council",
+   "population": 13695,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "פוריידיס",
+   "aliases": [],
+   "type": "local_council",
+   "population": 13626,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עספיא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 13431,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ג'ת",
+   "aliases": [],
+   "type": "local_council",
+   "population": 13116,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אזור",
+   "aliases": [],
+   "type": "local_council",
+   "population": 13000,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "דיר אל-אסד",
+   "aliases": [],
+   "type": "local_council",
+   "population": 12730,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כאבול",
+   "aliases": [],
+   "type": "local_council",
+   "population": 12725,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בית ג'ן",
+   "aliases": [],
+   "type": "local_council",
+   "population": 12526,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ירוחם",
+   "aliases": [],
+   "type": "local_council",
+   "population": 12163,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אפרת",
+   "aliases": [],
+   "type": "local_council",
+   "population": 12132,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בסמ\"ה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 12221,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מיתר",
+   "aliases": [],
+   "type": "local_council",
+   "population": 11706,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מג'דל שמס",
+   "aliases": [],
+   "type": "local_council",
+   "population": 11356,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית עקרון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 11220,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ביר אל-מכסור",
+   "aliases": [],
+   "type": "local_council",
+   "population": 11198,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ג'לג'וליה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 11112,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חצור הגלילית",
+   "aliases": [],
+   "type": "local_council",
+   "population": 11099,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "דבורייה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 10984,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "דיר חנא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 10885,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בועיינה-נוג'ידאת",
+   "aliases": [],
+   "type": "local_council",
+   "population": 10800,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קרני שומרון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 10741,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר יאסיף",
+   "aliases": [],
+   "type": "local_council",
+   "population": 10508,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "צור הדסה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 10383,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אורנית",
+   "aliases": [],
+   "type": "local_council",
+   "population": 10061,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כסרא-סמיע",
+   "aliases": [],
+   "type": "local_council",
+   "population": 9721,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "זרזיר",
+   "aliases": [],
+   "type": "local_council",
+   "population": 9252,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עילוט",
+   "aliases": [],
+   "type": "local_council",
+   "population": 9191,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כוכב יאיר צור יגאל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8976,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אבו גוש",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8958,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "משהד",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8931,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שער שומרון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8793,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בענה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8780,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ראמה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8396,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בסמת טבעון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8339,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "זמר",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8209,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קצרין",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8154,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עומר",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8040,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "להבים",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8022,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רמת ישי",
+   "aliases": [],
+   "type": "local_council",
+   "population": 8002,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אלפי מנשה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7981,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "פרדסיה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7967,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית יערים",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7965,
+   "wave": 2,
+   "municipality": {
+    "channel": "portal",
+    "portalUrl": null,
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "verified": false,
+    "checked": "2026-12-06",
+    "portalHint": "forms.milgam.co.il/yearim/forms/77"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שלומי",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7965,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שעב",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7904,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קריית ארבע",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7832,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בית דגן",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7721,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "טובא-זנגרייה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7207,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בוקעאתא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 7047,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יאנוח-ג'ת",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6947,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חורפיש",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6902,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ג'וליס",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6873,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כעביה-טבאש-חג'אג'רה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6631,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בית אל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6516,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שבלי - אום אל-גנם",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6511,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בני עי\"ש",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6472,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עמנואל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6232,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "פקיעין",
+   "aliases": [],
+   "type": "local_council",
+   "population": 6216,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מצפה רמון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 5941,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עיילבון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 5833,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בית אריה-עופרים",
+   "aliases": [],
+   "type": "local_council",
+   "population": 5788,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר ורדים",
+   "aliases": [],
+   "type": "local_council",
+   "population": 5533,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יבנאל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4857,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "קדומים",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4562,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אלקנה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4551,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "סביון",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4427,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "סאג'ור",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4340,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר תבור",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4290,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הר אדר",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4244,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מסעדה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4213,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כאוכב אבו אל-היג'א",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4057,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר ברא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 4052,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מזרעה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 3974,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אליכין",
+   "aliases": [],
+   "type": "local_council",
+   "population": 3854,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר כמא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 3598,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "פסוטה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 3401,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ראש פינה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 3311,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מעיליא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 3290,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ג'ש",
+   "aliases": [],
+   "type": "local_council",
+   "population": 3248,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ע'ג'ר",
+   "aliases": [],
+   "type": "local_council",
+   "population": 2790,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עין קנייא",
+   "aliases": [],
+   "type": "local_council",
+   "population": 2503,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מגדל",
+   "aliases": [],
+   "type": "local_council",
+   "population": 2222,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מטולה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 2170,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יסוד המעלה",
+   "aliases": [],
+   "type": "local_council",
+   "population": 1982,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "כפר שמריהו",
+   "aliases": [],
+   "type": "local_council",
+   "population": 1965,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מעלה אפרים",
+   "aliases": [],
+   "type": "local_council",
+   "population": 1859,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מטה בנימין",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 82435,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מטה יהודה",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 51041,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שומרון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 49384,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עמק חפר",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 43085,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עמק יזרעאל",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 41714,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חוף הכרמל",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 36499,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הגלבוע",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 35383,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "דרום השרון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 34872,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מטה אשר",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 32143,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "משגב",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 30824,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גוש עציון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 29465,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גזר",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 29426,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "באר טוביה",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 25002,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "לב השרון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 24035,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חבל מודיעין",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 23818,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מנשה",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 22791,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גולן",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 22333,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אל קסום",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 21972,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חוף אשקלון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 21086,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הגליל העליון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 20451,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אשכול",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 20055,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מרום הגליל",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 17373,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עמק המעיינות",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 16982,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "עמק הירדן",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 16756,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חבל לכיש",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 16257,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מרחבים",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 16077,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שפיר",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 15448,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נווה מדבר",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 15441,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חוף השרון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 14578,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הגליל התחתון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 13720,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "זבולון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 13311,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שדות נגב",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 12935,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מגידו",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 12858,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מעלה יוסף",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 12526,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הר חברון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 12402,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בני שמעון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 12055,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "נחל שורק",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 10798,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "רמת נגב",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 10123,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "שער הנגב",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 9734,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "יואב",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 9267,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אל-בטוף",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 9472,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מבואות החרמון",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 8846,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "בוסתאן אל-מרג'",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 8519,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ברנר",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 8266,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "ערבות הירדן",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 8185,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "הערבה התיכונה",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 6855,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חבל יבנה",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 6675,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גן רווה",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 6454,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "חבל אילות",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 5403,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "גדרות",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 4995,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "מגילות ים המלח",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 2889,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "תמר",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 2119,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  },
+  {
+   "name": "אלונה",
+   "aliases": [],
+   "type": "regional_council",
+   "population": 2097,
+   "wave": 4,
+   "municipality": {
+    "channel": "unknown",
+    "portalUrl": null,
+    "platform": null,
+    "adapter": "לבדיקה ידנית",
+    "sourceStatus": "טרם נסרק",
+    "verified": false,
+    "checked": "2026-12-06"
+   },
+   "committee": {
+    "channel": "unknown",
+    "verified": false
+   }
+  }
+ ]
+}
