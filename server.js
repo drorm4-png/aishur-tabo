@@ -63,7 +63,7 @@ const CONSENT_VERSION = '2026-12-06';
 const CONSENT_TEXTS = {
   terms: 'קראתי ואני מסכים לתנאי השימוש, למדיניות הפרטיות ולמדיניות הביטולים.',
   ownerImmediateStart: 'אני מאשר כי אני בעל הזכויות בנכס או מוסמך לפעול בשמו, ומבקש שהטיפול בהזמנה יחל מיד, לרבות הגשת הבקשה לרשות לפני תום תקופת הביטול. ידוע לי כי ביטול לאחר הגשת הבקשה יזכה אותי בהחזר חלקי לפי מדיניות הביטולים.',
-  marketing: 'אני מסכים לקבל מDML משרד עורכי דין, עו"ד דרור מנור עדכונים, מידע מקצועי והצעות בנושאי מקרקעין ונדל"ן בדואר אלקטרוני, במסרון ובוואטסאפ. ניתן להסיר את ההסכמה בכל עת.'
+  marketing: 'אני מסכים לקבל מאישורטאבו (דרור מנור) עדכונים, מידע מקצועי והצעות בנושאי מקרקעין ונדל"ן בדואר אלקטרוני, במסרון ובוואטסאפ. ניתן להסיר את ההסכמה בכל עת.'
 };
 // Payment mode: 'manual' (payment link sent by the office) | 'morning' (Morning + Grow) | 'tranzila' | 'cardcom'
 let PAYMENT_MODE = (process.env.PAYMENT_PROVIDER || 'manual').toLowerCase();
@@ -1880,7 +1880,7 @@ app.post('/api/cancellation', (req, res) => {
       sendMailTo(
         data.email,
         `אישור קבלת הודעת ביטול ${ref} | אישורטאבו`,
-        `שלום ${data.name},\n\nהודעת הביטול שלך התקבלה ביום ${when}.\nמספר אסמכתה: ${ref}\nמספר הזמנה: ${data.orderId || '-'}\n\nההחזר יבוצע בתוך 14 ימים לפי מדיניות הביטולים: ${(process.env.BASE_URL || 'https://www.ishurtabu.co.il')}/cancellation.html\n\nDML משרד עורכי דין, עו"ד דרור מנור\nטלפון 054-7773789 | dror@manor.law`
+        `שלום ${data.name},\n\nהודעת הביטול שלך התקבלה ביום ${when}.\nמספר אסמכתה: ${ref}\nמספר הזמנה: ${data.orderId || '-'}\n\nההחזר יבוצע בתוך 14 ימים לפי מדיניות הביטולים: ${(process.env.BASE_URL || 'https://www.ishurtabu.co.il')}/cancellation.html\n\nאישורטאבו, דרור מנור\nטלפון 054-7773789 | dror@manor.law`
       );
     }
     res.status(201).json({ success: true, data: { ref, receivedAt: receivedAt.toISOString() } });
