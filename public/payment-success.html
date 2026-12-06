@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>תשלום הושלם - אישורטאבו</title>
+    <meta name="robots" content="noindex">
+    <title>סטטוס תשלום - אישורטאבו</title>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -15,69 +16,165 @@
             justify-content: center;
             min-height: 100vh;
             padding: 24px;
+            direction: rtl;
+            text-align: right;
         }
-        .success-container {
+        .box {
             background: white;
             border-radius: 16px;
-            padding: 48px 32px;
-            text-align: center;
-            max-width: 480px;
+            padding: 40px 32px;
+            max-width: 520px;
             width: 100%;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
         }
-        .success-icon {
-            font-size: 64px;
-            margin-bottom: 16px;
-        }
-        h1 {
-            color: #059669;
-            font-size: 24px;
-            margin-bottom: 12px;
-        }
-        p {
-            color: #64748b;
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 8px;
-        }
+        .icon { font-size: 56px; margin-bottom: 12px; }
+        h1 { font-size: 24px; margin-bottom: 12px; color: #0f172a; }
+        h1.ok { color: #059669; }
+        h1.fail { color: #dc2626; }
+        p { color: #475569; font-size: 15px; line-height: 1.7; margin-bottom: 8px; }
         .order-id {
             background: #e8eefb;
             color: #1a56db;
             font-size: 18px;
             font-weight: 700;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 8px;
             display: inline-block;
-            margin: 16px 0;
+            margin: 14px 0;
             direction: ltr;
         }
-        .note {
-            font-size: 13px;
-            color: #94a3b8;
-            margin-top: 24px;
+        .actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
         }
+        .btn-primary { background: #1a56db; color: white; }
+        .btn-secondary { background: #e2e8f0; color: #0f172a; }
+        .spinner {
+            width: 36px; height: 36px; border: 4px solid #e2e8f0; border-top-color: #1a56db;
+            border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 14px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .note { font-size: 13px; color: #94a3b8; margin-top: 20px; }
+        [hidden] { display: none !important; }
     </style>
 </head>
 <body>
-    <div class="success-container">
-        <div class="success-icon">✅</div>
-        <h1>התשלום הושלם בהצלחה!</h1>
-        <p>ההזמנה שלכם נקלטה במערכת ותטופל בהקדם.</p>
-        <div class="order-id" id="orderId">-</div>
-        <p>שלחנו אישור למייל שלכם.<br>תוכלו לעקוב אחרי סטטוס ההזמנה באתר.</p>
-        <p class="note">ניתן לסגור חלון זה.</p>
+    <div class="box">
+        <!-- Waiting for the payment confirmation from the clearing company -->
+        <div id="state-wait">
+            <div class="spinner"></div>
+            <h1>מאמתים את התשלום</h1>
+            <p>זה לוקח בדרך כלל כמה שניות. אין צורך לרענן את הדף.</p>
+        </div>
+
+        <!-- Payment confirmed -->
+        <div id="state-ok" hidden>
+            <div class="icon">✅</div>
+            <h1 class="ok">התשלום התקבל בהצלחה</h1>
+            <p>ההזמנה שלכם נקלטה והטיפול מול הרשות והוועדה מתחיל עכשיו.</p>
+            <p>חשבונית מס קבלה נשלחה לכתובת הדואר האלקטרוני שמסרתם.</p>
+        </div>
+
+        <!-- Payment received by the clearing page but confirmation is still on its way -->
+        <div id="state-pending" hidden>
+            <div class="icon">⏳</div>
+            <h1>התשלום בקליטה</h1>
+            <p>אישור התשלום עוד לא הגיע אלינו. ברוב המקרים הוא מגיע תוך דקות ספורות, ואז הטיפול מתחיל אוטומטית.</p>
+            <p>אם חויבתם, אין צורך לשלם שוב. ניתן לעקוב אחרי ההזמנה באזור האישי.</p>
+        </div>
+
+        <!-- Payment failed or cancelled -->
+        <div id="state-fail" hidden>
+            <div class="icon">⚠️</div>
+            <h1 class="fail">התשלום לא הושלם</h1>
+            <p>לא בוצע חיוב. ההזמנה וייפוי הכוח שמורים אצלנו, ואפשר לנסות לשלם שוב.</p>
+            <div class="actions">
+                <button class="btn btn-primary" id="retryBtn" type="button">לתשלום מחדש</button>
+            </div>
+            <p id="retryError" hidden style="color:#dc2626; margin-top:12px;">לא ניתן לפתוח את דף התשלום כרגע. נסו שוב בעוד מספר דקות או פנו אלינו.</p>
+        </div>
+
+        <div class="order-id" id="orderId" hidden></div>
+
+        <div class="actions" id="dashActions" hidden>
+            <a class="btn btn-secondary" id="dashLink" href="/dashboard">לאזור האישי</a>
+        </div>
+        <p class="note">התשלום מתבצע בדף מאובטח של חברת הסליקה. פרטי כרטיס האשראי אינם עוברים דרך האתר שלנו.</p>
     </div>
     <script>
-        // Extract order ID from URL
-        const params = new URLSearchParams(window.location.search);
-        const orderId = params.get('order');
-        if (orderId) {
-            document.getElementById('orderId').textContent = orderId;
-        }
-        // Notify parent window (if in iframe)
-        if (window.parent !== window) {
-            window.parent.postMessage({ status: 'success', orderId: orderId }, '*');
-        }
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var orderId = params.get('order') || '';
+            var failed = params.get('status') === 'failed';
+            var show = function (id) {
+                ['state-wait', 'state-ok', 'state-pending', 'state-fail'].forEach(function (s) {
+                    document.getElementById(s).hidden = (s !== id);
+                });
+            };
+
+            if (orderId) {
+                var el = document.getElementById('orderId');
+                el.textContent = 'הזמנה ' + orderId;
+                el.hidden = false;
+                document.getElementById('dashLink').href = '/dashboard?order=' + encodeURIComponent(orderId);
+                document.getElementById('dashActions').hidden = false;
+            }
+
+            // Inside an iframe: tell the parent page
+            if (window.parent !== window) {
+                window.parent.postMessage({ status: failed ? 'failed' : 'success', orderId: orderId }, window.location.origin);
+            }
+
+            if (failed) {
+                show('state-fail');
+                document.getElementById('retryBtn').addEventListener('click', function () {
+                    var btn = this;
+                    btn.disabled = true;
+                    fetch('/api/payment/create-page', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ orderId: orderId })
+                    }).then(function (r) { return r.json(); }).then(function (res) {
+                        if (res.success && res.data && res.data.url) { window.location.href = res.data.url; return; }
+                        if (res.success && res.data && res.data.mode === 'paid') { window.location.href = '/payment-success.html?order=' + encodeURIComponent(orderId); return; }
+                        throw new Error('no url');
+                    }).catch(function () {
+                        btn.disabled = false;
+                        document.getElementById('retryError').hidden = false;
+                    });
+                });
+                return;
+            }
+
+            if (!orderId) { show('state-pending'); return; }
+
+            // Poll the order until the payment notification has been processed
+            var tries = 0;
+            var check = function () {
+                tries++;
+                fetch('/api/orders/' + encodeURIComponent(orderId)).then(function (r) { return r.json(); }).then(function (res) {
+                    var d = res && res.data;
+                    if (d && (d.payment_status === 'completed' || d.payment_status === 'paid' || d.paymentStatus === 'paid')) {
+                        show('state-ok');
+                        return;
+                    }
+                    if (tries >= 40) { show('state-pending'); return; }
+                    setTimeout(check, 3000);
+                }).catch(function () {
+                    if (tries >= 40) { show('state-pending'); return; }
+                    setTimeout(check, 3000);
+                });
+            };
+            check();
+        })();
     </script>
 </body>
 </html>

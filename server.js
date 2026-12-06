@@ -40,6 +40,7 @@ const { router: whatsappRouter, sendWhatsAppMessage, normalizePhoneNumber } = re
 const { sendNotification, getNotificationHistory, getNotificationStats, NOTIFICATION_TYPES, CHANNELS } = require('./notifications');
 const { startPipeline, retryStep, getPipelineStatus, markPOAAsReceived, markSubmissionAsCompleted, PIPELINE_STEPS, ORDER_STATUSES } = require('./pipeline');
 const { generatePaymentReceiptPDF, generatePaymentReceiptHTML } = require('./payment-receipt');
+const morning = require('./morning');
 
 // Import monitoring and logging modules
 const monitoring = require('./monitoring');
@@ -63,8 +64,12 @@ const CONSENT_TEXTS = {
   ownerImmediateStart: 'אני מאשר כי אני בעל הזכויות בנכס או מוסמך לפעול בשמו, ומבקש שהטיפול בהזמנה יחל מיד, לרבות הגשת הבקשה לרשות לפני תום תקופת הביטול. ידוע לי כי ביטול לאחר הגשת הבקשה יזכה אותי בהחזר חלקי לפי מדיניות הביטולים.',
   marketing: 'אני מסכים לקבל מDML משרד עורכי דין, עו"ד דרור מנור עדכונים, מידע מקצועי והצעות בנושאי מקרקעין ונדל"ן בדואר אלקטרוני, במסרון ובוואטסאפ. ניתן להסיר את ההסכמה בכל עת.'
 };
-// Payment mode: 'manual' (payment link sent by the office) | 'tranzila' | 'cardcom'
-const PAYMENT_MODE = (process.env.PAYMENT_PROVIDER || 'manual').toLowerCase();
+// Payment mode: 'manual' (payment link sent by the office) | 'morning' (Morning + Grow) | 'tranzila' | 'cardcom'
+let PAYMENT_MODE = (process.env.PAYMENT_PROVIDER || 'manual').toLowerCase();
+if (PAYMENT_MODE === 'morning' && !morning.isConfigured()) {
+  console.warn('[PAYMENT] PAYMENT_PROVIDER=morning but MORNING_API_KEY_ID / MORNING_API_SECRET are missing. Falling back to manual payment.');
+  PAYMENT_MODE = 'manual';
+}
 
 // Refuse to start in production with unsafe settings
 if (IS_PROD) {
@@ -231,7 +236,8 @@ app.use(helmet({
 app.use(cors({ origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(x => x.trim()) : false }));
 
 // Body parser middleware
-app.use(express.json({ limit: '5mb' }));
+// Keep the raw body: Morning webhook signatures are computed over the exact bytes received
+app.use(express.json({ limit: '5mb', verify: (req, res, buf) => { req.rawBody = buf; } }));
 app.use(express.urlencoded({ limit: '5mb', extended: true }));
 
 // Static files
@@ -1013,8 +1019,41 @@ app.post('/api/payment/create-page', async (req, res) => {
       return res.json({ success: true, data: { mode: 'manual', amount } });
     }
 
-    // Build webhook URL for Tranzila to notify us on payment
     const baseUrl = process.env.BASE_URL || `http://localhost:${PORT}`;
+
+    // Morning (Green Invoice) + Grow: hosted payment page, invoice-receipt issued automatically
+    if (PAYMENT_MODE === 'morning') {
+      if (order.payment_status === 'completed' || order.payment_status === 'paid') {
+        return res.json({ success: true, data: { mode: 'paid' } });
+      }
+      const enc = encodeURIComponent(orderId);
+      try {
+        const form = await morning.createPaymentForm({
+          orderId,
+          amount,
+          // Client details come from the order only, never from the browser
+          client: {
+            name: order.client_name,
+            email: order.client_email,
+            phone: order.client_phone,
+            taxId: order.client_id_number || order.seller_id || undefined
+          },
+          description: `אישור עירייה לטאבו ואישור ועדה, הזמנה ${orderId}`,
+          itemDescription: `שירות הנפקת אישור עירייה לטאבו ואישור ועדה (${order.property_address || ''})`.replace(' ()', ''),
+          successUrl: `${baseUrl}/payment-success.html?order=${enc}`,
+          failureUrl: `${baseUrl}/payment-success.html?order=${enc}&status=failed`,
+          notifyUrl: `${baseUrl}/api/payment/webhook/morning?order=${enc}&t=${morning.callbackToken(orderId)}`
+        });
+        db.logAudit(orderId, 'payment_page_created', { provider: 'morning', amount });
+        return res.json({ success: true, data: { url: form.url, gateway: 'morning', redirect: true } });
+      } catch (err) {
+        console.error('[PAYMENT] Morning payment page failed for order', orderId, err.message);
+        db.logAudit(orderId, 'payment_page_failed', { provider: 'morning', error: err.message });
+        return res.status(502).json({ success: false, error: 'Payment page unavailable' });
+      }
+    }
+
+    // Build webhook URL for Tranzila to notify us on payment
     const notifyUrl = `${baseUrl}/api/payment/webhook/tranzila`;
     const successUrl = `${baseUrl}/payment-success.html?order=${orderId}`;
 
@@ -1045,6 +1084,146 @@ app.post('/api/payment/create-page', async (req, res) => {
       error: 'Failed to create payment page'
     });
   }
+});
+
+/**
+ * Record a confirmed online payment and start the pipeline. Idempotent: a repeated
+ * notification for an order that is already paid changes nothing.
+ */
+function confirmOrderPayment(orderId, info) {
+  const order = db.getOrderById(orderId);
+  if (!order) return { ok: false, reason: 'order not found' };
+  if (order.payment_status === 'completed' || order.payment_status === 'paid') {
+    return { ok: true, duplicate: true };
+  }
+  const paymentId = `PAY-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
+  db.createPayment({
+    id: paymentId,
+    order_id: orderId,
+    amount: Math.round(info.amount || SERVICE_PRICE),
+    currency: 'ILS',
+    provider: info.provider,
+    transaction_id: info.transactionId || null,
+    status: 'completed',
+    payment_data: info.data || null
+  });
+  db.updateOrder(orderId, {
+    payment_status: 'completed',
+    status: order.status === 'new' ? 'paid' : order.status,
+    transaction_id: info.transactionId || null
+  });
+  db.logAudit(orderId, 'payment_confirmed', {
+    provider: info.provider,
+    via: info.via,
+    amount: info.amount,
+    documentNumber: info.documentNumber || null,
+    documentUrl: info.documentUrl || null,
+    verified: info.verified
+  });
+  console.log(`[PAYMENT] Order ${orderId} paid via ${info.provider} (${info.via})${info.documentNumber ? ', document ' + info.documentNumber : ''}`);
+  sendMailTo(process.env.ADMIN_EMAIL, `תשלום התקבל: הזמנה ${orderId}`,
+    `התקבל תשלום של ${info.amount || SERVICE_PRICE} ש"ח עבור הזמנה ${orderId}.\n${info.documentNumber ? 'חשבונית מס קבלה מספר ' + info.documentNumber + ' הופקה במורנינג ונשלחה ללקוח.\n' : ''}${info.documentUrl ? info.documentUrl + '\n' : ''}\nהטיפול בהזמנה ממשיך אוטומטית.`).catch(() => {});
+  startPipeline(orderId).catch(err => console.error('Pipeline start error after payment:', orderId, err));
+  return { ok: true };
+}
+
+/**
+ * Hold a payment notification that could not be verified, for the office to check.
+ */
+function holdForReview(orderId, info, reason) {
+  db.logAudit(orderId, 'payment_needs_review', { provider: info.provider, reason, amount: info.amount, documentNumber: info.documentNumber || null });
+  console.warn(`[PAYMENT] Notification for ${orderId} held for review: ${reason}`);
+  sendMailTo(process.env.ADMIN_EMAIL, `תשלום לבדיקה: הזמנה ${orderId}`,
+    `התקבלה הודעת תשלום ממורנינג עבור הזמנה ${orderId} שלא ניתן היה לאמת אוטומטית (${reason}).\nיש לבדוק במורנינג, ואם התשלום תקין לסמן "שולם" במסך הניהול.`).catch(() => {});
+}
+
+/**
+ * Shared handling for a Morning notification about an order.
+ */
+async function handleMorningNotification(orderId, body, via) {
+  const n = morning.parseNotification(body);
+  const info = {
+    provider: 'morning', via,
+    amount: n.amount, transactionId: n.transactionId,
+    documentNumber: n.documentNumber, documentUrl: n.documentUrl,
+    data: { documentId: n.documentId, documentNumber: n.documentNumber, documentType: n.documentType, transactionId: n.transactionId, amount: n.amount }
+  };
+  if (n.custom && n.custom !== String(orderId)) {
+    holdForReview(orderId, info, 'order id mismatch');
+    return;
+  }
+  // Confirm against Morning's own record of the document when we can
+  const check = await morning.verifyDocument(n.documentId, SERVICE_PRICE, orderId);
+  if (check.verified === false) {
+    holdForReview(orderId, info, check.reason || 'document check failed');
+    return;
+  }
+  if (check.verified === true) {
+    info.verified = 'document';
+    info.amount = check.amount;
+    info.documentNumber = info.documentNumber || check.number;
+    info.documentUrl = info.documentUrl || check.url;
+  } else if (n.amount && Math.abs(n.amount - SERVICE_PRICE) < 0.01) {
+    info.verified = 'notification';
+  } else {
+    holdForReview(orderId, info, n.amount ? 'amount mismatch' : 'no amount to verify');
+    return;
+  }
+  confirmOrderPayment(orderId, info);
+}
+
+/**
+ * POST /api/payment/webhook/morning?order=...&t=...
+ * Called by Morning (notifyUrl) once the client paid and the invoice-receipt was created.
+ */
+app.post('/api/payment/webhook/morning', async (req, res) => {
+  const orderId = String(req.query.order || '');
+  if (PAYMENT_MODE !== 'morning' || !morning.verifyCallbackToken(orderId, String(req.query.t || ''))) {
+    return res.status(404).send('Not found');
+  }
+  try {
+    if (!db.getOrderById(orderId)) return res.status(200).send('OK');
+    await handleMorningNotification(orderId, req.body, 'notifyUrl');
+    res.status(200).send('OK');
+  } catch (err) {
+    console.error('[PAYMENT] Morning notification error:', orderId, err.message);
+    res.status(500).send('Error');
+  }
+});
+
+/**
+ * POST /api/payment/webhook/morning-events
+ * Optional account webhook (Morning -> Developer tools -> Webhooks), events
+ * payment/received or document/created. Signed with MORNING_WEBHOOK_SECRET.
+ */
+app.post('/api/payment/webhook/morning-events', async (req, res) => {
+  if (PAYMENT_MODE !== 'morning' || !morning.verifyWebhookSignature(req.rawBody, req.get('x-webhook-signature'))) {
+    return res.status(404).send('Not found');
+  }
+  try {
+    const topic = String(req.get('x-webhook-topic') || '');
+    if (topic && !/^(payment\/received|document\/created)$/.test(topic)) return res.status(200).send('OK');
+    const n = morning.parseNotification(req.body);
+    const orderId = n.custom;
+    if (!orderId || !db.getOrderById(orderId)) return res.status(200).send('OK');
+    await handleMorningNotification(orderId, req.body, 'webhook:' + (topic || 'unknown'));
+    res.status(200).send('OK');
+  } catch (err) {
+    console.error('[PAYMENT] Morning webhook error:', err.message);
+    res.status(500).send('Error');
+  }
+});
+
+/**
+ * GET /api/admin/payment/status
+ * Shows which payment mode is active and whether the Morning keys work. Never returns secrets.
+ */
+app.get('/api/admin/payment/status', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const requested = (process.env.PAYMENT_PROVIDER || 'manual').toLowerCase();
+  const data = { mode: PAYMENT_MODE, requested, price: SERVICE_PRICE };
+  if (requested === 'morning') data.morning = await morning.checkConnection();
+  res.json({ success: true, data });
 });
 
 /**

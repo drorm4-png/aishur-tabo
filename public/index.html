@@ -2276,8 +2276,20 @@ async function initPayment() {
             return;
         }
 
+        if (result.success && result.data?.mode === 'paid') {
+            window.location.href = '/payment-success.html?order=' + encodeURIComponent(currentOrderId);
+            return;
+        }
+
         if (!result.success || !result.data?.url) {
             throw new Error(result.error || 'Failed to create payment page');
+        }
+
+        // Morning + Grow: continue on the secure payment page (redirect, so Bit / Apple Pay / Google Pay work)
+        if (result.data.redirect) {
+            try { sessionStorage.setItem('ishurtabu_last_order', currentOrderId); } catch (e) {}
+            window.location.href = result.data.url;
+            return;
         }
 
         // Show iframe with payment page
