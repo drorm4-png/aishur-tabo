@@ -1337,6 +1337,64 @@
                         <p style="font-size: 13px; color: var(--text-secondary);">הפרטים ממלאים אוטומטית את הבקשה לעירייה ולוועדה. מה שאינכם יודעים אפשר להשאיר ריק.</p>
                         <div class="form-row">
                             <div class="form-group">
+                                <label>רחוב:</label>
+                                <input type="text" id="q-street" placeholder="שם הרחוב בלבד">
+                            </div>
+                            <div class="form-group">
+                                <label>מספר בית:</label>
+                                <input type="text" id="q-houseNumber" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>כניסה:</label>
+                                <input type="text" id="q-entrance" placeholder="אם אין, השאירו ריק">
+                            </div>
+                            <div class="form-group">
+                                <label>מספר דירה:</label>
+                                <input type="text" id="q-apartment" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>קומה:</label>
+                                <input type="text" id="q-floor" inputmode="numeric">
+                            </div>
+                            <div class="form-group">
+                                <label>מספר הקומות בבניין:</label>
+                                <input type="text" id="q-totalFloors" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>סוג הנכס:</label>
+                                <select id="q-propertyClass">
+                                    <option value="">בחרו (לא חובה)</option>
+                                    <option value="residential_building">דירה בבניין משותף</option>
+                                    <option value="residential_ground">בית צמוד קרקע</option>
+                                    <option value="commercial">מסחר</option>
+                                    <option value="office">משרד</option>
+                                    <option value="storage">מחסן</option>
+                                    <option value="land">מגרש</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>שטח הדירה במ"ר (מופיע בחשבון הארנונה):</label>
+                                <input type="text" id="q-apartmentArea" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>מי גר בנכס כיום?</label>
+                            <select id="q-occupant">
+                                    <option value="">בחרו (לא חובה)</option>
+                                <option value="owner">המוכר/ת</option>
+                                <option value="tenant">שוכר</option>
+                                <option value="buyer">הקונה</option>
+                                <option value="empty">הנכס ריק</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
                                 <label>תת חלקה (אם יש):</label>
                                 <input type="text" id="q-subParcel" inputmode="numeric" placeholder="לדוגמה: 3">
                             </div>
@@ -1485,6 +1543,17 @@
                                 <input type="text" id="buyerId" placeholder="מספר ת.ז.">
                             </div>
                         </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>טלפון נייד של הקונה:</label>
+                                <input type="tel" id="q-buyerPhone" placeholder="05X-XXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label>דוא"ל של הקונה:</label>
+                                <input type="email" id="q-buyerEmail" placeholder="buyer@email.com">
+                            </div>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-secondary);">חלק מהרשויות דורשות בטופס את פרטי הקשר של הקונה. הם משמשים רק להגשה לרשות.</p>
 
                         <div class="form-row">
                             <div class="form-group">
@@ -2175,7 +2244,7 @@ let paymentCheckInterval = null;
 
 function collectQuestionnaire() {
     const q = {};
-    ['subParcel', 'propertyUse', 'payerNumber', 'propertyNumber', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges'].forEach(k => {
+    ['subParcel', 'propertyUse', 'payerNumber', 'propertyNumber', 'street', 'houseNumber', 'entrance', 'apartment', 'floor', 'totalFloors', 'propertyClass', 'apartmentArea', 'occupant', 'buyerPhone', 'buyerEmail', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges'].forEach(k => {
         const el = document.getElementById('q-' + k);
         if (el && String(el.value).trim()) q[k] = String(el.value).trim();
     });

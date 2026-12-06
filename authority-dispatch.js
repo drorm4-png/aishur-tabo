@@ -344,13 +344,14 @@ async function dispatchToAuthority(orderId, target, opts = {}) {
 
   const c = resolveContact(p.authority, target);
 
-  // Online form adapters (CityForms first). Live submission needs PORTAL_SUBMIT=1.
-  if (!c.ok && c.channel === 'portal' && c.portalUrl && /cityforms\.co\.il/i.test(c.portalUrl)) {
+  // Online form robots (adapters/profiles.js). Live sending needs PORTAL_SUBMIT=1 and PORTAL_SUBMIT_<PROVIDER>=1, set per provider after its first dry run was checked.
+  const formProfile = !c.ok && c.channel === 'portal' && c.portalUrl ? require('./adapters/profiles').profileFor(c.portalUrl) : null;
+  if (formProfile) {
     if (getDispatches(orderId).some((d) => d.target === target && d.status === 'sent') && !opts.resend) return { sent: false, reason: 'כבר הוגש' };
     const live = process.env.PORTAL_SUBMIT === '1';
-    const r = await require('./adapters/cityforms').run(p, c, { submit: live });
+    const r = await require('./adapters/form-engine').run(formProfile, p, c, { submit: live && process.env[`PORTAL_SUBMIT_${formProfile.name.toUpperCase()}`] === '1' });
     const status = r.status === 'submitted' ? 'sent' : r.status === 'dry_run' ? 'dry_run' : 'manual_required';
-    recordDispatch({ order_id: orderId, target, authority_name: p.authority.name, channel: 'cityforms', recipient: c.portalUrl, status, message_id: r.reference, attachments: r.screenshots && r.screenshots.map((s) => path.basename(s)), error: r.reason, approved_by: opts.approvedBy || 'auto', sent_at: status === 'sent' ? new Date().toISOString() : null });
+    recordDispatch({ order_id: orderId, target, authority_name: p.authority.name, channel: formProfile.name, recipient: c.portalUrl, status, message_id: r.reference, attachments: r.screenshots && r.screenshots.map((s) => path.basename(s)), error: r.reason, approved_by: opts.approvedBy || 'auto', sent_at: status === 'sent' ? new Date().toISOString() : null });
     db.logAudit(orderId, 'portal_run', { target, status: r.status, reason: r.reason, reference: r.reference });
     if (status === 'sent' && !p.row.submitted_at) db.updateOrder(orderId, { status: 'submitted', submitted_at: new Date().toISOString() });
     return { sent: status === 'sent', reason: r.reason || (status === 'dry_run' ? 'מצב ניסיון: הטופס מולא ונעצר לפני שליחה' : undefined), reference: r.reference, screenshots: r.screenshots };
