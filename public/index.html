@@ -1196,6 +1196,14 @@
             .poa-preview { max-height: 150px; font-size: 12px; }
         }
 
+            #termsTextBody { white-space: normal; text-align: right; }
+        #termsTextBody h1 { font-size: 16px; margin: 0 0 6px; }
+        #termsTextBody .sub, #termsTextBody .note { color: #64748b; font-size: 12px; }
+        #termsTextBody ol { list-style: none; counter-reset: n; padding-right: 0; margin: 0; }
+        #termsTextBody ol > li { counter-increment: n; position: relative; padding-right: 3.4em; margin: .3em 0; }
+        #termsTextBody ol > li::before { content: counters(n, ".") "."; position: absolute; right: 0; }
+        #termsTextBody ol.l0 > li { font-weight: bold; margin-top: .9em; }
+        #termsTextBody ol.l0 > li > ol { font-weight: normal; }
     </style>
 </head>
 <body>
@@ -1232,6 +1240,7 @@
             <div class="hero-buttons">
                 <a href="#" onclick="showPage('order')" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">הזמינו עכשיו ב-199 ₪</a>
             </div>
+            <p style="margin-top: 18px; font-size: 15px;"><a href="/cancel.html" style="color: #fff; font-weight: bold; text-decoration: underline;">ביטול עסקה</a> &nbsp;|&nbsp; <a href="/accessibility.html" style="color: #fff; text-decoration: underline;">הצהרת נגישות</a></p>
         </div>
 
         <div class="how-it-works">
@@ -1372,6 +1381,10 @@
                     <!-- STEP 3: PERSONAL DETAILS -->
                     <div class="form-step" id="step-3">
                         <h3>פרטים אישיים</h3>
+                        <p class="privacy-notice" style="font-size: 13px; color: var(--text-secondary); background: #f1f5f9; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; line-height: 1.6;">
+                            המידע שתמסור ישמש לפנייה בשמך לרשות המקומית ולוועדה המקומית לשם קבלת האישור, לעדכונך ולהפקת חשבונית. אינך חייב על פי דין למסור את המידע, אך ללא שדות החובה לא נוכל לטפל בהזמנה. המידע יועבר לרשויות ולספקים הנדרשים למתן השירות, כמפורט במדיניות הפרטיות. אתה רשאי לעיין במידע ולבקש לתקנו.
+                            <br><a href="/privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a>
+                        </p>
 
                         <div class="form-row">
                             <div class="form-group">
@@ -1424,52 +1437,19 @@
                         <div class="signature-section">
                             <h4>תנאי שימוש</h4>
                             <div class="terms-container" id="termsTextContainer">
-                                <div class="terms-text">
-<strong>תנאי שימוש - אישורטאבו</strong>
-
-<strong>1. הגדרות</strong>
-"השירות" - שירות להשגת אישור עירייה לטאבו מרשויות מקומיות בישראל.
-"הפלטפורמה" - אתר אישורטאבו.
-"הלקוח" - המשתמש בפלטפורמה ובשירותים.
-"המשרד" - משרד עורכי דין DML, עו"ד דרור מנור.
-
-<strong>2. תיאור השירות</strong>
-השירות מיועד להשגת אישור עירייה לצורך רישום בטאבו. המשרד פועל בשם הלקוח מול הרשות המקומית ומול הוועדה המקומית לתכנון ולבנייה, כולל הגשת בקשות, מעקב וקבלת האישור.
-
-<strong>3. הסמכה וייפוי כוח</strong>
-בחתימה על ייפוי הכוח בפלטפורמה, הלקוח מסמיך את המשרד לפעול בשמו מול הרשות המקומית ומול הוועדה המקומית לתכנון ולבנייה להשגת האישורים הנדרשים לרישום בטאבו. ייפוי הכוח בתוקף עד להשלמת התהליך או ביטול בכתב.
-
-<strong>4. מסמכים נדרשים</strong>
-הלקוח נדרש לספק: חוזה מכר חתום, צילום תעודת זהות, פרטי הנכס (גוש, חלקה, כתובת), ולפי הצורך - אישור תשלום ארנונה.
-
-<strong>5. תשלום וביטול</strong>
-5.1. מחיר השירות הוא 199 ש"ח, כולל מע"מ. אגרות ותשלומי חובה לרשות המקומית או לוועדה המקומית, ככל שיידרשו, אינם כלולים במחיר וישולמו על ידי הלקוח בנפרד.
-5.2. הלקוח רשאי לבטל את ההזמנה בתוך 14 ימים מיום ביצועה או מיום קבלת מסמך המפרט את פרטי העסקה, לפי המאוחר, בהתאם לחוק הגנת הצרכן, התשמ"א-1981, ובלבד שהביטול נעשה לפחות יומיים שאינם ימי מנוחה לפני מועד הגשת הבקשה לרשות.
-5.3. הודעת ביטול תימסר למשרד בדוא"ל Dror@Manor.Law, בוואטסאפ או בטלפון 054-777-3789, ותכלול את מספר ההזמנה או את שם הלקוח ומספר תעודת הזהות שלו.
-5.4. בוטלה ההזמנה כאמור, יוחזר ללקוח הסכום ששילם בתוך 14 ימים מקבלת הודעת הביטול, בניכוי דמי ביטול בשיעור 5% מהמחיר או 100 ש"ח, הנמוך מביניהם.
-
-<strong>6. פרטיות ואבטחת מידע</strong>
-6.1. המסמכים והמידע מועברים לפלטפורמה בחיבור מוצפן ונשמרים בשרת מאובטח שהגישה אליו מוגבלת למשרד.
-6.2. המידע ישמש אך ורק לצורך מתן השירות. המשרד לא יעביר מידע לצדדים שלישיים, למעט לרשויות הנדרשות לתהליך, לספקי שירות הפועלים עבור המשרד (כגון אחסון וסליקה), או לפי דין או צו שיפוטי.
-6.3. פרטים נוספים ב<a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> של הפלטפורמה.
-
-<strong>7. הגבלת אחריות</strong>
-המשרד פועל במקצועיות אך אינו אחראי לעיכובים של הרשות המקומית, דחיית בקשה עקב בעיות במסמכים, או שינויים בנוהלי הרשות. אחריות המשרד מוגבלת לגובה העמלה ששולמה.
-
-<strong>8. חתימה דיגיטלית</strong>
-החתימה הדיגיטלית בפלטפורמה זו שקולה לחתימה פיזית ובעלת תוקף משפטי מחייב. הפלטפורמה שומרת רישום של כל חתימה לצרכי תיעוד.
-
-<strong>9. דין חל וסמכות שיפוט</strong>
-תנאים אלו כפופים לחוקי מדינת ישראל. לבתי המשפט המוסמכים בישראל סמכות שיפוט בלעדית.
-
-עו"ד דרור מנור | משרד עורכי דין DML
-                                </div>
+                                <div class="terms-text" id="termsTextBody">טוען את תנאי השימוש... ניתן לקרוא אותם גם <a href="/terms.html" target="_blank" rel="noopener">בעמוד נפרד</a>.</div>
                             </div>
 
                             <label class="terms-checkbox">
                                 <input type="checkbox" id="termsAccept">
-                                <span>קראתי ואני מסכים/ה ל<a href="/terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ול<a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span>
+                                <span>קראתי ואני מסכים ל<a href="/terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ל<a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ול<a href="/cancellation.html" target="_blank" rel="noopener">מדיניות הביטולים</a>. (חובה)</span>
                             </label>
+
+                            <label class="terms-checkbox" style="margin-top: 10px;">
+                                <input type="checkbox" id="marketingConsent">
+                                <span>אני מסכים לקבל מDML משרד עורכי דין, עו"ד דרור מנור עדכונים, מידע מקצועי והצעות בנושאי מקרקעין ונדל"ן בדואר אלקטרוני, במסרון ובוואטסאפ. ניתן להסיר את ההסכמה בכל עת. (רשות)</span>
+                            </label>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin: 4px 0 0;">לא נשלח פרסומת בלי הסכמתך. הודעות על מצב ההזמנה יישלחו בכל מקרה, משום שהן חלק מהשירות.</p>
                         </div>
 
                         <div class="signature-section">
@@ -1480,6 +1460,11 @@
                             <div class="poa-preview" id="poaPreview">
                                 <!-- Will be populated dynamically -->
                             </div>
+
+                            <label class="terms-checkbox" style="margin: 14px 0;">
+                                <input type="checkbox" id="ownerConsent">
+                                <span>אני מאשר כי אני בעל הזכויות בנכס או מוסמך לפעול בשמו, ומבקש שהטיפול בהזמנה יחל מיד, לרבות הגשת הבקשה לרשות לפני תום תקופת הביטול. ידוע לי כי ביטול לאחר הגשת הבקשה יזכה אותי בהחזר חלקי לפי <a href="/cancellation.html" target="_blank" rel="noopener">מדיניות הביטולים</a>. (חובה)</span>
+                            </label>
 
                             <div class="signature-pad-container">
                                 <span class="signature-pad-label">חתימה דיגיטלית:</span>
@@ -1718,6 +1703,9 @@
             <a href="https://wa.me/972547773789" target="_blank" rel="noopener">וואטסאפ: 054-777-3789</a>
             <a href="/terms.html">תנאי שימוש</a>
             <a href="/privacy.html">מדיניות פרטיות</a>
+            <a href="/cancellation.html">מדיניות ביטולים</a>
+            <a href="/accessibility.html">הצהרת נגישות</a>
+            <a href="/cancel.html"><strong>ביטול עסקה</strong></a>
         </div>
     </div>
     <div class="footer-bottom">
@@ -1728,6 +1716,7 @@
 <!-- NOTIFICATION -->
 <div class="notification" id="notification"></div>
 
+<script src="/js/poa-text.js"></script>
 <script>
 // ==========================================
 // API CONFIGURATION
@@ -1891,7 +1880,11 @@ function nextStep(step) {
     // Validate step 4 -> 5: terms accepted + signature
     if (step === 5 && currentStep === 4) {
         if (!document.getElementById('termsAccept').checked) {
-            notify('יש לאשר את תנאי השימוש');
+            notify('יש לאשר את תנאי השימוש, מדיניות הפרטיות ומדיניות הביטולים');
+            return;
+        }
+        if (!document.getElementById('ownerConsent').checked) {
+            notify('יש לאשר את ההצהרה על בעלות בנכס והתחלת הטיפול');
             return;
         }
         if (!signaturePadInstance || signaturePadInstance.isEmpty === true) {
@@ -1907,6 +1900,7 @@ function nextStep(step) {
     if (step === 4) {
         populatePOAPreview();
         initSignaturePadIfNeeded();
+        loadTermsText();
     }
 
     // Populate summary in step 5
@@ -2130,6 +2124,11 @@ async function submitOrder() {
             },
             signatureData: getSignatureData(),
             termsAccepted: true,
+            consents: {
+                terms: document.getElementById('termsAccept').checked,
+                ownerImmediateStart: document.getElementById('ownerConsent').checked,
+                marketing: document.getElementById('marketingConsent').checked
+            },
             signedAt: new Date().toISOString()
         };
 
@@ -2319,6 +2318,7 @@ function clearOrderForm() {
     if (signaturePadInstance) signaturePadInstance.clear();
     const termsAccept = document.getElementById('termsAccept');
     if (termsAccept) termsAccept.checked = false;
+    ['ownerConsent', 'marketingConsent'].forEach(function (id) { const el = document.getElementById(id); if (el) el.checked = false; });
     // Reset payment container
     document.getElementById('paymentIframe').src = '';
     document.getElementById('paymentIframe').style.display = 'none';
@@ -2617,13 +2617,15 @@ function initSignaturePadIfNeeded() {
         if (signaturePadInstance) signaturePadInstance.undo();
     });
     document.getElementById('termsAccept').addEventListener('change', updateSignatureUI);
+    document.getElementById('ownerConsent').addEventListener('change', updateSignatureUI);
 }
 
 function updateSignatureUI() {
     const status = document.getElementById('sigStatus');
     const clearBtn = document.getElementById('sigClearBtn');
     const undoBtn = document.getElementById('sigUndoBtn');
-    const termsOk = document.getElementById('termsAccept') && document.getElementById('termsAccept').checked;
+    const termsOk = document.getElementById('termsAccept') && document.getElementById('termsAccept').checked &&
+        document.getElementById('ownerConsent') && document.getElementById('ownerConsent').checked;
     const sigOk = signaturePadInstance && !signaturePadInstance.isEmpty;
 
     if (clearBtn) clearBtn.disabled = !sigOk;
@@ -2649,47 +2651,48 @@ function getSignatureData() {
 // ==========================================
 // POA PREVIEW
 // ==========================================
-function populatePOAPreview() {
-    const clientName = document.getElementById('sellerName').value || '-';
-    const clientId = document.getElementById('sellerId').value || '-';
-    const municipality = selectedMunicipality ? selectedMunicipality.name : '-';
-    const propertyAddress = document.getElementById('propertyAddress').value || '-';
-    const block = document.getElementById('block')?.value || '-';
-    const parcel = document.getElementById('parcel')?.value || '-';
-    const today = new Date().toLocaleDateString('he-IL');
+let termsLoaded = false;
+async function loadTermsText() {
+    if (termsLoaded) return;
+    try {
+        const html = await (await fetch('/terms.html')).text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const main = doc.querySelector('main');
+        const box = document.getElementById('termsTextBody');
+        if (main && box) {
+            box.innerHTML = '';
+            box.appendChild(document.importNode(main, true));
+            box.style.whiteSpace = 'normal';
+            termsLoaded = true;
+        }
+    } catch (e) { /* the link to /terms.html stays visible */ }
+}
 
-    const poaText = 'ייפוי כוח\n' +
-        'לפנייה לרשות המקומית ולוועדה המקומית לתכנון ולבנייה לקבלת אישורים לרישום בטאבו\n\n' +
-        'אני הח"מ, ' + clientName + ', ת.ז. ' + clientId + ', מ' + (document.getElementById('sellerAddress')?.value || '-') + ', מצהיר/ה ומייפה/ה בזאת את כוחו של ' +
-        'עו"ד דרור מנור, מ"ר 99355, ממשרד עורכי דין DML (להלן: "מיופה הכוח"), לפעול בשמי ובמקומי מול הרשות המקומית ' +
-        'ומול הוועדה המקומית לתכנון ולבנייה שבתחומן מצוי הנכס המפורט להלן, בכל הקשור להשגת האישורים הנדרשים ' +
-        'לרישום זכויות בנכס בלשכת רישום המקרקעין (טאבו), ובכלל זה אישור הרשות המקומית לפי סעיף 324 לפקודת העיריות ' +
-        '[נוסח חדש] או לפי סעיף 21 לפקודת המועצות המקומיות [נוסח חדש], לפי העניין, ואישור הוועדה המקומית לפי ' +
-        'סעיף 10(א) לתוספת השלישית לחוק התכנון והבנייה, התשכ"ה-1965 (להלן יחד: "האישורים").\n\n' +
-        'פרטי הנכס:\n' +
-        'רשות מקומית: ' + municipality + '\n' +
-        'גוש: ' + block + '   חלקה: ' + parcel + '\n' +
-        'כתובת הנכס: ' + propertyAddress + '\n\n' +
-        'סמכויות מיופה הכוח:\n' +
-        '1. להגיש בקשות, טפסים ומסמכים לרשות המקומית, לוועדה המקומית לתכנון ולבנייה ולכל גורם רלוונטי אחר, לשם קבלת האישורים.\n' +
-        '2. לחתום בשמי על כל מסמך, בקשה או הצהרה הנדרשים לשם השלמת ההליך.\n' +
-        '3. לנהל התכתבות ומגעים מול הרשות המקומית, לרבות מחלקת הגבייה ומחלקת ההנדסה, ומול הוועדה המקומית לתכנון ולבנייה.\n' +
-        '4. לקבל בשמי כל מידע, חשבון, שומה או דרישת תשלום בקשר לנכס, לרבות בעניין ארנונה, מים, היטלי פיתוח והיטל השבחה.\n' +
-        '5. לשלם בשמי, מכספים שאעמיד לרשות מיופה הכוח, אגרות ותשלומים הנדרשים לקבלת האישורים.\n' +
-        '6. לקבל בשמי את האישורים וכן כל מסמך, אישור או הודעה מהרשות המקומית ומהוועדה המקומית בקשר להליך.\n' +
-        '7. לבצע כל פעולה סבירה ונדרשת אחרת לשם השלמת הליך קבלת האישורים.\n\n' +
-        'היקף ומגבלות: ייפוי כוח זה מוגבל אך ורק להליך השגת האישורים עבור הנכס המפורט לעיל. מיופה הכוח אינו מוסמך ' +
-        'מכוח ייפוי כוח זה לחתום על חוזה מכר, להעביר זכויות בנכס, להגיש השגה או ערעור על שומה, או לבצע כל פעולה אחרת ' +
-        'שאינה קשורה במישרין לקבלת האישורים.\n\n' +
-        'תוקף: ייפוי כוח זה נכנס לתוקף ביום חתימתו ויעמוד בתוקפו עד להשלמת הליך קבלת האישורים, או עד לביטולו ' +
-        'בהודעה בכתב למיופה הכוח, לפי המוקדם מביניהם.\n\n' +
-        'הריני מאשר/ת כי חתימתי הדיגיטלית על מסמך זה נעשתה מרצוני החופשי, לאחר שקראתי והבנתי את תוכנו, וכי היא ' +
-        'שקולה לכל דבר ועניין לחתימה פיזית ובעלת תוקף משפטי מחייב.\n\n' +
-        'תאריך: ' + today;
+function populatePOAPreview() {
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const poa = POAText.build({
+        ownerName: val('sellerName'),
+        ownerId: val('sellerId'),
+        ownerAddress: val('sellerAddress'),
+        ownerPhone: val('phone'),
+        propertyAddress: val('propertyAddress'),
+        block: val('block'),
+        parcel: val('parcel'),
+        municipality: selectedMunicipality ? selectedMunicipality.name : '',
+        planningCommittee: selectedMunicipality ? selectedMunicipality.planningCommittee : ''
+    });
+    const lines = [poa.title, poa.subtitle, '', poa.grantorHeading].concat(poa.grantorLines, ['', poa.propertyHeading], poa.propertyLines, ['']);
+    POAText.numbered(poa.sections).forEach(function (l) {
+        const pad = l.level === 0 ? '' : (l.level === 1 ? '    ' : '        ');
+        if (l.level === 0) lines.push('');
+        lines.push(pad + l.num + ' ' + l.text);
+    });
+    lines.push('', 'תאריך: ' + new Date().toLocaleDateString('he-IL'));
+    lines.push('החתימה תתועד עם מועד, שעה וכתובת IP, ותצורף לייפוי הכוח.');
 
     const preview = document.getElementById('poaPreview');
     if (preview) {
-        preview.textContent = poaText;
+        preview.textContent = lines.join('\n');
     }
 }
 

@@ -29,7 +29,7 @@ const CHANNELS = {
 
 // Configuration
 const CONFIG = {
-  ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'admin@ishurutabu.co.il',
+  ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'Dror@Manor.Law',
   ENABLE_NOTIFICATIONS: process.env.ENABLE_NOTIFICATIONS !== 'false',
   MAX_RETRIES: parseInt(process.env.NOTIFICATION_MAX_RETRIES || '3'),
   RETRY_DELAY_MS: parseInt(process.env.NOTIFICATION_RETRY_DELAY || '5000'),
@@ -376,7 +376,7 @@ const emailTemplates = {
           </div>
           <div class="footer">
             <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
-            <p>צור קשר: support@ishurutabu.co.il</p>
+            <p>צור קשר: Dror@Manor.Law</p>
           </div>
         </div>
       </body>
@@ -561,7 +561,7 @@ async function sendNotification(orderId, type, data = {}) {
     amount: data.amount || '',
     paymentDate: data.paymentDate || new Date().toLocaleDateString('he-IL'),
     failureReason: data.failureReason || 'טעות טכנית',
-    trackingUrl: data.trackingUrl || `https://ishurutabu.co.il/order/${orderId}`,
+    trackingUrl: data.trackingUrl || `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`,
     ...data
   };
 

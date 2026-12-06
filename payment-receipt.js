@@ -261,7 +261,7 @@ function generatePaymentReceiptHTML(paymentData) {
           <div class="footer">
             <p>קבלה זו משמשת כהוכחת תשלום רשמית</p>
             <p style="margin-top: 10px;">© 2024 אישורטאבו - כל הזכויות שמורות</p>
-            <p style="margin-top: 10px;">support@ishurutabu.co.il</p>
+            <p style="margin-top: 10px;">Dror@Manor.Law</p>
           </div>
         </div>
       </body>

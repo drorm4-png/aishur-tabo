@@ -9,7 +9,7 @@ const db = require('./database');
 // Configuration
 const CONFIG = {
   ERROR_RATE_THRESHOLD: parseFloat(process.env.ERROR_RATE_THRESHOLD || '0.05'), // 5% errors
-  ALERT_EMAIL: process.env.ALERT_EMAIL || 'admin@ishurutabu.co.il',
+  ALERT_EMAIL: process.env.ALERT_EMAIL || 'Dror@Manor.Law',
   ENABLE_ALERTS: process.env.ENABLE_ALERTS !== 'false'
 };
 

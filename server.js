@@ -43,6 +43,14 @@ const { fileToken, verifyFileToken } = require('./file-token');
 
 // Final price charged to the client, VAT included (ILS)
 const SERVICE_PRICE = parseInt(process.env.SERVICE_FEE || '199', 10);
+
+// Consent wording shown on the order form (legal-docs/site/consents.html). Saved with each order.
+const CONSENT_VERSION = '2026-12-06';
+const CONSENT_TEXTS = {
+  terms: 'קראתי ואני מסכים לתנאי השימוש, למדיניות הפרטיות ולמדיניות הביטולים.',
+  ownerImmediateStart: 'אני מאשר כי אני בעל הזכויות בנכס או מוסמך לפעול בשמו, ומבקש שהטיפול בהזמנה יחל מיד, לרבות הגשת הבקשה לרשות לפני תום תקופת הביטול. ידוע לי כי ביטול לאחר הגשת הבקשה יזכה אותי בהחזר חלקי לפי מדיניות הביטולים.',
+  marketing: 'אני מסכים לקבל מDML משרד עורכי דין, עו"ד דרור מנור עדכונים, מידע מקצועי והצעות בנושאי מקרקעין ונדל"ן בדואר אלקטרוני, במסרון ובוואטסאפ. ניתן להסיר את ההסכמה בכל עת.'
+};
 // Payment mode: 'manual' (payment link sent by the office) | 'tranzila' | 'cardcom'
 const PAYMENT_MODE = (process.env.PAYMENT_PROVIDER || 'manual').toLowerCase();
 
@@ -61,6 +69,26 @@ if (IS_PROD) {
 /**
  * E-mail the office (non-blocking helper). Silent no-op until SMTP is configured.
  */
+async function sendMailTo(to, subject, text) {
+  try {
+    if (!to || !process.env.SMTP_USER || !process.env.SMTP_PASS) return false;
+    if (process.env.SMTP_USER === 'test@test.com') return false;
+    const nodemailer = require('nodemailer');
+    const port = parseInt(process.env.SMTP_PORT || '587', 10);
+    const transport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.gmail.com',
+      port,
+      secure: port === 465,
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+    });
+    await transport.sendMail({ from: process.env.SENDER_EMAIL || process.env.SMTP_USER, to, subject, text });
+    return true;
+  } catch (e) {
+    console.error('sendMailTo failed:', e.message);
+    return false;
+  }
+}
+
 async function notifyOffice(subject, text) {
   try {
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.ADMIN_EMAIL) return;
@@ -424,6 +452,14 @@ app.post('/api/orders', async (req, res) => {
 
     // A signed power of attorney is a precondition for opening an order
     const sig = req.body.signatureData;
+    const consents = req.body.consents || {};
+    if (consents.terms !== true || consents.ownerImmediateStart !== true) {
+      return res.status(400).json({
+        success: false,
+        error: 'Consent required',
+        message: 'יש לאשר את תנאי השימוש, מדיניות הפרטיות ומדיניות הביטולים, ואת ההצהרה על בעלות והתחלת טיפול מיידית'
+      });
+    }
     if (req.body.termsAccepted !== true || typeof sig !== 'string' ||
         !/^data:image\/png;base64,/.test(sig) || sig.length < 1500 || sig.length > 1500000) {
       return res.status(400).json({
@@ -483,6 +519,12 @@ app.post('/api/orders', async (req, res) => {
       client_email: req.body.email,
       municipality: req.body.municipality
     });
+    // Evidence trail for each consent: time, IP and the exact wording approved
+    const consentBase = { at: signedAt, ip: req.ip, userAgent: req.headers['user-agent'] || '' };
+    db.logAudit(orderId, 'consent_terms', Object.assign({ text: CONSENT_TEXTS.terms, version: CONSENT_VERSION }, consentBase));
+    db.logAudit(orderId, 'consent_owner_immediate_start', Object.assign({ text: CONSENT_TEXTS.ownerImmediateStart, version: CONSENT_VERSION }, consentBase));
+    db.logAudit(orderId, consents.marketing === true ? 'consent_marketing_given' : 'consent_marketing_declined',
+      Object.assign({ text: CONSENT_TEXTS.marketing, version: CONSENT_VERSION, channels: ['email', 'sms', 'whatsapp'] }, consentBase));
     // Evidence trail for the electronic signature
     db.logAudit(orderId, 'poa_signed', {
       signedAt,
@@ -507,6 +549,9 @@ app.post('/api/orders', async (req, res) => {
         parcel: req.body.parcel,
         propertyAddress: req.body.propertyAddress,
         transactionType: req.body.transactionType,
+        phone: cleanPhone,
+        planningCommittee: municipality.planningCommittee,
+        signIp: req.ip,
         signatureData: sig,
         signedAt
       }, poaPath);
@@ -856,7 +901,9 @@ app.post('/api/poa/generate', (req, res) => {
       phone: order.client_phone,
       email: order.client_email,
       signatureData: order.signature_data,
-      signedAt: order.signed_at
+      signedAt: order.signed_at,
+      sellerAddress: ((order.notes || '').match(/כתובת מייפה הכוח: ([^|]*)/) || [])[1]?.trim(),
+      signIp: ((db.getAuditLog(order.id, 200) || []).find(a => a.action === 'poa_signed') || {}).details?.ip
     }, poaPath).catch(err => {
       console.error('POA generation failed for order', orderId, err.message);
     });
@@ -1347,12 +1394,104 @@ app.get('/dashboard', (req, res) => {
   }
 });
 
+/**
+ * POST /api/cancellation
+ * Consumer cancellation notice (Consumer Protection Law, "ביטול עסקה" link on the home page)
+ */
+app.post('/api/cancellation', (req, res) => {
+  try {
+    const clip = (v, n) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, n);
+    const b = req.body || {};
+    const data = {
+      name: clip(b.name, 120),
+      idNumber: clip(b.idNumber, 12).replace(/\D/g, ''),
+      orderId: clip(b.orderId, 64),
+      propertyAddress: clip(b.propertyAddress, 200),
+      email: clip(b.email, 120),
+      phone: clip(b.phone, 20),
+      reason: clip(b.reason, 1000)
+    };
+    if (!data.name || !data.idNumber || (!data.orderId && !data.propertyAddress)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Missing fields',
+        message: 'יש למלא שם, מספר תעודת זהות, ומספר הזמנה או כתובת נכס'
+      });
+    }
+    const ref = 'CNL-' + Date.now().toString(36).toUpperCase();
+    const receivedAt = new Date();
+    const when = receivedAt.toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' });
+    const order = data.orderId ? db.getOrderById(data.orderId) : null;
+    db.logAudit(order ? order.id : null, 'cancellation_requested', Object.assign({ ref, ip: req.ip, at: receivedAt.toISOString() }, data));
+
+    notifyOffice(
+      `אישורטאבו: הודעת ביטול עסקה ${ref}`,
+      `התקבלה הודעת ביטול עסקה באתר.\n\nאסמכתה: ${ref}\nהתקבלה: ${when}\nשם: ${data.name}\nת"ז: ${data.idNumber}\nמספר הזמנה: ${data.orderId || '-'}${order ? '' : (data.orderId ? ' (לא נמצאה במערכת)' : '')}\nכתובת נכס: ${data.propertyAddress || '-'}\nדוא"ל: ${data.email || '-'}\nטלפון: ${data.phone || '-'}\nסיבה: ${data.reason || '-'}\n\nיש להשיב את הכסף בתוך 14 ימים לפי מדיניות הביטולים.`
+    );
+    if (data.email) {
+      sendMailTo(
+        data.email,
+        `אישור קבלת הודעת ביטול ${ref} | אישורטאבו`,
+        `שלום ${data.name},\n\nהודעת הביטול שלך התקבלה ביום ${when}.\nמספר אסמכתה: ${ref}\nמספר הזמנה: ${data.orderId || '-'}\n\nההחזר יבוצע בתוך 14 ימים לפי מדיניות הביטולים: ${(process.env.BASE_URL || 'https://www.ishurtabu.co.il')}/cancellation.html\n\nDML משרד עורכי דין, עו"ד דרור מנור\nטלפון 054-7773789 | dror@manor.law`
+      );
+    }
+    res.status(201).json({ success: true, data: { ref, receivedAt: receivedAt.toISOString() } });
+  } catch (err) {
+    console.error('Error recording cancellation:', err);
+    res.status(500).json({ success: false, error: 'Failed to record cancellation' });
+  }
+});
+
+/**
+ * GET /order/:id  (links sent in older emails and WhatsApp messages)
+ */
+app.get(['/terms', '/privacy', '/cancellation', '/accessibility', '/cancel'], (req, res) => {
+  res.redirect(301, req.path + '.html');
+});
+
+app.get(['/order/:id', '/order/:id/sign-poa'], (req, res) => {
+  const id = String(req.params.id || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 64);
+  res.redirect(302, `/dashboard?order=${encodeURIComponent(id)}`);
+});
+
+/**
+ * GET /robots.txt
+ */
+app.get('/robots.txt', (req, res) => {
+  const base = process.env.BASE_URL || 'https://www.ishurtabu.co.il';
+  res.type('text/plain').send(
+    'User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /dashboard\nAllow: /\n' +
+    `Sitemap: ${base}/sitemap.xml\n`
+  );
+});
+
+/**
+ * GET /sitemap.xml
+ */
+app.get('/sitemap.xml', (req, res) => {
+  const base = process.env.BASE_URL || 'https://www.ishurtabu.co.il';
+  const pages = ['/', '/terms.html', '/privacy.html', '/cancellation.html', '/accessibility.html', '/cancel.html'];
+  const urls = pages.map(p => `<url><loc>${base}${p}</loc></url>`).join('');
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`
+  );
+});
+
 // ============ Error Handling Middleware ============
 
 /**
  * 404 Not Found
  */
 app.use((req, res) => {
+  if (req.method === 'GET' && !req.path.startsWith('/api/') && req.accepts('html')) {
+    return res.status(404).type('html').send(
+      '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"><title>הדף לא נמצא | אישורטאבו</title></head>' +
+      '<body style="font-family:Arial,sans-serif;text-align:right;direction:rtl;max-width:640px;margin:60px auto;padding:0 20px">' +
+      '<h1 style="color:#1e3a8a">הדף לא נמצא</h1><p>הדף שחיפשתם אינו קיים או שהועבר.</p>' +
+      '<p><a href="/">לדף הבית</a> | <a href="/dashboard">מעקב הזמנה</a></p></body></html>'
+    );
+  }
   res.status(404).json({
     success: false,
     error: 'Endpoint not found',

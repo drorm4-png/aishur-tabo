@@ -2,6 +2,7 @@ const PDFDocument = require('pdfkit');
 const fs = require('fs');
 const path = require('path');
 const bidiFactory = require('bidi-js');
+const POAText = require('./public/js/poa-text');
 
 /**
  * Power of Attorney (ייפוי כוח) PDF Generator - אישורטאבו / DML
@@ -249,12 +250,26 @@ function generatePOA(orderData) {
   // =========================================================================
   // TITLE
   // =========================================================================
+  const poa = POAText.build({
+    ownerName: orderData.sellerName,
+    ownerId: orderData.sellerId,
+    ownerAddress: orderData.sellerAddress,
+    ownerPhone: orderData.phone,
+    additionalOwners: orderData.additionalOwners || [],
+    propertyAddress: orderData.propertyAddress,
+    block: orderData.block,
+    parcel: orderData.parcel,
+    subParcel: orderData.subParcel,
+    municipality: orderData.municipality,
+    planningCommittee: orderData.planningCommittee
+  });
+
   doc.font('frl-bold').fontSize(27).fillColor('#0d2c54');
-  place(toVisual('ייפוי כוח'), 'center');
+  place(toVisual(poa.title), 'center');
   doc.y += doc.currentLineHeight() + 4;
 
   doc.font('frl-med').fontSize(10.5).fillColor('#8a8a8a');
-  place(toVisual('לפנייה לרשות המקומית ולוועדה המקומית לתכנון ולבנייה לקבלת אישורים לרישום בטאבו'), 'center');
+  place(toVisual(poa.subtitle), 'center');
   doc.y += doc.currentLineHeight() + 18;
 
   // Reference line
@@ -266,89 +281,28 @@ function generatePOA(orderData) {
   doc.y += doc.currentLineHeight() + 14;
 
   // =========================================================================
-  // GRANTOR
+  // GRANTOR AND PROPERTY
   // =========================================================================
-  rtlText('אני הח"מ:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
-  rtlText(`שם מלא:  ${orderData.sellerName}`, { lineGap: 3, indent: 14 });
-  rtlText(`תעודת זהות:  ${orderData.sellerId}`, { lineGap: 3, indent: 14 });
-  rtlText(`כתובת:  ${orderData.sellerAddress || '___________________________'}`, { lineGap: 3, indent: 14, gapAfter: 14 });
-
-  // =========================================================================
-  // DECLARATION
-  // =========================================================================
-  rtlText(
-    `מצהיר/ה ומייפה/ה בזאת את כוחו של ${FIRM.attorneyInline}, מ"ר ${FIRM.license}, מ${FIRM.office} ` +
-    '(להלן: "מיופה הכוח"), לפעול בשמי ובמקומי מול הרשות המקומית ומול הוועדה המקומית לתכנון ולבנייה ' +
-    'שבתחומן מצוי הנכס המפורט להלן, בכל הקשור להשגת האישורים הנדרשים לרישום זכויות בנכס בלשכת רישום ' +
-    'המקרקעין (טאבו), ובכלל זה אישור הרשות המקומית לפי סעיף 324 לפקודת העיריות [נוסח חדש] או לפי סעיף 21 ' +
-    'לפקודת המועצות המקומיות [נוסח חדש], לפי העניין, ואישור הוועדה המקומית לפי סעיף 10(א) לתוספת השלישית ' +
-    'לחוק התכנון והבנייה, התשכ"ה-1965 (להלן יחד: "האישורים"), וזאת בהתאם לסמכויות המפורטות בייפוי כוח זה.',
-    { lineGap: 4, gapAfter: 16 }
-  );
-
-  // =========================================================================
-  // PROPERTY DETAILS
-  // =========================================================================
-  rtlText('פרטי הנכס:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
-  rtlText(`רשות מקומית:  ${orderData.municipality}`, { lineGap: 3, indent: 14 });
-  const blockLine = orderData.subParcel
-    ? `גוש:  ${orderData.block}       חלקה:  ${orderData.parcel}       תת-חלקה:  ${orderData.subParcel}`
-    : `גוש:  ${orderData.block}       חלקה:  ${orderData.parcel}`;
-  rtlText(blockLine, { lineGap: 3, indent: 14 });
-  rtlText(`כתובת הנכס:  ${orderData.propertyAddress}`, { lineGap: 3, indent: 14 });
-  if (orderData.transactionType) {
-    rtlText(`סוג העסקה:  ${translateTransaction(orderData.transactionType)}`, { lineGap: 3, indent: 14 });
-  }
-  if (orderData.buyerName) {
-    rtlText(`הצד הנגדי לעסקה:  ${orderData.buyerName}`, { lineGap: 3, indent: 14 });
-  }
+  rtlText(poa.grantorHeading, { font: 'frl-bold', size: 12.5, gapAfter: 7 });
+  poa.grantorLines.forEach((l) => rtlText(l, { lineGap: 3, indent: 14 }));
+  doc.y += 10;
+  rtlText(poa.propertyHeading, { font: 'frl-bold', size: 12.5, gapAfter: 7 });
+  poa.propertyLines.forEach((l) => rtlText(l, { lineGap: 3, indent: 14 }));
   doc.y += 14;
 
   // =========================================================================
-  // POWERS
+  // NUMBERED SECTIONS (1. / 1.1. / 1.1.1.)
   // =========================================================================
-  rtlText('סמכויות מיופה הכוח:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
-  rtlText('הריני מסמיך/ה את מיופה הכוח לבצע בשמי ובמקומי את הפעולות הבאות:', { lineGap: 3, gapAfter: 7 });
-  rtlList([
-    'להגיש בקשות, טפסים ומסמכים לרשות המקומית, לוועדה המקומית לתכנון ולבנייה ולכל גורם רלוונטי אחר, לשם קבלת האישורים.',
-    'לחתום בשמי על כל מסמך, בקשה או הצהרה הנדרשים לשם השלמת ההליך.',
-    'לנהל התכתבות ומגעים מול הרשות המקומית, לרבות מחלקת הגבייה ומחלקת ההנדסה, ומול הוועדה המקומית לתכנון ולבנייה.',
-    'לקבל בשמי כל מידע, חשבון, שומה או דרישת תשלום בקשר לנכס, לרבות בעניין ארנונה, מים, היטלי פיתוח והיטל השבחה.',
-    'לשלם בשמי, מכספים שאעמיד לרשות מיופה הכוח, אגרות ותשלומים הנדרשים לקבלת האישורים.',
-    'לקבל בשמי את האישורים וכן כל מסמך, אישור או הודעה מהרשות המקומית ומהוועדה המקומית בקשר להליך.',
-    'לבצע כל פעולה סבירה ונדרשת אחרת לשם השלמת הליך קבלת האישורים.',
-  ]);
-  doc.y += 8;
-
-  // =========================================================================
-  // SCOPE & LIMITATIONS
-  // =========================================================================
-  rtlText('היקף ומגבלות:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
-  rtlText(
-    'ייפוי כוח זה מוגבל אך ורק להליך השגת האישורים עבור הנכס המפורט לעיל. ' +
-    'מיופה הכוח אינו מוסמך מכוח ייפוי כוח זה לחתום על חוזה מכר, להעביר זכויות בנכס, ' +
-    'להגיש השגה או ערעור על שומה, או לבצע כל פעולה אחרת שאינה קשורה במישרין לקבלת האישורים.',
-    { lineGap: 4, gapAfter: 14 }
-  );
-
-  // =========================================================================
-  // VALIDITY
-  // =========================================================================
-  rtlText('תוקף:', { font: 'frl-bold', size: 12.5, gapAfter: 7 });
-  rtlText(
-    'ייפוי כוח זה נכנס לתוקף ביום חתימתו ויעמוד בתוקפו עד להשלמת הליך קבלת האישורים, ' +
-    'או עד לביטולו בהודעה בכתב למיופה הכוח, לפי המוקדם מביניהם.',
-    { lineGap: 4, gapAfter: 14 }
-  );
-
-  // =========================================================================
-  // DIGITAL SIGNATURE CLAUSE
-  // =========================================================================
-  rtlText(
-    'הריני מאשר/ת כי חתימתי הדיגיטלית על מסמך זה נעשתה מרצוני החופשי, לאחר שקראתי והבנתי ' +
-    'את תוכנו, וכי היא שקולה לכל דבר ועניין לחתימה פיזית ובעלת תוקף משפטי מחייב.',
-    { lineGap: 4, gapAfter: 22 }
-  );
+  for (const line of POAText.numbered(poa.sections)) {
+    if (line.level === 0) {
+      doc.y += 4;
+      ensureSpace(70); // keep a heading together with its first clause
+      rtlText(`${line.num}  ${line.text}`, { font: 'frl-bold', size: 12.5, gapAfter: 5 });
+    } else {
+      rtlText(`${line.num}  ${line.text}`, { lineGap: 3, gapAfter: 4, indent: line.level === 2 ? 28 : 14 });
+    }
+  }
+  doc.y += 14;
 
   // =========================================================================
   // SIGNATURE BLOCK
@@ -362,7 +316,7 @@ function generatePOA(orderData) {
   doc.y += doc.currentLineHeight() + 16;
 
   doc.font('frl-bold').fontSize(11).fillColor('#1a1a1a');
-  place(toVisual('חתימת מייפה הכוח:'), 'right');
+  place(toVisual('חתימת הממנה:'), 'right');
   doc.y += doc.currentLineHeight() + 6;
 
   const sigBoxWidth = 230;
@@ -396,9 +350,18 @@ function generatePOA(orderData) {
   doc.text(idVis, right - sigBoxWidth / 2 - doc.widthOfString(idVis) / 2, doc.y, { lineBreak: false });
   doc.y += doc.currentLineHeight() + 18;
 
+  if (orderData.signedAt) {
+    const sd = new Date(orderData.signedAt);
+    const dStr = sd.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' });
+    const tStr = sd.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' });
+    doc.font('frl').fontSize(9).fillColor('#555');
+    rtlText(poa.signatureNote(orderData.orderId, dStr, tStr, orderData.signIp), { size: 9, color: '#555', lineGap: 2 });
+    doc.y += 6;
+  }
+
   if (!signaturePlaced) {
     doc.font('frl').fontSize(8.5).fillColor('#aa7a2a');
-    place(toVisual('* המסמך ממתין לחתימה דיגיטלית של מייפה הכוח באתר אישורטאבו.'), 'right');
+    place(toVisual('* המסמך ממתין לחתימה אלקטרונית של הממנה באתר אישורטאבו.'), 'right');
   }
 
   // =========================================================================

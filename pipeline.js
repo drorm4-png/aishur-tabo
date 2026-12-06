@@ -205,7 +205,7 @@ async function stepValidateOrder(orderId) {
       email: order.email,
       phone: order.phone,
       municipality: order.municipality,
-      trackingUrl: `https://ishurutabu.co.il/order/${orderId}`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     return { success: true, nextStep: PIPELINE_STEPS.VALIDATE_PAYMENT };
@@ -250,7 +250,7 @@ async function stepValidatePayment(orderId) {
       municipality: order.municipality,
       amount: order.totalAmount || 0,
       paymentDate: new Date().toLocaleDateString('he-IL'),
-      trackingUrl: `https://ishurutabu.co.il/order/${orderId}`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     return { success: true, nextStep: PIPELINE_STEPS.GENERATE_POA };
@@ -332,7 +332,7 @@ async function stepWaitPOASignature(orderId) {
       email: order.email,
       phone: order.phone,
       municipality: order.municipality,
-      trackingUrl: `https://ishurutabu.co.il/order/${orderId}/sign-poa`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     recordStep(orderId, PIPELINE_STEPS.WAIT_POA_SIGNATURE, 'waiting', { waitingSince: new Date().toISOString() });
@@ -377,7 +377,7 @@ async function stepSubmitToMunicipality(orderId) {
       email: order.email,
       phone: order.phone,
       municipality: order.municipality,
-      trackingUrl: `https://ishurutabu.co.il/order/${orderId}`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     recordStep(orderId, PIPELINE_STEPS.SUBMIT_TO_MUNICIPALITY, 'completed', {
@@ -449,7 +449,7 @@ async function stepProcessCompletion(orderId) {
       email: order.email,
       phone: order.phone,
       municipality: order.municipality,
-      trackingUrl: `https://ishurutabu.co.il/order/${orderId}`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     recordStep(orderId, PIPELINE_STEPS.PROCESS_COMPLETION, 'completed', {
@@ -481,7 +481,7 @@ async function handleStepFailure(orderId, step, error) {
       phone: order.phone,
       municipality: order.municipality,
       failureReason: error.message || 'Unknown error',
-      trackingUrl: `https://ishurutabu.co.il/order/${orderId}`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     // Update order status
@@ -674,7 +674,7 @@ function markPOAAsReceived(orderId) {
       email: orders[orderIndex].email,
       phone: orders[orderIndex].phone,
       municipality: orders[orderIndex].municipality,
-      trackingUrl: `https://ishurutabu.co.il/order/${orderId}`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     return true;
