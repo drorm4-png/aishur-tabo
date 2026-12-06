@@ -367,7 +367,7 @@ function generatePOA(orderData) {
   // =========================================================================
   const cert = orderData.attorneyCert;
   if (cert && cert.certifiedAt) {
-    ensureSpace(128);
+    ensureSpace(cert.stampImage ? 128 : 180);
     rule('#dddddd', 0.6);
     doc.y += 8;
     rtlText('אישור עורך דין', { font: 'frl-bold', size: 12, gapAfter: 4 });
@@ -376,7 +376,7 @@ function generatePOA(orderData) {
     const cDate = cd.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' });
     rtlText(`אני הח"מ, ${FIRM.attorneyInline}, מ"ר ${FIRM.license}, הריני מאשר את חתימת ${form} על ייפוי כוח זה.`, { lineGap: 3, gapAfter: 2 });
 
-    const boxH = 48;
+    const boxH = cert.stampImage ? 48 : 100; // one combined signature-and-stamp image gets more room
     const topY = doc.y;
     const sigW = 180;
     const sigImgX = right - sigW;
