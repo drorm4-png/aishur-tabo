@@ -41,6 +41,9 @@ const FIRM = {
   email: 'Dror@Manor.Law',
 };
 
+/** Hebrew forms for "my client(s)" in the attorney certification. */
+const CERT_FORMS = ['מרשי', 'מרשתי', 'מרשיי', 'מרשותיי'];
+
 // ---------------------------------------------------------------------------
 // Fonts
 // ---------------------------------------------------------------------------
@@ -359,6 +362,52 @@ function generatePOA(orderData) {
     doc.y += 6;
   }
 
+  // =========================================================================
+  // ATTORNEY CERTIFICATION (only after the office approved it in the admin)
+  // =========================================================================
+  const cert = orderData.attorneyCert;
+  if (cert && cert.certifiedAt) {
+    ensureSpace(128);
+    rule('#dddddd', 0.6);
+    doc.y += 8;
+    rtlText('אישור עורך דין', { font: 'frl-bold', size: 12, gapAfter: 4 });
+    const form = CERT_FORMS.includes(cert.form) ? cert.form : 'מרשי';
+    const cd = new Date(cert.certifiedAt);
+    const cDate = cd.toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' });
+    rtlText(`אני הח"מ, ${FIRM.attorneyInline}, מ"ר ${FIRM.license}, הריני מאשר את חתימת ${form} על ייפוי כוח זה.`, { lineGap: 3, gapAfter: 2 });
+
+    const boxH = 48;
+    const topY = doc.y;
+    const sigW = 180;
+    const sigImgX = right - sigW;
+    const stampW = 80;
+    const stampX = sigImgX - 20 - stampW;
+    let placedAny = false;
+    for (const [img, x, w] of [[cert.signatureImage, sigImgX, sigW], [cert.stampImage, stampX, stampW]]) {
+      if (!img) continue;
+      try {
+        doc.image(img, x, topY, { fit: [w, boxH], align: 'center', valign: 'bottom' });
+        placedAny = true;
+      } catch (e) { /* unreadable image: leave the space empty */ }
+    }
+    const lY = topY + boxH + 2;
+    doc.moveTo(sigImgX, lY).lineTo(right, lY).lineWidth(0.8).strokeColor('#1a1a1a').stroke();
+    doc.y = lY + 7;
+    doc.font('frl-med').fontSize(11).fillColor('#1a1a1a');
+    const aVis = toVisual(`${FIRM.attorney}, מ"ר ${FIRM.license}`);
+    doc.text(aVis, right - sigW / 2 - doc.widthOfString(aVis) / 2, doc.y, { lineBreak: false });
+    doc.y += doc.currentLineHeight() + 2;
+    doc.font('frl').fontSize(9).fillColor('#666');
+    const dVis = toVisual(`תאריך: ${cDate}`);
+    doc.text(dVis, right - sigW / 2 - doc.widthOfString(dVis) / 2, doc.y, { lineBreak: false });
+    doc.y += doc.currentLineHeight() + 6;
+    if (!placedAny) {
+      doc.font('frl').fontSize(8.5).fillColor('#aa7a2a');
+      place(toVisual('* חתימת עורך הדין וחותמתו טרם הועלו למערכת.'), 'right');
+      doc.y += doc.currentLineHeight() + 4;
+    }
+  }
+
   if (!signaturePlaced) {
     doc.font('frl').fontSize(8.5).fillColor('#aa7a2a');
     place(toVisual('* המסמך ממתין לחתימה אלקטרונית של הממנה באתר אישורטאבו.'), 'right');
@@ -445,4 +494,5 @@ module.exports = {
   formatHebrewDate,
   toVisual,
   FIRM,
+  CERT_FORMS,
 };

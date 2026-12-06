@@ -20,6 +20,7 @@ try {
   processOrder = async () => ({ success: false, error: 'Automation not available - install Playwright' });
 }
 const { generatePOA, generatePOAToFile } = require('./poa-generator');
+const attorneyCert = require('./attorney-cert');
 const authorityDispatch = require('./authority-dispatch');
 
 /** Whitelisted questionnaire answers, exactly as the client typed them. */
@@ -192,6 +193,7 @@ function adminOrderView(o) {
     notes: o.notes || '',
     createdAt: o.created_at ? String(o.created_at).replace(' ', 'T') + (String(o.created_at).includes('Z') ? '' : 'Z') : null,
     signedAt: o.signed_at || null,
+    attorneyCert: attorneyCert.getCert(o),
     documents: docs
   };
 }
@@ -222,13 +224,13 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://www.govmap.gov.il'],
       scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
-      imgSrc: ["'self'", 'data:', 'blob:'],
-      connectSrc: ["'self'"],
-      frameSrc: ["'self'"].concat((process.env.PAYMENT_FRAME_ORIGINS || 'https://direct.tranzila.com https://secure.cardcom.solutions').split(/\s+/).filter(Boolean)),
+      imgSrc: ["'self'", 'data:', 'blob:', 'https://*.govmap.gov.il'],
+      connectSrc: ["'self'", 'https://www.govmap.gov.il', 'https://*.govmap.gov.il'],
+      frameSrc: ["'self'", 'https://www.govmap.gov.il'].concat((process.env.PAYMENT_FRAME_ORIGINS || 'https://direct.tranzila.com https://secure.cardcom.solutions').split(/\s+/).filter(Boolean)),
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"]
@@ -415,6 +417,11 @@ function signatureLooksReal(dataUrl) {
     }
   });
 }
+
+// Public, non-secret settings for the browser (the GovMap token is bound to this domain)
+app.get('/api/public-config', (req, res) => {
+  res.json({ govmapToken: process.env.GOVMAP_TOKEN || null });
+});
 
 function isAdmin(req) {
   const expected = process.env.ADMIN_PASSWORD;
@@ -653,6 +660,11 @@ app.post('/api/orders', async (req, res) => {
         signedAt
       }, poaPath);
       console.log(`POA generated for order ${orderId}: ${poaPath}`);
+      if (attorneyCert.mode() === 'auto' && attorneyCert.getAssets().signature) {
+        try {
+          await attorneyCert.certifyOrder(orderId, { form: 'מרשי', approvedBy: 'auto', extra: { planningCommittee: (municipality.committee && municipality.committee.name) || municipality.planningCommittee } });
+        } catch (e) { console.error('Auto certification failed:', e.message); }
+      }
     } catch (poaErr) {
       console.error('Failed to generate POA:', poaErr.message);
       // Non-blocking: order still created even if POA generation fails
@@ -686,6 +698,7 @@ app.post('/api/orders', async (req, res) => {
         `ליד חדש באישורטאבו: ${val(req.body.sellerName)} | ${val(municipality.name || req.body.municipality)} | ${orderId}`,
         [
           'התקבלה הזמנה חדשה באתר, וייפוי הכוח החתום מצורף.',
+          attorneyCert.mode() === 'manual' ? 'ייפוי הכוח ממתין לאישור החתימה שלך (כפתור "אישור חתימת עו\"ד" בהזמנה במסך הניהול). המשלוח לרשות ייצא רק אחרי האישור.' : '',
           missingDetails.length ? `\nחסרים פרטים להשלמה: ${missingDetails.join(', ')}` : '',
           '',
           `מספר הזמנה: ${orderId}`,
@@ -1621,6 +1634,63 @@ app.post('/api/admin/orders/:id/mark-paid', (req, res) => {
 });
 
 // ============ Authority dispatch (admin) ============
+
+/**
+ * Attorney signature and stamp images (admin only, never served publicly)
+ */
+app.get('/api/admin/attorney-assets', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const a = attorneyCert.getAssets();
+  const preview = (p) => (p ? `data:image/${p.endsWith('.png') ? 'png' : 'jpeg'};base64,${fs.readFileSync(p).toString('base64')}` : null);
+  res.json({ success: true, data: { mode: attorneyCert.mode(), forms: attorneyCert.CERT_FORMS, signature: preview(a.signature), stamp: preview(a.stamp) } });
+});
+
+app.post('/api/admin/attorney-assets/:kind', (req, res, next) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  next();
+}, upload.single('file'), (req, res) => {
+  const tmp = req.file && req.file.path;
+  try {
+    if (!req.file) return res.status(400).json({ success: false, error: 'לא נבחר קובץ' });
+    attorneyCert.saveAsset(req.params.kind, fs.readFileSync(tmp));
+    db.logAudit(null, 'attorney_asset_uploaded', { kind: req.params.kind });
+    res.json({ success: true });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  } finally {
+    if (tmp) { try { fs.unlinkSync(tmp); } catch (e) { /* ignore */ } }
+  }
+});
+
+/**
+ * POST /api/admin/orders/:id/certify
+ * The attorney confirms the client's signature; the POA is regenerated with the certification
+ */
+app.post('/api/admin/orders/:id/certify', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  try {
+    const body = req.body || {};
+    if (body.identityConfirmed !== true) return res.status(400).json({ success: false, error: 'יש לאשר שזהות החותם אומתה' });
+    const row = db.getOrderById(req.params.id);
+    if (!row) return res.status(404).json({ success: false, error: 'Order not found' });
+    const muni = authorityDispatch.findAuthority(row.municipality_code) || {};
+    const cert = await attorneyCert.certifyOrder(row.id, {
+      form: body.form,
+      approvedBy: 'admin',
+      identityCheck: body.identityCheck,
+      extra: { planningCommittee: (muni.committee && muni.committee.name) || muni.planningCommittee }
+    });
+    // Signed, paid and now certified: let the dispatch continue
+    let dispatch = null;
+    const fresh = db.getOrderById(row.id);
+    if (fresh && (fresh.payment_status === 'completed' || fresh.payment_status === 'paid')) {
+      try { dispatch = await authorityDispatch.onOrderReady(row.id); } catch (e) { dispatch = { error: e.message }; }
+    }
+    res.json({ success: true, data: { cert, dispatch, order: adminOrderView(db.getOrderById(row.id)) } });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
 
 /** GET dispatch log, authority contact status and mode for an order */
 app.get('/api/admin/orders/:id/dispatches', (req, res) => {

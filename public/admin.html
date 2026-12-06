@@ -730,6 +730,16 @@
             </div>
         </div>
 
+        <!-- ATTORNEY SIGNATURE SECTION -->
+        <div class="section-box">
+            <div class="section-header">
+                <h3>✍️ חתימה וחותמת עורך הדין</h3>
+            </div>
+            <div class="section-content" id="attorneyAssets">
+                <p style="color:var(--text-secondary)">טוען...</p>
+            </div>
+        </div>
+
         <!-- MUNICIPALITIES TABLE SECTION -->
         <div class="section-box">
             <div class="section-header">
@@ -828,6 +838,52 @@
         loadStats();
         loadOrders();
         loadMunicipalities();
+        loadAttorneyAssets();
+    }
+
+    // ===== ATTORNEY SIGNATURE & STAMP =====
+    const CERT_MODE_HE = { manual: 'ידני: החתימה מוטבעת רק אחרי שאתה מאשר אותה בהזמנה', auto: 'אוטומטי: החתימה מוטבעת בכל הזמנה חדשה', off: 'כבוי: אין אישור עו"ד בייפוי הכוח' };
+    let certForms = ['מרשי', 'מרשתי', 'מרשיי', 'מרשותיי'];
+    function loadAttorneyAssets() {
+        const box = document.getElementById('attorneyAssets');
+        fetchAdmin('/api/admin/attorney-assets').then(r => r.json()).then(res => {
+            if (!res.success) { box.textContent = res.error || 'שגיאה'; return; }
+            const d = res.data;
+            if (Array.isArray(d.forms)) certForms = d.forms;
+            const card = (kind, label, src) => `
+                <div style="flex:1 1 260px;border:1px solid var(--border, #ddd);border-radius:10px;padding:14px;">
+                    <div class="detail-label">${label}</div>
+                    <div style="height:110px;display:flex;align-items:center;justify-content:center;background:#fafafa;border-radius:8px;margin:8px 0;">
+                        ${src ? `<img src="${src}" alt="${label}" style="max-height:100px;max-width:100%;">` : '<span style="color:var(--text-secondary)">לא הועלה עדיין</span>'}
+                    </div>
+                    <input type="file" id="asset-${kind}" accept="image/png,image/jpeg">
+                    <button class="btn btn-small" style="margin-top:8px;" onclick="uploadAttorneyAsset('${kind}')">📤 העלאה</button>
+                </div>`;
+            box.innerHTML = `
+                <p style="margin-bottom:10px;">מצב אישור החתימה: <b>${esc(CERT_MODE_HE[d.mode] || d.mode)}</b></p>
+                <p style="color:var(--text-secondary);margin-bottom:12px;">תמונה בפורמט PNG או JPG, רצוי על רקע לבן או שקוף. הקבצים נשמרים בשרת ואינם נגישים לציבור.</p>
+                <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                    ${card('signature', 'חתימת עורך הדין', d.signature)}
+                    ${card('stamp', 'חותמת עורך הדין', d.stamp)}
+                </div>`;
+        }).catch(() => { box.textContent = 'שגיאה בטעינה'; });
+    }
+    function uploadAttorneyAsset(kind) {
+        const f = document.getElementById('asset-' + kind).files[0];
+        if (!f) { alert('יש לבחור קובץ תמונה'); return; }
+        const fd = new FormData();
+        fd.append('file', f);
+        fetchAdmin(`/api/admin/attorney-assets/${kind}`, { method: 'POST', body: fd }).then(r => r.json()).then(d => {
+            if (d.success) { loadAttorneyAssets(); alert('הקובץ נשמר'); }
+            else alert('שגיאה: ' + (d.error || 'לא ידועה'));
+        }).catch(e => alert('שגיאה: ' + e.message));
+    }
+    function certLine(o) {
+        const c = o.attorneyCert;
+        if (c && c.certifiedAt) {
+            return `<span class="status-badge status-completed">✓ אושרה (${esc(c.form)}) ב-${esc(fmtDate(c.certifiedAt))}${c.approvedBy === 'auto' ? ', אוטומטית' : ''}</span>${c.identityCheck ? ` <span style="color:var(--text-secondary)">אימות: ${esc(c.identityCheck)}</span>` : ''}`;
+        }
+        return `<span style="color:#b26a00;">ממתין לאישור שלך. המשלוח לרשות לא ייצא לפני האישור.</span>`;
     }
 
     function loadStats() {
@@ -938,9 +994,12 @@
                             </div>
                             <div class="detail-label" style="margin-top:16px;">מסמכים</div>
                             <div class="actions-group" style="flex-wrap:wrap;">${docs || '<span style="color:var(--text-secondary)">אין מסמכים</span>'}</div>
+                            <div class="detail-label" style="margin-top:16px;">אישור חתימה של עו"ד על ייפוי הכוח</div>
+                            <div style="font-size:14px;">${certLine(o)}</div>
                             <div class="detail-label" style="margin-top:16px;">פעולות</div>
                             <div class="actions-group" style="flex-wrap:wrap;">
                                 ${o.paymentStatus !== 'paid' ? `<button class="btn btn-small btn-success" onclick="openModal('markPaid', '${esc(o.id)}')">💳 סמן כשולם</button>` : ''}
+                                ${o.signedAt ? `<button class="btn btn-small btn-success" onclick="openModal('certify', '${esc(o.id)}')">✍️ ${o.attorneyCert && o.attorneyCert.certifiedAt ? 'אשר חתימה מחדש' : 'אישור חתימת עו"ד'}</button>` : ''}
                                 <button class="btn btn-small" onclick="openModal('updateStatus', '${esc(o.id)}')">🔄 עדכן סטטוס</button>
                                 <button class="btn btn-small" onclick="openModal('approval', '${esc(o.id)}')">📤 העלה אישור עירייה ללקוח</button>
                             </div>
@@ -1094,6 +1153,23 @@
         } else if (action === 'markPaid') {
             title.textContent = 'סימון כשולם';
             body.innerHTML = `<p style="color: var(--text-secondary); margin-bottom: 16px;">לאשר שהלקוח שילם עבור הזמנה ${esc(orderId)}?</p>`;
+        } else if (action === 'certify') {
+            const o = ordersCache.find(x => x.id === orderId) || {};
+            title.textContent = 'אישור חתימת הלקוח על ייפוי הכוח';
+            body.innerHTML = `
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">ייפוי הכוח של ${esc(o.sellerName || '')} יופק מחדש עם הנוסח "הריני מאשר את חתימת ...", חתימתך וחותמתך. הקובץ החדש הוא זה שיישלח לרשות ולוועדה.</p>
+                <div class="form-group">
+                    <label>נוסח</label>
+                    <select id="certForm">${certForms.map(f => `<option value="${esc(f)}">הריני מאשר את חתימת ${esc(f)}</option>`).join('')}</select>
+                </div>
+                <div class="form-group">
+                    <label>איך אומתה זהות החותם (נשמר ברישום, לא מודפס)</label>
+                    <textarea id="certIdentity" placeholder="למשל: שיחת וידאו עם הלקוח והצגת ת.ז. מקורית, 6.12.2026"></textarea>
+                </div>
+                <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;">
+                    <input type="checkbox" id="certConfirm" style="margin-top:3px;">
+                    <span>אני מאשר שזיהיתי את החותם ושהחתימה על ייפוי הכוח היא שלו.</span>
+                </label>`;
         } else if (action === 'approval') {
             title.textContent = 'העלאת אישור עירייה ללקוח';
             body.innerHTML = `
@@ -1135,6 +1211,13 @@
         } else if (currentAction === 'markPaid') {
             fetchAdmin(`/api/admin/orders/${id}/mark-paid`, { method: 'POST' })
                 .then(r => r.json()).then(d => afterAction(d, 'ההזמנה סומנה כשולמה')).catch(e => alert('שגיאה: ' + e.message));
+        } else if (currentAction === 'certify') {
+            if (!document.getElementById('certConfirm').checked) { alert('יש לסמן שזהות החותם אומתה'); return; }
+            fetchAdmin(`/api/admin/orders/${id}/certify`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ form: document.getElementById('certForm').value, identityCheck: document.getElementById('certIdentity').value, identityConfirmed: true })
+            }).then(r => r.json()).then(d => afterAction(d, 'החתימה אושרה וייפוי הכוח הופק מחדש')).catch(e => alert('שגיאה: ' + e.message));
         } else if (currentAction === 'approval') {
             const f = document.getElementById('approvalFile').files[0];
             if (!f) { alert('יש לבחור קובץ PDF'); return; }

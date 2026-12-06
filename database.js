@@ -187,7 +187,8 @@ function createTables() {
     total_amount: 'REAL',
     seller_address: 'TEXT',
     sub_parcel: 'TEXT',
-    questionnaire: 'TEXT'
+    questionnaire: 'TEXT',
+    attorney_cert: 'TEXT'
   };
   const existingCols = [];
   const colStmt = db.prepare(`PRAGMA table_info(orders)`);

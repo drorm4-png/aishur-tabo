@@ -336,6 +336,7 @@ async function dispatchToAuthority(orderId, target, opts = {}) {
 
   const p = await buildPacket(orderId);
   if (['cancelled', 'cancel_requested'].includes(p.row.status)) return { sent: false, reason: 'ההזמנה בוטלה או שהתקבלה בקשת ביטול' };
+  if (require('./attorney-cert').blocksDispatch(p.row)) return { sent: false, reason: 'ייפוי הכוח טרם אושר בחתימת עורך הדין (אישור חתימה במסך הניהול)' };
   if (!isPaid(p.row) && !opts.force) return { sent: false, reason: 'ההזמנה טרם שולמה' };
 
   const already = getDispatches(orderId).find((d) => d.target === target && d.status === 'sent');
@@ -415,6 +416,11 @@ async function onOrderReady(orderId) {
   if (gaps.length) {
     db.logAudit(orderId, 'dispatch_held_missing_details', { fields: gaps });
     result.held = gaps;
+    return result;
+  }
+  if (row && require('./attorney-cert').blocksDispatch(row)) {
+    db.logAudit(orderId, 'dispatch_held_awaiting_certification', {});
+    result.held = ['attorney_cert'];
     return result;
   }
   if (mode() === 'auto') {

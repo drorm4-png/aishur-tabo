@@ -1690,6 +1690,7 @@
 <div class="notification" id="notification" role="status" aria-live="polite"></div>
 
 <script src="/js/poa-text.js"></script>
+<script src="/js/govmap-lookup.js" defer></script>
 <script>
 // ==========================================
 // API CONFIGURATION
@@ -1756,6 +1757,7 @@ function showLoadingState(loading) {
 // ==========================================
 let currentStep = 1;
 let selectedMunicipality = null;
+window.getSelectedMunicipality = () => selectedMunicipality;
 let uploadedFiles = { contract: [], id: [], arnona: [], nesach: [] };
 let uploadedFilePaths = { contract: [], id: [], arnona: [], nesach: [] };
 let orders = [];
