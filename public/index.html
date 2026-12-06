@@ -356,6 +356,12 @@
             transition: background 0.3s;
         }
 
+        .form-progress-labels { display: flex; list-style: none; padding: 0; margin: -18px 0 24px; gap: 8px; }
+        .form-progress-labels li { flex: 1; text-align: center; font-size: 13px; color: var(--text-secondary); }
+        .form-progress-labels li.active { color: var(--primary); font-weight: 700; }
+        .form-progress-labels li.completed { color: var(--success, #16a34a); }
+        .doc-required { color: #b91c1c; font-weight: 700; }
+        .doc-intro { background: #eff6ff; border-radius: 10px; padding: 12px 16px; font-size: 14px; margin-bottom: 18px; line-height: 1.7; }
         .form-progress-step.active {
             background: var(--primary);
         }
@@ -1284,6 +1290,13 @@
                     <div class="form-progress-step" data-step="4"></div>
                     <div class="form-progress-step" data-step="5"></div>
                 </div>
+                <ol class="form-progress-labels" aria-label="שלבי ההזמנה">
+                    <li data-step="1">הנכס</li>
+                    <li data-step="2">מסמכים</li>
+                    <li data-step="3">פרטים אישיים</li>
+                    <li data-step="4">חתימה</li>
+                    <li data-step="5">סיכום ותשלום</li>
+                </ol>
 
                 <div class="form-body">
                     <!-- STEP 1: MUNICIPALITY & TRANSACTION TYPE -->
@@ -1461,46 +1474,90 @@
 
                     <!-- STEP 2: FILE UPLOAD -->
                     <div class="form-step" id="step-2">
-                        <h3>העלאת קבצים</h3>
-
-                        <div class="upload-section">
-                            <label>חוזה מכר (אפשר לצרף גם בהמשך):</label>
-                            <p>העלו את חוזה המכר המלא החתום על ידי שני הצדדים.</p>
-                            <div class="upload-buttons">
-                                <button class="upload-btn" onclick="triggerUpload('contract')">בחרו קובץ</button>
-                            </div>
-                            <input type="file" id="file-contract" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" onchange="handleFile('contract', this)">
-                            <div class="uploaded-files" id="files-contract"></div>
+                        <h3>צירוף מסמכים</h3>
+                        <div class="doc-intro">
+                            הרשות והוועדה מבקשות מסמכים כדי להנפיק את האישור. <strong>צילום תעודת הזהות הוא חובה</strong>. את שאר המסמכים מומלץ לצרף כבר עכשיו, כדי שהבקשה תוגש מהר וללא עיכובים. מה שאין לכם כרגע, אפשר לשלוח גם בהמשך.
+                            <br>אפשר לצלם בטלפון. קבצים מסוג PDF, תמונה או Word.
                         </div>
 
                         <div class="upload-section">
-                            <label>צילום תעודת זהות (אפשר לצרף גם בהמשך):</label>
-                            <p>צילום דו-צדדי של תעודת הזהות של המוכר.</p>
+                            <label>צילום תעודת זהות של המוכר/ים, כולל ספח <span class="doc-required">(חובה)</span>:</label>
+                            <p>של כל בעלי הזכויות שמוכרים או מעבירים את הנכס. אם יש כמה בעלים, צרפו את כולם.</p>
                             <div class="upload-buttons">
                                 <button class="upload-btn" onclick="triggerUpload('id')">בחרו קובץ</button>
                             </div>
-                            <input type="file" id="file-id" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" onchange="handleFile('id', this)">
+                            <input type="file" id="file-id" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('id', this)">
                             <div class="uploaded-files" id="files-id"></div>
                         </div>
 
                         <div class="upload-section">
-                            <label>נסח טאבו עדכני (מומלץ):</label>
-                            <p>נסח רישום שהופק ב-30 הימים האחרונים. אם אין לכם, נפיק אותו עבורכם.</p>
+                            <label>צילום תעודת זהות של הקונה/ים (מומלץ):</label>
+                            <p>חלק מהרשויות דורשות גם את תעודות הזהות של הקונים.</p>
+                            <div class="upload-buttons">
+                                <button class="upload-btn" onclick="triggerUpload('buyerId')">בחרו קובץ</button>
+                            </div>
+                            <input type="file" id="file-buyerId" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('buyerId', this)">
+                            <div class="uploaded-files" id="files-buyerId"></div>
+                        </div>
+
+                        <div class="upload-section">
+                            <label>הסכם המכר (מומלץ):</label>
+                            <p>ההסכם המלא והחתום על ידי שני הצדדים, כולל תאריך המסירה.</p>
+                            <div class="upload-buttons">
+                                <button class="upload-btn" onclick="triggerUpload('contract')">בחרו קובץ</button>
+                            </div>
+                            <input type="file" id="file-contract" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('contract', this)">
+                            <div class="uploaded-files" id="files-contract"></div>
+                        </div>
+
+                        <div class="upload-section">
+                            <label>נסח טאבו עדכני או אישור זכויות (מומלץ):</label>
+                            <p>נסח שהופק ב-30 הימים האחרונים. בנכס שאינו רשום בטאבו: אישור זכויות מרשות מקרקעי ישראל או מהחברה המשכנת.</p>
                             <div class="upload-buttons">
                                 <button class="upload-btn" onclick="triggerUpload('nesach')">בחרו קובץ</button>
                             </div>
-                            <input type="file" id="file-nesach" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif" onchange="handleFile('nesach', this)">
+                            <input type="file" id="file-nesach" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('nesach', this)">
                             <div class="uploaded-files" id="files-nesach"></div>
                         </div>
 
                         <div class="upload-section">
-                            <label>ארנונה (אופציונלי):</label>
-                            <p>אם יש לכם, העלו עותק של פרטי הארנונה.</p>
+                            <label>חשבון ארנונה אחרון (מומלץ):</label>
+                            <p>מופיעים בו מספר המשלם ומספר הנכס, שנדרשים בטפסים של רוב הרשויות.</p>
                             <div class="upload-buttons">
                                 <button class="upload-btn" onclick="triggerUpload('arnona')">בחרו קובץ</button>
                             </div>
-                            <input type="file" id="file-arnona" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" onchange="handleFile('arnona', this)">
+                            <input type="file" id="file-arnona" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('arnona', this)">
                             <div class="uploaded-files" id="files-arnona"></div>
+                        </div>
+
+                        <div class="upload-section">
+                            <label>חוזה שכירות (אם יש שוכר בנכס):</label>
+                            <p>חלק מהרשויות מבקשות אותו כשהנכס מושכר.</p>
+                            <div class="upload-buttons">
+                                <button class="upload-btn" onclick="triggerUpload('lease')">בחרו קובץ</button>
+                            </div>
+                            <input type="file" id="file-lease" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('lease', this)">
+                            <div class="uploaded-files" id="files-lease"></div>
+                        </div>
+
+                        <div class="upload-section">
+                            <label>מסמכים לפי סוג העסקה:</label>
+                            <p><span id="txDocsHint">במכר רגיל אין צורך. במתנה: תצהיר מתנה. בירושה: צו ירושה או צו קיום צוואה. בגירושין: הסכם גירושין מאושר או פסק דין. כשמוכר אפוטרופוס, מנהל עיזבון או כונס: צו המינוי.</span></p>
+                            <div class="upload-buttons">
+                                <button class="upload-btn" onclick="triggerUpload('txDocs')">בחרו קובץ</button>
+                            </div>
+                            <input type="file" id="file-txDocs" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('txDocs', this)">
+                            <div class="uploaded-files" id="files-txDocs"></div>
+                        </div>
+
+                        <div class="upload-section">
+                            <label>מסמך נוסף (רשות):</label>
+                            <p>כל מסמך אחר שהרשות ביקשה, למשל אישור תשלום ארנונה או קריאת מונה מים ליום המסירה.</p>
+                            <div class="upload-buttons">
+                                <button class="upload-btn" onclick="triggerUpload('other')">בחרו קובץ</button>
+                            </div>
+                            <input type="file" id="file-other" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,.heif" multiple onchange="handleFile('other', this)">
+                            <div class="uploaded-files" id="files-other"></div>
                         </div>
 
                         <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px;">
@@ -1827,8 +1884,10 @@ function showLoadingState(loading) {
 let currentStep = 1;
 let selectedMunicipality = null;
 window.getSelectedMunicipality = () => selectedMunicipality;
-let uploadedFiles = { contract: [], id: [], arnona: [], nesach: [] };
-let uploadedFilePaths = { contract: [], id: [], arnona: [], nesach: [] };
+const DOC_TYPES = ['id', 'buyerId', 'contract', 'nesach', 'arnona', 'lease', 'txDocs', 'other'];
+const emptyDocs = () => Object.fromEntries(DOC_TYPES.map(t => [t, []]));
+let uploadedFiles = emptyDocs();
+let uploadedFilePaths = emptyDocs();
 let orders = [];
 
 // Debounce function for municipality search
@@ -1994,6 +2053,14 @@ function nextStep(step) {
         }
     }
 
+    if (step === 3 && currentStep === 2) {
+        if (!uploadedFilePaths.id.length) {
+            notify('יש לצרף צילום תעודת זהות של המוכר');
+            document.getElementById('files-id')?.closest('.upload-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+    }
+
     if (step === 4 && currentStep === 3) {
         if (!v('sellerName')) {
             notify('יש למלא שם');
@@ -2057,12 +2124,31 @@ function updateFormSteps() {
     document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
     document.getElementById('step-' + currentStep)?.classList.add('active');
 
-    document.querySelectorAll('.form-progress-step').forEach(s => {
+    if (currentStep === 2) updateTxDocsHint();
+    // Each step starts at its title (a long step left the next one scrolled to its bottom)
+    const box = document.querySelector('#page-order .order-container');
+    if (box && box.getBoundingClientRect().top < 0) {
+        window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.form-progress-step, .form-progress-labels li').forEach(s => {
         const stepNum = parseInt(s.dataset.step);
         s.classList.remove('active', 'completed');
         if (stepNum === currentStep) s.classList.add('active');
         else if (stepNum < currentStep) s.classList.add('completed');
     });
+}
+
+const TX_DOCS_HINT = {
+    sale: 'במכר רגיל אין צורך במסמך נוסף, אלא אם המוכר הוא אפוטרופוס, מנהל עיזבון או כונס (אז: צו המינוי).',
+    gift: 'במתנה: תצהיר מתנה חתום של הנותן והמקבל.',
+    inheritance: 'בירושה: צו ירושה או צו קיום צוואה.',
+    divorce: 'בגירושין: הסכם גירושין שאושר בבית המשפט או פסק הדין.',
+    other: 'כל מסמך שמסביר את העסקה, למשל צו מינוי, הסכם שיתוף או הודעת נאמנות.'
+};
+function updateTxDocsHint() {
+    const el = document.getElementById('txDocsHint');
+    const t = document.getElementById('transactionType')?.value;
+    if (el && TX_DOCS_HINT[t]) el.textContent = TX_DOCS_HINT[t];
 }
 
 function populateSummary() {
@@ -2072,7 +2158,7 @@ function populateSummary() {
     document.getElementById('summaryType').textContent = typeMap[document.getElementById('transactionType').value] || '-';
     document.getElementById('summaryAddress').textContent = document.getElementById('propertyAddress').value || '-';
 
-    const totalDocs = uploadedFiles.contract.length + uploadedFiles.id.length + uploadedFiles.arnona.length + uploadedFiles.nesach.length;
+    const totalDocs = DOC_TYPES.reduce((n, t) => n + uploadedFiles[t].length, 0);
     document.getElementById('summaryDocs').textContent = totalDocs + ' קבצים';
 
     // Calculate fees
@@ -2273,12 +2359,7 @@ async function submitOrder() {
             propertyAddress: document.getElementById('propertyAddress').value,
             block: document.getElementById('block')?.value || '',
             parcel: document.getElementById('parcel')?.value || '',
-            files: {
-                contract: uploadedFilePaths?.contract || [],
-                id: uploadedFilePaths?.id || [],
-                arnona: uploadedFilePaths?.arnona || [],
-                nesach: uploadedFilePaths?.nesach || []
-            },
+            files: Object.fromEntries(DOC_TYPES.map(t => [t, uploadedFilePaths[t] || []])),
             questionnaire: collectQuestionnaire(),
             signatureData: getSignatureData(),
             termsAccepted: true,
@@ -2419,7 +2500,7 @@ function onOrderPendingPayment() {
     document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
     document.getElementById('step-success').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.querySelectorAll('.form-progress-step').forEach(s => s.classList.add('completed'));
+    document.querySelectorAll('.form-progress-step, .form-progress-labels li').forEach(s => { s.classList.remove('active'); s.classList.add('completed'); });
     clearOrderForm();
     currentOrderId = null;
     orderFinished = true;
@@ -2443,7 +2524,7 @@ function onPaymentSuccess(orderData) {
     document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
     document.getElementById('step-success').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.querySelectorAll('.form-progress-step').forEach(s => s.classList.add('completed'));
+    document.querySelectorAll('.form-progress-step, .form-progress-labels li').forEach(s => { s.classList.remove('active'); s.classList.add('completed'); });
 
     // Clear form
     clearOrderForm();
@@ -2502,11 +2583,9 @@ function clearOrderForm() {
     document.getElementById('submitBtn').style.display = 'block';
     currentOrderId = null;
     if (paymentCheckInterval) { clearInterval(paymentCheckInterval); paymentCheckInterval = null; }
-    uploadedFiles = { contract: [], id: [], arnona: [], nesach: [] };
-    uploadedFilePaths = { contract: [], id: [], arnona: [], nesach: [] };
-    document.getElementById('files-contract').innerHTML = '';
-    document.getElementById('files-id').innerHTML = '';
-    document.getElementById('files-arnona').innerHTML = '';
+    uploadedFiles = emptyDocs();
+    uploadedFilePaths = emptyDocs();
+    DOC_TYPES.forEach(t => { const el = document.getElementById('files-' + t); if (el) el.innerHTML = ''; });
 }
 
 // Order tracking lives on /dashboard (order id + phone or email)

@@ -153,7 +153,7 @@ function adminOrderView(o) {
   if (!o) return null;
   const link = (filename) => `/api/uploads/${encodeURIComponent(filename)}?t=${fileToken(filename)}`;
   const docs = [];
-  const labels = { contract: 'חוזה', id: 'תעודת זהות', arnona: 'ארנונה' };
+  const labels = DOC_LABELS_HE;
   const files = o.documents || {};
   if (files && typeof files === 'object' && !Array.isArray(files)) {
     for (const [type, list] of Object.entries(files)) {
@@ -285,10 +285,14 @@ function sniffFileType(filepath) {
 }
 
 /** Keep only files this site uploaded and signed (blocks attaching other orders' files). */
+// Document types the client can attach (6.12.2026: the seller's ID is required, the rest optional)
+const DOC_TYPES = ['id', 'buyerId', 'contract', 'nesach', 'arnona', 'lease', 'txDocs', 'other'];
+const DOC_LABELS_HE = { id: 'ת"ז מוכר', buyerId: 'ת"ז קונה', contract: 'חוזה', nesach: 'נסח', arnona: 'ארנונה', lease: 'חוזה שכירות', txDocs: 'מסמך עסקה', other: 'מסמך נוסף' };
+
 function cleanUploadedFiles(files) {
   const out = {};
   if (!files || typeof files !== 'object' || Array.isArray(files)) return out;
-  for (const type of ['contract', 'id', 'arnona', 'nesach']) {
+  for (const type of DOC_TYPES) {
     out[type] = [].concat(files[type] || []).filter((u) => {
       const str = String(u || '');
       const fname = decodeURIComponent(str.split('?')[0].split('/').pop() || '');
@@ -526,6 +530,7 @@ app.post('/api/orders', async (req, res) => {
   try {
     // Validate input
     const errors = validateOrderData(req.body);
+    if (!cleanUploadedFiles(req.body.files).id.length) errors.push('Missing required document: id');
     if (errors.length > 0) {
       return res.status(400).json({
         success: false,
@@ -536,7 +541,8 @@ app.post('/api/orders', async (req, res) => {
           'Missing required field: phone or email': 'יש למלא טלפון או דוא"ל',
           'Missing required field: propertyAddress or block and parcel': 'יש למלא כתובת נכס, או גוש וחלקה',
           'Invalid email format': 'כתובת הדוא"ל אינה תקינה',
-          'Invalid phone format': 'מספר הטלפון אינו תקין'
+          'Invalid phone format': 'מספר הטלפון אינו תקין',
+          'Missing required document: id': 'יש לצרף צילום תעודת זהות של המוכר'
         })[e] || e).join('. ')
       });
     }
@@ -686,7 +692,7 @@ app.post('/api/orders', async (req, res) => {
     {
       const val = (v) => (v == null || String(v).trim() === '' ? '-' : String(v).trim());
       const uploadsDir = path.join(__dirname, 'uploads');
-      const docLabel = { contract: 'חוזה', id: 'תעודת-זהות', arnona: 'ארנונה', nesach: 'נסח' };
+      const docLabel = Object.fromEntries(Object.entries(DOC_LABELS_HE).map(([k, v]) => [k, v.replace(/[\s"]/g, '-')]));
       const attachments = [{ filename: `ייפוי-כוח-חתום-${orderId}.pdf`, path: path.join(uploadsDir, `poa-${orderId}.pdf`) }];
       for (const [type, list] of Object.entries(cleanFiles)) {
         list.forEach((u, i) => {

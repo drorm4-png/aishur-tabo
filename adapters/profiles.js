@@ -71,9 +71,10 @@ function standardFiles(packet) {
     [/ייפוי כ(ו)?ח/, [packet.poaPath]],
     [/הסכם|חוזה/, of('contract')],
     [/נסח/, of('nesach')],
-    [/תעודת זהות|ת\.ז|צילום ת/, of('id').concat(officeId)],
+    [/תעודת זהות|ת\.ז|צילום ת/, of('id').concat(of('buyerId'), officeId)],
+    [/שכירות/, of('lease')],
     [/ארנונה/, of('arnona')],
-    [/טופס בקשה|מכתב|^אחר|מסמך נוסף/, [packet.letters.municipality]],
+    [/טופס בקשה|מכתב|^אחר|מסמך נוסף/, [packet.letters.municipality].concat(of('txDocs'), of('other'))],
   ].filter(([, list]) => list.length);
 }
 

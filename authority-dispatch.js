@@ -31,6 +31,9 @@ const TARGET_LABEL = { municipality: 'רשות מקומית', committee: 'ועד
 const DOC_LABELS = {
   contract: 'הסכם המכר או מסמך העסקה',
   id: 'צילום תעודת זהות',
+  buyerId: 'צילום תעודת זהות של הקונה',
+  lease: 'חוזה שכירות',
+  txDocs: 'מסמך לפי סוג העסקה',
   arnona: 'אישור או חשבון ארנונה',
   nesach: 'נסח רישום מקרקעין',
   other: 'מסמך נוסף',
