@@ -74,6 +74,11 @@
             font-size: 20px;
         }
 
+        .dash-nav { display: flex; gap: 6px; align-items: center; }
+        .dash-nav a { color: rgba(255,255,255,0.85); text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+        .dash-nav a:hover, .dash-nav a.active { background: rgba(255,255,255,0.15); color: white; }
+        @media (max-width: 600px) { .dash-nav a { padding: 6px 8px; font-size: 13px; } .logo span { font-size: 16px; } }
+
         /* ===== MAIN CONTENT ===== */
         .container {
             max-width: 900px;
@@ -591,7 +596,11 @@
             <div class="logo-icon">🔍</div>
             <span>עקוב אחר הזמנתך</span>
         </div>
-        <div style="font-size: 14px; opacity: 0.9;">אישורטאבו</div>
+        <nav class="dash-nav">
+            <a href="/">ראשי</a>
+            <a href="/?new=1">הזמנה חדשה</a>
+            <a href="/dashboard" class="active">מעקב הזמנה</a>
+        </nav>
     </div>
 </header>
 
@@ -722,7 +731,7 @@
                        class="btn-support" target="_blank">
                         💬 WhatsApp
                     </a>
-                    <a href="tel:021234567" class="btn-support">
+                    <a href="tel:0547773789" class="btn-support">
                         📞 צור קשר
                     </a>
                 </div>
@@ -813,6 +822,7 @@
         // Switch sections
         document.getElementById('lookupSection').classList.remove('active');
         document.getElementById('statusSection').classList.add('active');
+        if (location.hash !== '#status') history.pushState({ status: true }, '', location.pathname + location.search + '#status');
 
         // Update header
         document.getElementById('orderNumber').textContent = order.id;
@@ -919,7 +929,16 @@
             .catch(err => console.error('Error loading documents:', err));
     }
 
+    window.addEventListener('popstate', () => {
+        if (location.hash !== '#status' && document.getElementById('statusSection').classList.contains('active')) showLookup();
+    });
+
     function goBack() {
+        if (location.hash === '#status') { history.back(); return; }
+        showLookup();
+    }
+
+    function showLookup() {
         document.getElementById('statusSection').classList.remove('active');
         document.getElementById('lookupSection').classList.add('active');
         document.getElementById('orderId').value = '';

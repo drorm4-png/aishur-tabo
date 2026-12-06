@@ -400,6 +400,15 @@ async function onOrderReady(orderId) {
   if (!sentBefore) {
     try { result.office = await sendPacketToOffice(orderId, 'paid'); } catch (e) { result.office = { error: e.message }; }
   }
+  // Orders opened with partial details go to the office only; the authorities get them once completed
+  const row = db.getOrderById(orderId);
+  const o = row ? orderFromRow(row) : {};
+  const gaps = ['sellerName', 'sellerId', 'municipality', 'block', 'parcel'].filter((f) => !o[f] || !String(o[f]).trim());
+  if (gaps.length) {
+    db.logAudit(orderId, 'dispatch_held_missing_details', { fields: gaps });
+    result.held = gaps;
+    return result;
+  }
   if (mode() === 'auto') {
     for (const t of TARGETS) {
       try { result.authorities[t] = await dispatchToAuthority(orderId, t, { approvedBy: 'auto' }); } catch (e) { result.authorities[t] = { sent: false, reason: e.message }; }

@@ -230,10 +230,15 @@ function createTables() {
 /**
  * Helper: run a SELECT query and return all rows as objects
  */
+function cleanParams(params) {
+  if (Array.isArray(params)) return params.map(p => (p === undefined ? null : p));
+  return params || [];
+}
+
 function queryAll(sql, params = []) {
   if (!db) throw new Error('Database not initialized');
   const stmt = db.prepare(sql);
-  stmt.bind(params);
+  stmt.bind(cleanParams(params));
   const rows = [];
   while (stmt.step()) {
     rows.push(stmt.getAsObject());
@@ -248,7 +253,7 @@ function queryAll(sql, params = []) {
 function queryOne(sql, params = []) {
   if (!db) throw new Error('Database not initialized');
   const stmt = db.prepare(sql);
-  stmt.bind(params);
+  stmt.bind(cleanParams(params));
   let row = null;
   if (stmt.step()) {
     row = stmt.getAsObject();
@@ -262,7 +267,7 @@ function queryOne(sql, params = []) {
  */
 function execute(sql, params = []) {
   if (!db) throw new Error('Database not initialized');
-  db.run(sql, params);
+  db.run(sql, cleanParams(params));
   saveDatabase();
 }
 
@@ -298,6 +303,8 @@ function createOrder(orderData) {
     buyer_name = null, buyer_id = null, transaction_type = null,
     signature_data = null, terms_accepted = false, signed_at = null
   } = orderData;
+  // Partial orders are allowed: NOT NULL text columns get '' instead of null
+  const nn = (v) => (v == null ? '' : String(v));
 
   execute(`
     INSERT INTO orders (
@@ -309,8 +316,8 @@ function createOrder(orderData) {
       terms_accepted, signed_at
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `, [
-    id, client_name, client_email, client_phone, client_id_number,
-    property_address, parcel_number, block_number, municipality_code,
+    id, nn(client_name), nn(client_email), nn(client_phone), client_id_number,
+    nn(property_address), parcel_number, block_number, nn(municipality_code),
     status, payment_status, submission_method, confirmation_number,
     documents ? JSON.stringify(documents) : null, transaction_id, notes,
     seller_name, seller_id, buyer_name, buyer_id, transaction_type,

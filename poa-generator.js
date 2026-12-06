@@ -109,7 +109,7 @@ function translateTransaction(type) {
 // Core PDF generation
 // ---------------------------------------------------------------------------
 
-const REQUIRED_FIELDS = ['sellerName', 'sellerId', 'municipality', 'block', 'parcel', 'propertyAddress'];
+const REQUIRED_FIELDS = ['sellerName']; // other details may be completed later; blanks print as a line
 
 /**
  * Generates the Power of Attorney PDF document (returns a PDFDocument stream).
@@ -346,7 +346,7 @@ function generatePOA(orderData) {
   doc.y += doc.currentLineHeight() + 2;
 
   doc.font('frl').fontSize(9).fillColor('#666');
-  const idVis = toVisual(`ת.ז. ${orderData.sellerId}`);
+  const idVis = toVisual(`ת.ז. ${orderData.sellerId || "____________"}`);
   doc.text(idVis, right - sigBoxWidth / 2 - doc.widthOfString(idVis) / 2, doc.y, { lineBreak: false });
   doc.y += doc.currentLineHeight() + 18;
 

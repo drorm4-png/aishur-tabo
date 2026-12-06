@@ -1216,8 +1216,8 @@
             <span>אישורטאבו</span>
         </div>
         <nav id="mainNav">
-            <a href="#" onclick="showPage('home')" class="active">ראשי</a>
-            <a href="#" onclick="showPage('order')">הזמנה חדשה</a>
+            <a href="#home" onclick="showPage('home'); return false;" class="active" data-page="home">ראשי</a>
+            <a href="#order" onclick="return startNewOrder(event);" data-page="order">הזמנה חדשה</a>
             <a href="/dashboard">מעקב הזמנה</a>
             
         </nav>
@@ -1238,7 +1238,7 @@
                 <span class="hero-badge">🔒 חיבור מאובטח</span>
             </div>
             <div class="hero-buttons">
-                <a href="#" onclick="showPage('order')" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">הזמינו עכשיו ב-199 ₪</a>
+                <a href="#order" onclick="showPage('order'); return false;" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">הזמינו עכשיו ב-199 ₪</a>
             </div>
             <p style="margin-top: 18px; font-size: 15px;"><a href="/cancel.html" style="color: #fff; font-weight: bold; text-decoration: underline;">ביטול עסקה</a> &nbsp;|&nbsp; <a href="/accessibility.html" style="color: #fff; text-decoration: underline;">הצהרת נגישות</a></p>
         </div>
@@ -1307,7 +1307,7 @@
 
                         <div class="form-group">
                             <label>סוג העסקה:</label>
-                            <select id="transactionType" required>
+                            <select id="transactionType">
                                 <option value="">בחרו סוג עסקה</option>
                                 <option value="sale">מכירה</option>
                                 <option value="gift">מתנה</option>
@@ -1406,7 +1406,7 @@
                         <h3>העלאת קבצים</h3>
 
                         <div class="upload-section">
-                            <label>חוזה מכר (חובה):</label>
+                            <label>חוזה מכר (אפשר לצרף גם בהמשך):</label>
                             <p>העלו את חוזה המכר המלא החתום על ידי שני הצדדים.</p>
                             <div class="upload-buttons">
                                 <button class="upload-btn" onclick="triggerUpload('contract')">בחרו קובץ</button>
@@ -1416,7 +1416,7 @@
                         </div>
 
                         <div class="upload-section">
-                            <label>צילום תעודת זהות (חובה):</label>
+                            <label>צילום תעודת זהות (אפשר לצרף גם בהמשך):</label>
                             <p>צילום דו-צדדי של תעודת הזהות של המוכר.</p>
                             <div class="upload-buttons">
                                 <button class="upload-btn" onclick="triggerUpload('id')">בחרו קובץ</button>
@@ -1454,6 +1454,7 @@
                     <!-- STEP 3: PERSONAL DETAILS -->
                     <div class="form-step" id="step-3">
                         <h3>פרטים אישיים</h3>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin: -6px 0 12px;">חובה רק שם, וטלפון או דוא"ל. את שאר הפרטים אפשר להשלים בהמשך, ונחזור אליכם אם יחסר משהו.</p>
                         <p class="privacy-notice" style="font-size: 13px; color: var(--text-secondary); background: #f1f5f9; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; line-height: 1.6;">
                             המידע שתמסור ישמש לפנייה בשמך לרשות המקומית ולוועדה המקומית לשם קבלת האישור, לעדכונך ולהפקת חשבונית. אינך חייב על פי דין למסור את המידע, אך ללא שדות החובה לא נוכל לטפל בהזמנה. המידע יועבר לרשויות ולספקים הנדרשים למתן השירות, כמפורט במדיניות הפרטיות. אתה רשאי לעיין במידע ולבקש לתקנו.
                             <br><a href="/privacy.html" target="_blank" rel="noopener">למדיניות הפרטיות</a>
@@ -1461,7 +1462,7 @@
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>שם המוכר:</label>
+                                <label>שם המוכר (חובה):</label>
                                 <input type="text" id="sellerName" placeholder="שם מלא">
                             </div>
                             <div class="form-group">
@@ -1487,7 +1488,7 @@
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>טלפון ליצירת קשר:</label>
+                                <label>טלפון ליצירת קשר (טלפון או דוא"ל, לפחות אחד):</label>
                                 <input type="tel" id="phone" placeholder="05X-XXXXXXX">
                             </div>
                             <div class="form-group">
@@ -1638,7 +1639,7 @@
                             <p id="successMsg">את מצב ההזמנה אפשר לראות בכל עת באזור המעקב.</p>
                             <p>שמרו את מספר ההזמנה. בעמוד <a href="/dashboard" style="color: var(--primary); text-decoration: underline;">מעקב הזמנה</a> נכנסים איתו ועם מספר הטלפון.</p>
                             <div class="success-buttons">
-                                <a href="#" onclick="showPage('home')" class="btn btn-primary">לדף הבית</a>
+                                <a href="#home" onclick="showPage('home'); return false;" class="btn btn-primary">לדף הבית</a>
                                 <a href="/dashboard" class="btn btn-secondary">לעמוד המעקב</a>
                             </div>
                         </div>
@@ -1765,8 +1766,8 @@
         </div>
         <div class="footer-links">
             <h4>קישורים</h4>
-            <a href="#" onclick="showPage('home')">ראשי</a>
-            <a href="#" onclick="showPage('order')">הזמנה חדשה</a>
+            <a href="#home" onclick="showPage('home'); return false;">ראשי</a>
+            <a href="#order" onclick="return startNewOrder(event);">הזמנה חדשה</a>
             <a href="/dashboard">מעקב הזמנה</a>
         </div>
         <div class="footer-links">
@@ -1867,20 +1868,118 @@ const DEBOUNCE_DELAY = 300;
 // ==========================================
 // PAGE NAVIGATION
 // ==========================================
-function showPage(page) {
+function showPage(page, opts) {
+    opts = opts || {};
+    const target = document.getElementById('page-' + page);
+    if (!target) return;
     document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-    document.getElementById('page-' + page).classList.add('active');
-    document.querySelectorAll('#mainNav a').forEach(a => a.classList.remove('active'));
-    event.preventDefault?.();
+    target.classList.add('active');
+    document.querySelectorAll('#mainNav a').forEach(a => a.classList.toggle('active', a.dataset.page === page));
 
-    // Reset form if going to order
     if (page === 'order') {
-        currentStep = 1;
-        updateFormSteps();
+        // After a finished order, the order page always opens empty
+        if (orderFinished) resetOrderForm();
+        else if (!opts.keepStep) {
+            updateFormSteps();
+        }
     }
 
+    // Browser history: the back button returns to the previous page or step
+    if (!opts.fromHistory) {
+        const hash = page === 'order' ? '#order-' + currentStep : '#' + page;
+        if (location.hash !== hash) history.pushState({ page: page, step: currentStep }, '', hash);
+    }
+
+    document.getElementById('mainNav')?.classList.remove('mobile-show');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// True once an order was submitted on this page (the success screen is shown)
+let orderFinished = false;
+
+function defaultOptionIndex(sel) {
+    const i = Array.from(sel.options).findIndex(o => o.defaultSelected);
+    return i >= 0 ? i : 0;
+}
+
+function orderFormHasData() {
+    if (selectedMunicipality) return true;
+    if (Object.values(uploadedFiles || {}).some(list => list && list.length)) return true;
+    return Array.from(document.querySelectorAll('#page-order input, #page-order select, #page-order textarea')).some(el => {
+        if (el.type === 'checkbox' || el.type === 'radio') return el.checked;
+        if (el.type === 'hidden' || el.type === 'file' || el.type === 'button' || el.type === 'submit') return false;
+        if (el.tagName === 'SELECT') return el.selectedIndex !== defaultOptionIndex(el);
+        return String(el.value || '').trim() !== '';
+    });
+}
+
+// "New order": always opens a clean form at step 1
+function startNewOrder(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!orderFinished && orderFormHasData()) {
+        if (!confirm('לפתוח הזמנה חדשה? הפרטים שכבר מולאו יימחקו.')) {
+            showPage('order', { keepStep: true });
+            return false;
+        }
+    }
+    resetOrderForm();
+    showPage('order');
+    return false;
+}
+
+function resetOrderForm() {
+    try { clearOrderForm(); } catch (err) { console.warn('clearOrderForm', err); }
+    document.querySelectorAll('#page-order input, #page-order select, #page-order textarea').forEach(el => {
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;
+        else if (el.type === 'file') el.value = '';
+        else if (el.type === 'hidden' || el.type === 'button' || el.type === 'submit') return;
+        else if (el.tagName === 'SELECT') el.selectedIndex = defaultOptionIndex(el);
+        else el.value = '';
+    });
+    if (typeof clearMuni === 'function') clearMuni();
+    document.querySelectorAll('#page-order [id^="files-"]').forEach(el => { el.innerHTML = ''; });
+    const msg = document.getElementById('successMsg');
+    if (msg && msg.dataset.original) msg.textContent = msg.dataset.original;
+    currentOrderId = null;
+    orderFinished = false;
+    currentStep = 1;
+    updateFormSteps();
+}
+
+window.addEventListener('popstate', (ev) => {
+    const h = (location.hash || '').replace('#', '');
+    const m = h.match(/^order-(\d)$/);
+    if ((m || h === 'order') && orderFinished) {
+        showPage('home', { fromHistory: true });
+        return;
+    }
+    if (m || h === 'order') {
+        const step = m ? Number(m[1]) : 1;
+        if (!orderFinished && step < currentStep) {
+            currentStep = step;
+        }
+        showPage('order', { fromHistory: true });
+        if (!orderFinished) {
+            updateFormSteps();
+            if (currentStep === 4) { populatePOAPreview(); initSignaturePadIfNeeded(); }
+            if (currentStep === 5) populateSummary();
+        }
+        return;
+    }
+    showPage(h === 'status' ? 'status' : 'home', { fromHistory: true });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const msg = document.getElementById('successMsg');
+    if (msg) msg.dataset.original = msg.textContent;
+    const params = new URLSearchParams(location.search);
+    const h = (location.hash || '').replace('#', '');
+    if (params.has('new') || h === 'order' || /^order-\d$/.test(h)) {
+        if (params.has('new')) history.replaceState(null, '', location.pathname + '#order-1');
+        showPage('order', { fromHistory: true });
+    }
+    if (!history.state) history.replaceState({ page: h.startsWith('order') ? 'order' : 'home', step: 1 }, '', location.href);
+});
 
 // ==========================================
 // FORM STEPS
@@ -1900,53 +1999,35 @@ function isValidIsraeliId(value) {
 
 function nextStep(step) {
     // Validation
+    // Minimum details (the rest can be completed later by the office):
+    // a name, a phone or an email, and a property address or block and parcel.
+    const v = (id) => (document.getElementById(id)?.value || '').trim();
     if (step === 2 && currentStep === 1) {
-        if (!selectedMunicipality) {
-            notify('יש לבחור רשות מקומית');
-            return;
-        }
-        if (!document.getElementById('transactionType').value) {
-            notify('יש לבחור סוג עסקה');
-            return;
-        }
-        for (const id of ['propertyAddress', 'block', 'parcel']) {
-            if (!document.getElementById(id).value.trim()) {
-                notify('יש למלא כתובת נכס, גוש וחלקה (מופיעים בנסח הטאבו ובחוזה)');
-                return;
-            }
-        }
-    }
-
-    if (step === 3 && currentStep === 2) {
-        if (uploadedFiles.contract.length === 0) {
-            notify('יש להעלות חוזה מכר');
-            return;
-        }
-        if (uploadedFiles.id.length === 0) {
-            notify('יש להעלות צילום תעודת זהות');
+        if (!v('propertyAddress') && !(v('block') && v('parcel'))) {
+            notify('יש למלא כתובת נכס, או גוש וחלקה');
             return;
         }
     }
 
     if (step === 4 && currentStep === 3) {
-        const required = ['sellerName', 'sellerId', 'sellerAddress', 'buyerName', 'buyerId', 'phone', 'email'];
-        for (const id of required) {
-            if (!document.getElementById(id).value.trim()) {
-                notify('יש למלא את כל שדות החובה');
-                return;
-            }
-        }
-        if (!isValidIsraeliId(document.getElementById('sellerId').value)) {
-            notify('מספר תעודת הזהות של מייפה הכוח אינו תקין');
+        if (!v('sellerName')) {
+            notify('יש למלא שם');
             return;
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim())) {
+        if (!v('phone') && !v('email')) {
+            notify('יש למלא טלפון או דוא"ל');
+            return;
+        }
+        if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) {
             notify('כתובת הדוא"ל אינה תקינה');
             return;
         }
-        if (document.getElementById('phone').value.replace(/\D/g, '').length < 9) {
+        if (v('phone') && v('phone').replace(/\D/g, '').length < 9) {
             notify('מספר הטלפון אינו תקין');
             return;
+        }
+        if (v('sellerId') && !isValidIsraeliId(v('sellerId'))) {
+            notify('שימו לב: מספר תעודת הזהות נראה שגוי. אפשר להמשיך ולתקן אחר כך.');
         }
     }
 
@@ -1966,8 +2047,13 @@ function nextStep(step) {
         }
     }
 
+    const goingBack = step < currentStep;
     currentStep = step;
     updateFormSteps();
+    if (location.hash !== '#order-' + step) {
+        if (goingBack) history.replaceState({ page: 'order', step: step }, '', '#order-' + step);
+        else history.pushState({ page: 'order', step: step }, '', '#order-' + step);
+    }
 
     // Populate POA preview when reaching step 4
     if (step === 4) {
@@ -2348,6 +2434,7 @@ function onOrderPendingPayment() {
     document.querySelectorAll('.form-progress-step').forEach(s => s.classList.add('completed'));
     clearOrderForm();
     currentOrderId = null;
+    orderFinished = true;
 }
 
 function onPaymentSuccess(orderData) {
@@ -2371,6 +2458,7 @@ function onPaymentSuccess(orderData) {
 
     // Clear form
     clearOrderForm();
+    orderFinished = true;
     currentOrderId = null;
 }
 

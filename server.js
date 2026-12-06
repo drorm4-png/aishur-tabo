@@ -317,27 +317,33 @@ function generateOrderId() {
 /**
  * Validate required fields in order
  */
-function validateOrderData(data) {
-  const required = [
-    'municipality',
-    'transactionType',
-    'sellerName',
-    'sellerId',
-    'buyerName',
-    'buyerId',
-    'phone',
-    'email',
-    'propertyAddress',
-    'block',
-    'parcel'
-  ];
-
-  const errors = [];
-  for (const field of required) {
-    if (!data[field] || (typeof data[field] === 'string' && data[field].trim() === '')) {
-      errors.push(`Missing required field: ${field}`);
-    }
+/** Details still needed before the packet can go to the authority (order is accepted without them). */
+function missingOrderDetails(b, municipality) {
+  const has = (f) => b[f] != null && String(b[f]).trim() !== '';
+  const labels = {
+    municipality: 'רשות מקומית', transactionType: 'סוג עסקה', sellerId: 'ת"ז מייפה הכוח',
+    sellerAddress: 'כתובת מייפה הכוח', buyerName: 'שם הקונה', buyerId: 'ת"ז הקונה',
+    phone: 'טלפון', email: 'דוא"ל', propertyAddress: 'כתובת הנכס', block: 'גוש', parcel: 'חלקה'
+  };
+  const out = [];
+  for (const f of Object.keys(labels)) {
+    if (f === 'municipality') { if (!municipality || !municipality.name) out.push(labels[f]); continue; }
+    if (!has(f)) out.push(labels[f]);
   }
+  const files = b.files || {};
+  if (!files.contract || !files.contract.length) out.push('חוזה מכר');
+  if (!files.id || !files.id.length) out.push('צילום ת"ז');
+  return out;
+}
+
+function validateOrderData(data) {
+  // Minimum to open an order (Dror, 6.12.2026): a name, a phone or an email,
+  // and a property address or block and parcel. Everything else can follow later.
+  const has = (f) => data[f] != null && String(data[f]).trim() !== '';
+  const errors = [];
+  if (!has('sellerName')) errors.push('Missing required field: sellerName');
+  if (!has('phone') && !has('email')) errors.push('Missing required field: phone or email');
+  if (!has('propertyAddress') && !(has('block') && has('parcel'))) errors.push('Missing required field: propertyAddress or block and parcel');
 
   // Validate email format
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -501,12 +507,11 @@ app.post('/api/orders', async (req, res) => {
       const found = searchMunicipalities(req.body.municipality);
       municipality = found.length > 0 ? found[0] : null;
     }
+    // Municipality is optional at order time; the office completes it later
     if (!municipality) {
-      return res.status(400).json({
-        success: false,
-        error: 'Municipality not found'
-      });
+      municipality = { name: '' };
     }
+    const missingDetails = missingOrderDetails(req.body, municipality);
 
     // Create new order
     const orderId = generateOrderId();
@@ -519,7 +524,7 @@ app.post('/api/orders', async (req, res) => {
       property_address: req.body.propertyAddress,
       parcel_number: req.body.parcel,
       block_number: req.body.block,
-      municipality_code: municipality.name || String(req.body.municipality),
+      municipality_code: municipality.name || String(req.body.municipality || ''),
       status: 'new',
       payment_status: 'pending',
       notes: [req.body.sellerAddress ? `כתובת מייפה הכוח: ${String(req.body.sellerAddress).slice(0, 200)}` : '', req.body.notes || ''].filter(Boolean).join(' | '),
@@ -556,6 +561,13 @@ app.post('/api/orders', async (req, res) => {
     try {
       db.updateOrder(orderId, { seller_address: sellerAddress, sub_parcel: questionnaire.subParcel || null, questionnaire: JSON.stringify(questionnaire) });
     } catch (e) { console.error('Failed to store questionnaire:', e.message); }
+    if (missingDetails.length) {
+      db.logAudit(orderId, 'details_missing', { fields: missingDetails });
+      try {
+        const cur = db.getOrderById(orderId);
+        db.updateOrder(orderId, { notes: [cur && cur.notes, `חסרים פרטים: ${missingDetails.join(', ')}`].filter(Boolean).join(' | ') });
+      } catch (e) { /* non-blocking */ }
+    }
 
     // Generate POA PDF automatically (with digital signature if available)
     try {
@@ -564,7 +576,7 @@ app.post('/api/orders', async (req, res) => {
         orderId,
         sellerAddress,
         subParcel: questionnaire.subParcel,
-        municipality: municipality.name || req.body.municipality,
+        municipality: municipality.name || req.body.municipality || '',
         sellerName: req.body.sellerName,
         sellerId: req.body.sellerId,
         buyerName: req.body.buyerName,
@@ -599,7 +611,7 @@ app.post('/api/orders', async (req, res) => {
 
     notifyOffice(
       `אישורטאבו: הזמנה חדשה ${orderId}`,
-      `התקבלה הזמנה חדשה וייפוי כוח חתום.\n\nמספר הזמנה: ${orderId}\nלקוח: ${req.body.sellerName}\nטלפון: ${cleanPhone}\nדוא"ל: ${req.body.email}\nרשות: ${municipality.name || req.body.municipality}\nנכס: ${req.body.propertyAddress} (גוש ${req.body.block} חלקה ${req.body.parcel})\nסכום: ${SERVICE_PRICE} ש"ח כולל מע"מ\nמצב תשלום: ממתין\n\nלניהול: ${(process.env.BASE_URL || '')}/admin`
+      `התקבלה הזמנה חדשה וייפוי כוח חתום.${missingDetails.length ? `\n\nחסרים פרטים להשלמה: ${missingDetails.join(', ')}` : ''}\n\nמספר הזמנה: ${orderId}\nלקוח: ${req.body.sellerName}\nטלפון: ${cleanPhone}\nדוא"ל: ${req.body.email}\nרשות: ${municipality.name || req.body.municipality}\nנכס: ${req.body.propertyAddress} (גוש ${req.body.block} חלקה ${req.body.parcel})\nסכום: ${SERVICE_PRICE} ש"ח כולל מע"מ\nמצב תשלום: ממתין\n\nלניהול: ${(process.env.BASE_URL || '')}/admin`
     );
 
     res.status(201).json({

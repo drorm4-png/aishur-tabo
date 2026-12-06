@@ -195,7 +195,7 @@ async function stepValidateOrder(orderId) {
       throw new Error('Order not found');
     }
 
-    if (!order.email || !order.phone) {
+    if (!order.email && !order.phone) {
       throw new Error('Missing contact information');
     }
 
