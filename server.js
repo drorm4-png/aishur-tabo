@@ -237,6 +237,14 @@ app.use(helmet({
     }
   }
 }));
+// Preflight for the parcel-file relay from data.gov.il (see /api/admin/parcels/upload)
+app.use((req, res, next) => {
+  if (req.method === 'OPTIONS' && req.path === '/api/admin/parcels/upload' && req.headers.origin === 'https://data.gov.il') {
+    res.set({ 'Access-Control-Allow-Origin': 'https://data.gov.il', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' });
+    return res.sendStatus(204);
+  }
+  next();
+});
 app.use(cors({ origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(x => x.trim()) : false }));
 
 // Body parser middleware
@@ -514,8 +522,25 @@ app.get('/api/admin/parcels', (req, res) => {
  * the index is built.
  */
 const PARCEL_ZIP = path.join(path.dirname(parcels.DIR), 'parcels-source.zip');
-app.post('/api/admin/parcels/upload', (req, res, next) => {
+// A short-lived upload token lets a data.gov.il page (where the browser may
+// read the file) send it here without the admin password
+const parcelUpload = { token: null, expires: 0 };
+const UPLOAD_ORIGIN = 'https://data.gov.il';
+app.post('/api/admin/parcels/upload-token', (req, res) => {
   if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  parcelUpload.token = crypto.randomBytes(24).toString('hex');
+  parcelUpload.expires = Date.now() + 2 * 60 * 60 * 1000;
+  res.json({ success: true, token: parcelUpload.token, expires: new Date(parcelUpload.expires).toISOString() });
+});
+function uploadAllowed(req) {
+  if (isAdmin(req)) return true;
+  const t = String(req.query.token || '');
+  return !!parcelUpload.token && Date.now() < parcelUpload.expires && t.length === parcelUpload.token.length &&
+    crypto.timingSafeEqual(Buffer.from(t), Buffer.from(parcelUpload.token));
+}
+app.post('/api/admin/parcels/upload', (req, res, next) => {
+  if (req.headers.origin === UPLOAD_ORIGIN) res.set('Access-Control-Allow-Origin', UPLOAD_ORIGIN);
+  if (!uploadAllowed(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
   next();
 }, express.raw({ type: 'application/octet-stream', limit: '20mb' }), (req, res) => {
   if (parcelBuild.running) return res.status(409).json({ success: false, error: 'בנייה רצה כרגע' });
