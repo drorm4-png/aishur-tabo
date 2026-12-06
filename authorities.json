@@ -1,5 +1,5 @@
 {
- "_readme": "מאגר ערוצי ההגשה לרשויות ולוועדות. משלוח אוטומטי בדוא\"ל יוצא רק כש-channel=email ו-verified=true. channel=portal מסומן לטיפול דרך הטופס המקוון של הרשות. כל שינוי כאן מחייב מקור (source) ותאריך בדיקה (checked). מקור: מיפוי-רשויות-אישור-טאבו.xlsx (6.12.2026).",
+ "_readme": "מאגר ערוצי ההגשה לרשויות ולוועדות. משלוח אוטומטי בדוא\"ל יוצא רק כש-channel=email ו-verified=true. channel=portal מסומן לטיפול דרך הטופס המקוון של הרשות. כל שינוי כאן מחייב מקור (source) ותאריך בדיקה (checked). מקור: מיפוי-רשויות-אישור-טאבו.xlsx (6.12.2026). עדכון 6.12.2026 ערב: נוספה סריקה ישירה של אתרי כל הרשויות (שדה municipality.scan). רמזי הסריקה נשמרים ב-portalHint וב-emailCandidates ולא ב-portalUrl או email, כדי שלא יופעל משלוח או רובוט טפסים לפני אימות ידני.",
  "updated": "2026-12-06",
  "authorities": [
   {
@@ -22,7 +22,12 @@
     "turnaround": "עד 60 יום כשנדרשת בדיקת היטל השבחה",
     "poaAccepted": "לא צוין במפורש",
     "altChannels": "טופס מקוון בלבד (מאז 2021 אין הגשה ידנית). מוקד 02-6296333",
-    "source": "https://www.jerusalem.muni.il/he/residents/arnona/certificatesandcertificates/"
+    "source": "https://www.jerusalem.muni.il/he/residents/arnona/certificatesandcertificates/",
+    "scan": {
+     "site": "https://jerusalem.muni.il",
+     "tabuPage": "https://www.jerusalem.muni.il/he/residents/arnona/certificatesandcertificates/",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -49,7 +54,12 @@
     "verified": false,
     "source": "https://www.tel-aviv.gov.il/Residents/Assets/Pages/TransferringRights.aspx",
     "checked": "2026-12-06",
-    "infoUrl": "https://www.tel-aviv.gov.il/Residents/Assets/Pages/TransferringRights.aspx"
+    "infoUrl": "https://www.tel-aviv.gov.il/Residents/Assets/Pages/TransferringRights.aspx",
+    "scan": {
+     "site": "https://tel-aviv.gov.il",
+     "tabuPage": "https://www.tel-aviv.gov.il/Residents/Assets/Pages/TransferringRights.aspx",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "name": "הוועדה המקומית לתכנון ולבנייה תל אביב-יפו",
@@ -82,11 +92,23 @@
     "poaAccepted": "לא צוין",
     "altChannels": "מייל Tabu@haifa.muni.il, פקס 04-8357195, דואר ת.ד. 4811 חיפה. מגרשים ריקים: מח' תקבולים 04-8356118",
     "source": "https://www.haifa.muni.il/resident-service/arnona/tabu/",
-    "email": "Tabu@haifa.muni.il"
+    "email": "Tabu@haifa.muni.il",
+    "scan": {
+     "site": "https://haifa.muni.il",
+     "tabuPage": "https://www.haifa.muni.il/resident-service/arnona/tabu/",
+     "emailCandidates": "gvia@haifa.muni.il tabu@haifa.muni.il",
+     "fax": "04-8357195",
+     "payment": "City4U",
+     "city4uId": "140000",
+     "cityformsPortal": "por124",
+     "cityformsProcess": "ProcessHok",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://haifa.complot.co.il"
    }
   },
   {
@@ -110,7 +132,17 @@
     "turnaround": "עד 30 ימי עבודה, יותר בדירות גג, מקבלן, צמודי קרקע, מגרשים ועסקים",
     "poaAccepted": "לא צוין",
     "altChannels": "וואטסאפ ארנונה, טופס פניה לאגף המגורים",
-    "source": "https://www.petah-tikva.muni.il/arnona/taboo"
+    "source": "https://www.petah-tikva.muni.il/arnona/taboo",
+    "scan": {
+     "site": "https://petah-tikva.muni.il",
+     "tabuPage": "https://www.petah-tikva.muni.il/arnona/taboo",
+     "fax": "03-9052540",
+     "payment": "City4U",
+     "city4uId": "279000",
+     "cityformsPortal": "por139",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -137,11 +169,22 @@
     "turnaround": "לא פורסם. נכסים מיוחדים עוברים למחלקת אישורים לטאבו",
     "poaAccepted": "כן, ייפוי כוח מבעל הנכס",
     "altChannels": "tabu@rishonlezion.muni.il לבירור סטטוס. הארכה: Haaracht.ishurim@rishonlezion.muni.il",
-    "source": "https://www.rishonlezion.muni.il/Residents/arnona/Pages/TaboDocuments.aspx"
+    "source": "https://www.rishonlezion.muni.il/Residents/arnona/Pages/TaboDocuments.aspx",
+    "scan": {
+     "site": "https://rishonlezion.muni.il",
+     "tabuPage": "https://www.rishonlezion.muni.il/Residents/arnona/Pages/TaboDocuments.aspx",
+     "emailCandidates": "tabu@rishonlezion.muni.il tabu.asskim@rishonlezion.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "283000",
+     "cityformsPortal": "por141",
+     "cityformsProcess": "TaboCertificate141",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://rishonlezion.complot.co.il"
    }
   },
   {
@@ -164,7 +207,16 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "כן",
     "altChannels": "טלפון 03-6170300",
-    "source": "https://www.bnei-brak.muni.il/הנחיות-להגשת-בקשה-לקבלת-תעודה-לרשם-המק-3/"
+    "source": "https://www.bnei-brak.muni.il/הנחיות-להגשת-בקשה-לקבלת-תעודה-לרשם-המק-3/",
+    "scan": {
+     "site": "https://bnei-brak.muni.il",
+     "tabuPage": "https://www.bnei-brak.muni.il/הנחיות-להגשת-בקשה-לקבלת-תעודה-לרשם-המק-3/",
+     "emailCandidates": "arnona@bbm.org.il",
+     "fax": "03-5776504",
+     "payment": "City4U",
+     "city4uId": "261000",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "included_in_municipality",
@@ -192,7 +244,16 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "כן",
     "altChannels": "בדיקת סטטוס היטל השבחה: netanyagis.co.il/enhancement/CitizenForm.aspx",
-    "source": "https://www.netanya.muni.il/Residents/Arnona/CustomerService/Pages/default.aspx"
+    "source": "https://www.netanya.muni.il/Residents/Arnona/CustomerService/Pages/default.aspx",
+    "scan": {
+     "site": "https://netanya.muni.il",
+     "tabuPage": "https://www.netanya.muni.il/Residents/Arnona/CustomerService/Pages/default.aspx",
+     "payment": "City4U",
+     "city4uId": "274000",
+     "cityformsPortal": "por138",
+     "cityformsProcess": "ResidenceConfir",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -219,11 +280,17 @@
     "turnaround": "דירה בבניין רווי שאינה קומה ראשונה או אחרונה: במקום. אחרים: עד 45 ימי עבודה",
     "poaAccepted": "לא צוין",
     "altChannels": "forms-ashdod.binaa.co.il/smartforms/16/",
-    "source": "https://www.ashdod.muni.il/he-il/אתר-העיר/מינהל-הכספים/אגף-הגבייה/ארנונה-כללית/החלפות-בעלים-ואישורים-לטאבו/"
+    "source": "https://www.ashdod.muni.il/he-il/אתר-העיר/מינהל-הכספים/אגף-הגבייה/ארנונה-כללית/החלפות-בעלים-ואישורים-לטאבו/",
+    "scan": {
+     "site": "https://ashdod.muni.il",
+     "tabuPage": "https://www.ashdod.muni.il/he-il/אתר-העיר/מינהל-הכספים/אגף-הגבייה/ארנונה-כללית/החלפות-בעלים-ואישורים-לטאבו/",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://ashdod.complot.co.il"
    }
   },
   {
@@ -246,11 +313,22 @@
     "turnaround": "צמודי קרקע, גן, פנטהאוז ועסקים: עד 3 שבועות. דירה רגילה מהירה",
     "poaAccepted": "כן",
     "altChannels": "פקס, דואר, דוא\"ל או עמדת מסמכים",
-    "source": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx"
+    "source": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx",
+    "scan": {
+     "site": "https://beer-sheva.muni.il",
+     "tabuPage": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx",
+     "emailCandidates": "marnona@br7.org.il",
+     "payment": "City4U",
+     "city4uId": "390000",
+     "cityformsPortal": "por162",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://br7.complot.co.il"
    }
   },
   {
@@ -276,7 +354,18 @@
     "altChannels": "עסקים: פקס 03-5027018. השבחה: hashbacha@Holon.muni.il",
     "source": "https://www.holon.muni.il/Residents/TaxesWater/pages/certificateoftaboo.aspx",
     "email": "tabo@holon.muni.il",
-    "notes": "מגורים. עסקים: shumasakim@holon.muni.il. נדרש קודם שחרור מהיטל השבחה"
+    "notes": "מגורים. עסקים: shumasakim@holon.muni.il. נדרש קודם שחרור מהיטל השבחה",
+    "scan": {
+     "site": "https://holon.muni.il",
+     "tabuPage": "https://www.holon.muni.il/Residents/TaxesWater/pages/certificateoftaboo.aspx",
+     "emailCandidates": "tabo@holon.muni.il hashbacha@holon.muni.il",
+     "fax": "03-5027018",
+     "payment": "City4U+PayKal",
+     "city4uId": "266000",
+     "cityformsPortal": "por134",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "name": "הוועדה המקומית לתכנון ולבנייה חולון",
@@ -308,7 +397,17 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "לא צוין",
     "altChannels": "תור במחלקת הגבייה mast.co.il/29/appointments",
-    "source": "https://www.betshemesh.muni.il/100574/"
+    "source": "https://www.betshemesh.muni.il/100574/",
+    "scan": {
+     "site": "https://betshemesh.muni.il",
+     "tabuPage": "https://www.betshemesh.muni.il/100574/",
+     "fax": "02-9909899",
+     "payment": "City4U+PayKal",
+     "city4uId": "526100",
+     "cityformsPortal": "por198",
+     "cityformsProcess": "NewFamilyRegistrationProc198",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -336,7 +435,12 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "לא צוין",
     "altChannels": "תור ארנונה מגורים ואישורי טאבו ב-qnomy",
-    "source": "https://www.ramat-gan.muni.il/services"
+    "source": "https://www.ramat-gan.muni.il/services",
+    "scan": {
+     "site": "https://ramat-gan.muni.il",
+     "tabuPage": "https://www.ramat-gan.muni.il/services",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -363,11 +467,19 @@
     "turnaround": "בית פרטי עד 30 ימי עסקים, עסקים עד 90",
     "poaAccepted": "כן",
     "altChannels": "תור 1-599-500-280. בתים פרטיים ועסקים רק בתור",
-    "source": "https://ashkelon.muni.gov.il/שירותים-לתושב/ארנונה/אישור-לטאבו"
+    "source": "https://ashkelon.muni.gov.il/שירותים-לתושב/ארנונה/אישור-לטאבו",
+    "scan": {
+     "site": "https://ashkelon.muni.gov.il",
+     "tabuPage": "https://ashkelon.muni.gov.il/שירותים-לתושב/ארנונה/אישור-לטאבו",
+     "payment": "City4U",
+     "city4uId": "371000",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://ashkelon.complot.co.il"
    }
   },
   {
@@ -390,11 +502,20 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "לא צוין",
     "altChannels": "קבלת קהל א-ה 8:15-12:15, ג' גם 16:00-18:00. צריך גם מנהל הנדסה",
-    "source": "https://www.rehovot.muni.il/154/"
+    "source": "https://www.rehovot.muni.il/154/",
+    "scan": {
+     "site": "https://rehovot.muni.il",
+     "tabuPage": "https://www.rehovot.muni.il/154/",
+     "fax": "08-9392340",
+     "payment": "City4U",
+     "city4uId": "284000",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://rechovot.complot.co.il"
    }
   },
   {
@@ -417,11 +538,17 @@
     "turnaround": "לא פורסם, תיתכן מדידה",
     "poaAccepted": "כן",
     "altChannels": "תור טלפוני",
-    "source": "https://www.bat-yam.muni.il/he/123/"
+    "source": "https://www.bat-yam.muni.il/he/123/",
+    "scan": {
+     "site": "https://bat-yam.muni.il",
+     "tabuPage": "https://www.bat-yam.muni.il/he/123/",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://batyam.complot.co.il"
    }
   },
   {
@@ -444,7 +571,14 @@
     "turnaround": "תלוי בבדיקות מדידה והשבחה",
     "poaAccepted": "כן, עו\"ד עם ייפוי כוח",
     "altChannels": "קופה עירונית",
-    "source": "https://www.herzliya.muni.il/אישור-לטאבו/"
+    "source": "https://www.herzliya.muni.il/אישור-לטאבו/",
+    "scan": {
+     "site": "https://herzliya.muni.il",
+     "tabuPage": "https://www.herzliya.muni.il/אישור-לטאבו/",
+     "cityformsPortal": "por131",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -462,7 +596,7 @@
     "portalUrl": "https://forms.milgam.co.il/hadera/forms/656/",
     "platform": "מילגם (forms.milgam.co.il/hadera/forms/656) ו-forms.hadera.muni.il",
     "adapter": "מתאם מילגם",
-    "sourceStatus": "נבדק באתר הרשות",
+    "sourceStatus": "נסרק: הקישור שנמצא אינו טופס טאבו. forms.milgam.co.il/hadera/forms/656 הוא טופס רישיון עסק",
     "verified": false,
     "checked": "2026-12-06",
     "infoUrl": "https://www.hadera.muni.il/forms/טופס-מס-50-בקשה-למתן-אישור-לטאבו/",
@@ -471,7 +605,13 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "לא צוין",
     "altChannels": "טופס 50 PDF",
-    "source": "https://www.hadera.muni.il/forms/טופס-מס-50-בקשה-למתן-אישור-לטאבו/"
+    "source": "https://www.hadera.muni.il/forms/טופס-מס-50-בקשה-למתן-אישור-לטאבו/",
+    "scan": {
+     "site": "https://hadera.muni.il",
+     "tabuPage": "https://www.hadera.muni.il/forms/טופס-מס-50-בקשה-למתן-אישור-לטאבו/",
+     "result": "נבדק באתר הרשות"
+    },
+    "portalHint": null
    },
    "committee": {
     "channel": "unknown",
@@ -500,7 +640,12 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "לא צוין",
     "altChannels": "לבדיקה",
-    "source": "https://www.modiin.muni.il/modiinwebsite/ChannelArticle.aspx"
+    "source": "https://www.modiin.muni.il/modiinwebsite/ChannelArticle.aspx",
+    "scan": {
+     "site": "https://modiin.muni.il",
+     "tabuPage": "https://www.modiin.muni.il/modiinwebsite/ChannelArticle.aspx",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -527,11 +672,19 @@
     "turnaround": "דירת ביניים 7 ימי עסקים, דירה מיוחדת 30, שמאי חיצוני עד 90",
     "poaAccepted": "לא צוין",
     "altChannels": "דירות מיוחדות: forms.kfar-saba.muni.il/1785/. הארכה: /1823/. בית משותף פיזית",
-    "source": "https://www.kfar-saba.muni.il/טאבו/"
+    "source": "https://www.kfar-saba.muni.il/טאבו/",
+    "scan": {
+     "site": "https://kfar-saba.muni.il",
+     "tabuPage": "https://www.kfar-saba.muni.il/טאבו/",
+     "payment": "City4U+PayKal",
+     "city4uId": "269000",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://ksaba.complot.co.il"
    }
   },
   {
@@ -554,7 +707,12 @@
     "turnaround": "לא פורסם",
     "poaAccepted": "לא צוין",
     "altChannels": "חוק עזר (אגרת תעודת אישור) התשנ\"ט-1999",
-    "source": "https://www.lod.muni.il/106/"
+    "source": "https://www.lod.muni.il/106/",
+    "scan": {
+     "site": "https://lod.muni.il",
+     "tabuPage": "https://www.lod.muni.il/106/",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -572,14 +730,20 @@
     "portalUrl": null,
     "platform": "MAST",
     "adapter": "מתאם MAST",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "mast.co.il/11/forms"
+    "portalHint": "https://mast.co.il/11/services",
+    "scan": {
+     "site": "https://modil.org.il",
+     "emailCandidates": "gviya@modil.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://modiin-ilit.complot.co.il"
    }
   },
   {
@@ -587,16 +751,21 @@
    "aliases": [],
    "type": "city",
    "population": 86561,
-   "wave": 3,
+   "wave": 2,
    "municipality": {
     "channel": "portal",
-    "portalUrl": null,
-    "platform": "מטרופולינט",
-    "adapter": "מתאם מטרופולינט",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "portalUrl": "https://forms.milgam.co.il/ramle/forms/366/",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "ramla.metropolinet.co.il"
+    "portalHint": "https://forms.milgam.co.il/ramle/forms/366/",
+    "scan": {
+     "site": "https://ramle.org.il",
+     "fax": "08-9771757",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -623,7 +792,16 @@
     "turnaround": "עד 90 ימים (כולל שמאי הוועדה)",
     "poaAccepted": "לא צוין",
     "altChannels": "אגף ההכנסות, קלאוזנר 2",
-    "source": "https://www.raanana.muni.il/residents/forms/requestapprovaloftabooform/"
+    "source": "https://www.raanana.muni.il/residents/forms/requestapprovaloftabooform/",
+    "scan": {
+     "site": "https://raanana.muni.il",
+     "tabuPage": "https://www.raanana.muni.il/residents/forms/requestapprovaloftabooform/",
+     "payment": "City4U+PayKal",
+     "city4uId": "487000",
+     "cityformsPortal": "por176",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נבדק באתר הרשות"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -635,20 +813,25 @@
    "aliases": [],
    "type": "city",
    "population": 80591,
-   "wave": 2,
+   "wave": 3,
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "MAST",
-    "adapter": "מתאם MAST",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "mast.co.il/114/resident-approval"
+    "portalHint": "https://toshav.metropolinet.co.il/app/?municode=21",
+    "scan": {
+     "site": "https://rahat-muni.com",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://rahat.complot.co.il"
    }
   },
   {
@@ -656,16 +839,20 @@
    "aliases": [],
    "type": "city",
    "population": 80449,
-   "wave": 3,
+   "wave": 2,
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "מטרופולינט",
-    "adapter": "מתאם מטרופולינט",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "tiktak.metropolinet.co.il (דף מידע: rin.bartech-net.co.il/העברות-בטאבו/)"
+    "portalHint": "https://forms.milgam.co.il/rosh-haayin/form/3142",
+    "scan": {
+     "site": "https://rosh-haayin.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -681,16 +868,25 @@
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "MAST",
-    "adapter": "מתאם MAST",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "platform": "CityForms (por155)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "mast.co.il StatusNetForms"
+    "portalHint": "https://por155.cityforms.co.il/",
+    "scan": {
+     "site": "https://nazareth.muni.il",
+     "payment": "City4U",
+     "city4uId": "373000",
+     "cityformsPortal": "por155",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://nazareth.complot.co.il"
    }
   },
   {
@@ -704,14 +900,21 @@
     "portalUrl": null,
     "platform": "MAST",
     "adapter": "מתאם MAST",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "mast.co.il/37/services (דף מידע: qiryat-gat.muni.il/המרכז-לתשלומים-עירוניים-וארנונה/)"
+    "portalHint": "https://mast.co.il/37/services",
+    "scan": {
+     "site": "https://qiryat-gat.muni.il",
+     "payment": "City4U",
+     "city4uId": "326300",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://qiryat-gat.complot.co.il"
    }
   },
   {
@@ -719,19 +922,26 @@
    "aliases": [],
    "type": "city",
    "population": 73220,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": "לא זוהה",
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "נסרק, לא זוהה ספק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://betar-illit.muni.il",
+     "fax": "02-5670886",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://mast.co.il/71/forms"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://betar-illit.complot.co.il"
    }
   },
   {
@@ -739,16 +949,21 @@
    "aliases": [],
    "type": "city",
    "population": 69284,
-   "wave": 3,
+   "wave": 2,
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "מטרופולינט",
-    "adapter": "מתאם מטרופולינט",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "tiktak.metropolinet.co.il (דף מידע: nahariya.muni.il/ארנונה-ומים/)"
+    "portalHint": "https://forms.milgam.co.il/nahariya/forms/214",
+    "scan": {
+     "site": "https://nahariya.muni.il",
+     "emailCandidates": "gvia-crm@nahariya.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -760,16 +975,20 @@
    "aliases": [],
    "type": "city",
    "population": 68114,
-   "wave": 3,
+   "wave": 2,
    "municipality": {
     "channel": "portal",
-    "portalUrl": null,
-    "platform": "מטרופולינט",
-    "adapter": "מתאם מטרופולינט",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "portalUrl": "https://forms.milgam.co.il/afula/%d7%9b%d7%9c%d7%9c%d7%99/151/",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "tiktak.metropolinet.co.il (דף מידע: afula.muni.il/1024/)"
+    "portalHint": "https://forms.milgam.co.il/afula/%d7%9b%d7%9c%d7%9c%d7%99/151/",
+    "scan": {
+     "site": "https://afula.muni.il",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -781,20 +1000,27 @@
    "aliases": [],
    "type": "city",
    "population": 66593,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "לא זוהה",
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "נסרק, לא זוהה ספק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "hod-hasharon.muni.il/1573/"
+    "portalHint": "https://hod-hasharon.metropolinet.co.il",
+    "scan": {
+     "site": "https://hod-hasharon.muni.il",
+     "tabuPage": "https://hod-hasharon.muni.il/ארנונה-וטאבו",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "infoUrl": "https://hod-hasharon.muni.il/ארנונה-וטאבו"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://hodhasharon.complot.co.il"
    }
   },
   {
@@ -802,15 +1028,26 @@
    "aliases": [],
    "type": "city",
    "population": 62612,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por791)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kiryat-ata.org.il",
+     "tabuPage": "https://kiryat-ata.org.il/residentservice/arnona/propertyownership/",
+     "payment": "City4U",
+     "city4uId": "468000",
+     "cityformsPortal": "por791",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por791.cityforms.co.il/",
+    "infoUrl": "https://kiryat-ata.org.il/residentservice/arnona/propertyownership/"
    },
    "committee": {
     "channel": "unknown",
@@ -828,9 +1065,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://umelfahem.org",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -846,11 +1087,18 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://netivot.muni.il",
+     "tabuPage": "https://netivot.muni.il/אישור-לטאבו",
+     "payment": "City4U",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://netivot.muni.il/אישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -862,19 +1110,27 @@
    "aliases": [],
    "type": "city",
    "population": 58457,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yavne.muni.il",
+     "tabuPage": "https://yavne.muni.il/610-1718798038-אישור-לטאבו",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://mast.co.il/27/services",
+    "infoUrl": "https://yavne.muni.il/610-1718798038-אישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://yavne.complot.co.il"
    }
   },
   {
@@ -882,15 +1138,24 @@
    "aliases": [],
    "type": "city",
    "population": 58295,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
-    "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "channel": "portal",
+    "portalUrl": "https://por130.cityforms.co.il/appbuilder/forms?code=A2F80050568A146811CC9F9058BE59BB&Process=ProcessTabo130",
+    "platform": "CityForms (por130)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://givatayim.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "263000",
+     "cityformsPortal": "por130",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://por130.cityforms.co.il/appbuilder/forms?code=A2F80050568A146811CC9F9058BE59BB&Process=ProcessTabo130"
    },
    "committee": {
     "channel": "unknown",
@@ -902,19 +1167,31 @@
    "aliases": [],
    "type": "city",
    "population": 57034,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por148)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://eilat.muni.il",
+     "tabuPage": "https://eilat.muni.il/סל-הטבות",
+     "payment": "City4U+PayKal",
+     "city4uId": "326000",
+     "cityformsPortal": "por148",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://por148.cityforms.co.il/",
+    "infoUrl": "https://eilat.muni.il/סל-הטבות"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://eilat.complot.co.il"
    }
   },
   {
@@ -922,15 +1199,20 @@
    "aliases": [],
    "type": "city",
    "population": 52726,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://akko.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/akko/forms/832"
    },
    "committee": {
     "channel": "unknown",
@@ -942,15 +1224,26 @@
    "aliases": [],
    "type": "city",
    "population": 52722,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por151)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tiberias.muni.il",
+     "tabuPage": "https://tiberias.muni.il/טאבו-אישור-העדר-חובות/",
+     "payment": "City4U+PayKal",
+     "city4uId": "367000",
+     "cityformsPortal": "por151",
+     "cityformsProcess": "BusinessLi",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por151.cityforms.co.il/",
+    "infoUrl": "https://tiberias.muni.il/טאבו-אישור-העדר-חובות/"
    },
    "committee": {
     "channel": "unknown",
@@ -962,15 +1255,20 @@
    "aliases": [],
    "type": "city",
    "population": 51359,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kiryat-motzkin.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://tiktak.metropolinet.co.il/#!/page/330"
    },
    "committee": {
     "channel": "unknown",
@@ -982,15 +1280,20 @@
    "aliases": [],
    "type": "city",
    "population": 51207,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "בינה",
+    "adapter": "מתאם בינה",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://elad.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms-elad.binaa.co.il"
    },
    "committee": {
     "channel": "unknown",
@@ -1002,20 +1305,31 @@
    "aliases": [],
    "type": "city",
    "population": 49091,
-   "wave": 2,
+   "wave": 1,
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "בינה",
-    "adapter": "מתאם בינה",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "platform": "CityForms (por174)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "forms-ramathasharon.binaa.co.il/טאבו/"
+    "portalHint": "https://por174.cityforms.co.il/",
+    "scan": {
+     "site": "https://ramat-hasharon.muni.il",
+     "tabuPage": "https://ramat-hasharon.muni.il/בקשה-לאישור-לטאבו",
+     "payment": "City4U+PayKal",
+     "city4uId": "426500",
+     "cityformsPortal": "por174",
+     "cityformsProcess": "ProcessHok",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "infoUrl": "https://ramat-hasharon.muni.il/בקשה-לאישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://ramathasharon.complot.co.il"
    }
   },
   {
@@ -1023,15 +1337,22 @@
    "aliases": [],
    "type": "city",
    "population": 47783,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://qbialik.org.il",
+     "tabuPage": "https://qbialik.org.il/קבלת-תעודה-לטאבו/",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://kiryat-bialik.metropolinet.co.il",
+    "infoUrl": "https://qbialik.org.il/קבלת-תעודה-לטאבו/"
    },
    "committee": {
     "channel": "unknown",
@@ -1043,15 +1364,27 @@
    "aliases": [],
    "type": "city",
    "population": 47747,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
-    "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "channel": "portal",
+    "portalUrl": "https://por193.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=A2F30050568AB2BC11CC2CE93C8CC0F7&Process=ProcessTabo193",
+    "platform": "CityForms (por193)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://karmiel.muni.il",
+     "tabuPage": "https://karmiel.muni.il/gd_forms/בקשה-לאישור-טאבו/",
+     "emailCandidates": "gvia@karmiel.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "511390",
+     "cityformsPortal": "por193",
+     "cityformsProcess": "ProcessTabo193",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://por193.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=A2F30050568AB2BC11CC2CE93C8CC0F7&Process=ProcessTabo193",
+    "infoUrl": "https://karmiel.muni.il/gd_forms/בקשה-לאישור-טאבו/"
    },
    "committee": {
     "channel": "unknown",
@@ -1063,19 +1396,29 @@
    "aliases": [],
    "type": "city",
    "population": 47378,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por010)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://taibeh.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "927300",
+     "cityformsPortal": "por010",
+     "cityformsProcess": "BusinessLicenseNew",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por010.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://taibeh.complot.co.il"
    }
   },
   {
@@ -1083,15 +1426,27 @@
    "aliases": [],
    "type": "city",
    "population": 47133,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por175)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://nzc.org.il",
+     "tabuPage": "https://nzc.org.il/אישור-לרשם-המקרקעין-טאבו",
+     "fax": "08-9409735",
+     "payment": "City4U+PayKal",
+     "city4uId": "472000",
+     "cityformsPortal": "por175",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por175.cityforms.co.il/",
+    "infoUrl": "https://nzc.org.il/אישור-לרשם-המקרקעין-טאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -1103,15 +1458,24 @@
    "aliases": [],
    "type": "city",
    "population": 46481,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kiryatono.muni.il",
+     "tabuPage": "https://kiryatono.muni.il/פוטבול",
+     "payment": "City4U+PayKal",
+     "city4uId": "426200",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://mast.co.il/1134/form/197fcb67-aef1-4320-aa8f-988205e4d23e",
+    "infoUrl": "https://kiryatono.muni.il/פוטבול"
    },
    "committee": {
     "channel": "unknown",
@@ -1123,15 +1487,21 @@
    "aliases": [],
    "type": "city",
    "population": 46286,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://nof-hagalil.muni.il",
+     "fax": "04-6013869",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://nazareth-illit.metropolinet.co.il/he-il/תיק-תושב"
    },
    "committee": {
     "channel": "unknown",
@@ -1149,9 +1519,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shefaram.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1163,15 +1537,24 @@
    "aliases": [],
    "type": "city",
    "population": 42684,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por939)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://harish.muni.il",
+     "payment": "City4U",
+     "city4uId": "812470",
+     "cityformsPortal": "por939",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por939.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1183,19 +1566,27 @@
    "aliases": [],
    "type": "city",
    "population": 42133,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://oryehuda.muni.il",
+     "payment": "City4U",
+     "city4uId": "266500",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://tiktak.metropolinet.co.il/#!form/201873292295461/58"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://or-yehuda.complot.co.il"
    }
   },
   {
@@ -1209,9 +1600,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kiryat-yam.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1227,15 +1622,24 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ofaqim.muni.il",
+     "tabuPage": "https://ofaqim.muni.il/הטבות-ומענקים",
+     "payment": "City4U",
+     "city4uId": "500310",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://ofaqim.muni.il/הטבות-ומענקים"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://ofaqim.complot.co.il"
    }
   },
   {
@@ -1243,19 +1647,31 @@
    "aliases": [],
    "type": "city",
    "population": 40202,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por146)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://dimona.muni.il",
+     "tabuPage": "https://dimona.muni.il/קבלת-תעודה-לרשם-המקרקעין",
+     "payment": "City4U",
+     "city4uId": "322000",
+     "cityformsPortal": "por146",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por146.cityforms.co.il/",
+    "infoUrl": "https://dimona.muni.il/קבלת-תעודה-לרשם-המקרקעין"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://dimona.complot.co.il"
    }
   },
   {
@@ -1263,15 +1679,24 @@
    "aliases": [],
    "type": "city",
    "population": 40024,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
-    "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "channel": "portal",
+    "portalUrl": "https://forms.milgam.co.il/beeryaakov/forms/139/",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://b-y.org.il",
+     "tabuPage": "https://b-y.org.il/forms/?category=20",
+     "payment": "City4U",
+     "city4uId": "625300",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://forms.milgam.co.il/beeryaakov/forms/139/",
+    "infoUrl": "https://b-y.org.il/forms/?category=20"
    },
    "committee": {
     "channel": "unknown",
@@ -1283,15 +1708,20 @@
    "aliases": [],
    "type": "city",
    "population": 38862,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://sderot.muni.gov.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/35/services"
    },
    "committee": {
     "channel": "unknown",
@@ -1303,19 +1733,31 @@
    "aliases": [],
    "type": "city",
    "population": 38813,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por506)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://zefat.muni.il",
+     "tabuPage": "https://zefat.muni.il/gd_forms/בקשה-לרישום-ראשוני-לטאבו/",
+     "payment": "City4U",
+     "city4uId": "380000",
+     "cityformsPortal": "por506",
+     "cityformsProcess": "ProcessRes",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por506.cityforms.co.il/",
+    "infoUrl": "https://zefat.muni.il/gd_forms/בקשה-לרישום-ראשוני-לטאבו/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://zefat.complot.co.il"
    }
   },
   {
@@ -1323,15 +1765,24 @@
    "aliases": [],
    "type": "city",
    "population": 37458,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por019)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tamra.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "989000",
+     "cityformsPortal": "por019",
+     "cityformsProcess": "ProcessResidenc",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por019.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1343,19 +1794,25 @@
    "aliases": [],
    "type": "city",
    "population": 36185,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://maale-adummim.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/20/services"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://madumim.complot.co.il"
    }
   },
   {
@@ -1369,9 +1826,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://sakhnin.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1383,15 +1844,24 @@
    "aliases": [],
    "type": "city",
    "population": 32475,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por195)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tirat-carmel.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "521000",
+     "cityformsPortal": "por195",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://por195.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1403,15 +1873,27 @@
    "aliases": [],
    "type": "city",
    "population": 31804,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
-    "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "channel": "portal",
+    "portalUrl": "https://por206.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=80FC0050568A4D0111AA83A7F44380C2&Process=MainTabo206",
+    "platform": "CityForms (por206)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yehud-monosson.muni.il",
+     "tabuPage": "https://yehud-monosson.muni.il/forms/אישור-לרשם-המקרקעין-טאבו/",
+     "fax": "03-5391247",
+     "payment": "City4U+PayKal",
+     "city4uId": "594000",
+     "cityformsPortal": "por206",
+     "cityformsProcess": "MainTabo206",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por206.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=80FC0050568A4D0111AA83A7F44380C2&Process=MainTabo206",
+    "infoUrl": "https://yehud-monosson.muni.il/forms/אישור-לרשם-המקרקעין-טאבו/"
    },
    "committee": {
     "channel": "unknown",
@@ -1423,15 +1905,24 @@
    "aliases": [],
    "type": "city",
    "population": 31530,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por809)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://baqa.co.il",
+     "payment": "City4U",
+     "city4uId": "960000",
+     "cityformsPortal": "por809",
+     "cityformsProcess": "ProcessRes",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por809.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1443,15 +1934,23 @@
    "aliases": [],
    "type": "city",
    "population": 30409,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://givat-shmuel.muni.il",
+     "tabuPage": "https://givat-shmuel.muni.il/אישורים-לטאבו",
+     "emailCandidates": "gvia@givat-shmuel.muni.il",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://forms.milgam.co.il/givat-shmuel/forms/312",
+    "infoUrl": "https://givat-shmuel.muni.il/אישורים-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -1463,15 +1962,22 @@
    "aliases": [],
    "type": "city",
    "population": 30246,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: הקישור שנמצא אינו טופס טאבו. forms.milgam.co.il/arad/forms/130 הוא טופס שינוי מחזיקים",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://arad.muni.il",
+     "tabuPage": "https://arad.muni.il/אישור-לטאבו",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": null,
+    "infoUrl": "https://arad.muni.il/אישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -1483,19 +1989,28 @@
    "aliases": [],
    "type": "city",
    "population": 29818,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kfar-yona.muni.il",
+     "tabuPage": "https://kfar-yona.muni.il/אישור-לטאבו-על-היעדר-חובות",
+     "fax": "09-7625296",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://mast.co.il/175/forms",
+    "infoUrl": "https://kfar-yona.muni.il/אישור-לטאבו-על-היעדר-חובות"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://kfar-yona.complot.co.il"
    }
   },
   {
@@ -1507,15 +2022,22 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://k-m.org.il",
+     "tabuPage": "https://k-m.org.il/העברה-בטאבו",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://k-m.org.il/העברה-בטאבו"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://km.complot.co.il"
    }
   },
   {
@@ -1523,19 +2045,31 @@
    "aliases": [],
    "type": "city",
    "population": 28911,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por185)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://migdal-haemeq.muni.il",
+     "emailCandidates": "gvia@migdal-haemeq.muni.il",
+     "fax": "04-6507718",
+     "payment": "City4U+PayKal",
+     "city4uId": "508740",
+     "cityformsPortal": "por185",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por185.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://migdal-haemeq.complot.co.il"
    }
   },
   {
@@ -1549,9 +2083,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kfar-qasem.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1563,19 +2101,29 @@
    "aliases": [],
    "type": "city",
    "population": 28083,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por009)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tira.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "927200",
+     "cityformsPortal": "por009",
+     "cityformsProcess": "BusinessLicense",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por009.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://tira.complot.co.il"
    }
   },
   {
@@ -1583,15 +2131,21 @@
    "aliases": [],
    "type": "city",
    "population": 27578,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://arraba.muni.il",
+     "payment": "City4U",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://toshav.metropolinet.co.il/app/?municode=24"
    },
    "committee": {
     "channel": "unknown",
@@ -1603,15 +2157,26 @@
    "aliases": [],
    "type": "city",
    "population": 26695,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por188)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://orakiva.muni.il",
+     "tabuPage": "https://orakiva.muni.il/gd_forms/בקשה-לאישור-טאבו/",
+     "payment": "City4U",
+     "city4uId": "510200",
+     "cityformsPortal": "por188",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por188.cityforms.co.il/",
+    "infoUrl": "https://orakiva.muni.il/gd_forms/בקשה-לאישור-טאבו/"
    },
    "committee": {
     "channel": "unknown",
@@ -1623,15 +2188,24 @@
    "aliases": [],
    "type": "city",
    "population": 25850,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por277)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://givat-zeev.muni.il",
+     "payment": "City4U",
+     "city4uId": "807300",
+     "cityformsPortal": "por277",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por277.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1649,9 +2223,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://qalanmun.com",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1663,16 +2241,26 @@
    "aliases": [],
    "type": "city",
    "population": 25534,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "לא זוהה",
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "נסרק, לא זוהה ספק",
+    "platform": "CityForms (por179)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "ganeytikva.org.il/אישור-היעדר-חובות-אישור-לטאבו/"
+    "portalHint": "https://por179.cityforms.co.il/",
+    "scan": {
+     "site": "https://ganeytikva.org.il",
+     "tabuPage": "https://ganeytikva.org.il/אישור-היעדר-חובות-אישור-לטאבו",
+     "payment": "City4U",
+     "city4uId": "502200",
+     "cityformsPortal": "por179",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "infoUrl": "https://ganeytikva.org.il/אישור-היעדר-חובות-אישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -1684,16 +2272,21 @@
    "aliases": [],
    "type": "city",
    "population": 24858,
-   "wave": 2,
+   "wave": 3,
    "municipality": {
     "channel": "portal",
     "portalUrl": null,
-    "platform": "מילגם",
-    "adapter": "מתאם מילגם",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "forms.milgam.co.il/yoqneam/forms/154/"
+    "portalHint": "https://tiktak.metropolinet.co.il/#!home/198",
+    "scan": {
+     "site": "https://yoqneam.org.il",
+     "payment": "City4U",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1705,15 +2298,24 @@
    "aliases": [],
    "type": "city",
    "population": 23820,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por291)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://al-maghar.co.il",
+     "payment": "City4U",
+     "city4uId": "904810",
+     "cityformsPortal": "por291",
+     "cityformsProcess": "ProcessResidenceConfirmation",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por291.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1731,9 +2333,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://k-8.co.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1745,19 +2351,25 @@
    "aliases": [],
    "type": "city",
    "population": 23121,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: הקישור שנמצא אינו טופס טאבו. הקישור שנמצא הוא טופס עזיבת נכס",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://maltar.org.il",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": null
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://servnet.complot.co.il"
    }
   },
   {
@@ -1771,9 +2383,12 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1785,19 +2400,31 @@
    "aliases": [],
    "type": "city",
    "population": 22383,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por268)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ariel.muni.il",
+     "tabuPage": "https://ariel.muni.il/זכויות-והטבות",
+     "payment": "City4U+PayKal",
+     "city4uId": "835700",
+     "cityformsPortal": "por268",
+     "cityformsProcess": "ProcessHok268",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://por268.cityforms.co.il/",
+    "infoUrl": "https://ariel.muni.il/זכויות-והטבות"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://ariel.complot.co.il"
    }
   },
   {
@@ -1805,15 +2432,24 @@
    "aliases": [],
    "type": "city",
    "population": 21425,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por338)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kafar-qara.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "906540",
+     "cityformsPortal": "por338",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por338.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1825,19 +2461,25 @@
    "aliases": [],
    "type": "city",
    "population": 20430,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bet-shean.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/bet-shean/forms/244"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://beit-shean.complot.co.il"
    }
   },
   {
@@ -1851,9 +2493,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://pardes-hanna-karkur.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -1865,15 +2511,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 31650,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://gedera.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/gedera"
    },
    "committee": {
     "channel": "unknown",
@@ -1885,15 +2536,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 27193,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://m-zion.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/1156/services"
    },
    "committee": {
     "channel": "unknown",
@@ -1905,15 +2561,22 @@
    "aliases": [],
    "type": "local_council",
    "population": 26003,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ganyavne.muni.il",
+     "tabuPage": "https://ganyavne.muni.il/departments/arnona/arnona/tabo/",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://mast.co.il/79/form/92c33f38-e07e-4a67-9976-2966a495f175",
+    "infoUrl": "https://ganyavne.muni.il/departments/arnona/arnona/tabo/"
    },
    "committee": {
     "channel": "unknown",
@@ -1925,15 +2588,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 25764,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por312)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kfarcana.muni.il",
+     "payment": "City4U",
+     "city4uId": "905090",
+     "cityformsPortal": "por312",
+     "cityformsProcess": "ResidenceConfirmation312",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por312.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -1945,15 +2617,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 25576,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tel-sheva.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://toshav.metropolinet.co.il/app/?municode=15"
    },
    "committee": {
     "channel": "unknown",
@@ -1965,15 +2642,21 @@
    "aliases": [],
    "type": "local_council",
    "population": 24509,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://zy1882.co.il",
+     "emailCandidates": "gvia@zy1882.co.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/106/moked-zichron"
    },
    "committee": {
     "channel": "unknown",
@@ -1991,9 +2674,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://huranet.org",
+     "payment": "City4U",
+     "city4uId": "913030",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2009,11 +2698,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shoham.muni.il",
+     "tabuPage": "https://shoham.muni.il/בקשה-לאישור-טאבו-העדר-חובות",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://shoham.muni.il/בקשה-לאישור-טאבו-העדר-חובות"
    },
    "committee": {
     "channel": "unknown",
@@ -2031,9 +2726,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kafar-manda.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2056,7 +2755,11 @@
     "platform": "MAST, טופס אישור לטאבו",
     "verified": false,
     "source": "https://www.mast.co.il/63/forms",
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kadima-zoran.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    }
    },
    "committee": {
     "name": "הוועדה המרחבית לתכנון ולבנייה שרונים",
@@ -2082,9 +2785,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kuseife.muni.il",
+     "payment": "City4U",
+     "city4uId": "910590",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2096,15 +2805,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 21935,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por349)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://arara-banegev.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "911920",
+     "cityformsPortal": "por349",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por349.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -2116,15 +2834,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 21031,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://arara-ara.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://arara.metropolinet.co.il/he-il/תיק-תושב"
    },
    "committee": {
     "channel": "unknown",
@@ -2142,9 +2865,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://reine.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2162,9 +2889,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://judeidemaker.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2176,15 +2907,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 20010,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://laqye.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://toshav.metropolinet.co.il/app/?municode=25"
    },
    "committee": {
     "channel": "unknown",
@@ -2196,15 +2932,26 @@
    "aliases": [],
    "type": "local_council",
    "population": 19474,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por170)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ktv.org.il",
+     "tabuPage": "https://ktv.org.il/בקשה-לאישור-לטאבו",
+     "payment": "City4U+PayKal",
+     "city4uId": "423000",
+     "cityformsPortal": "por170",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por170.cityforms.co.il/",
+    "infoUrl": "https://ktv.org.il/בקשה-לאישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -2222,9 +2969,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yaffa.org.il",
+     "payment": "City4U",
+     "city4uId": "904990",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2240,11 +2993,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mdec.co.il",
+     "tabuPage": "https://mdec.co.il/זכויות-הטבות-ותגמולים",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://mdec.co.il/זכויות-הטבות-ותגמולים"
    },
    "committee": {
     "channel": "unknown",
@@ -2256,15 +3015,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 17173,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por350)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://segev-shalom.muni.il",
+     "payment": "City4U",
+     "city4uId": "912860",
+     "cityformsPortal": "por350",
+     "cityformsProcess": "Assumption",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por350.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -2276,15 +3044,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 16960,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yirka.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://tiktak.metropolinet.co.il/#!home/215"
    },
    "committee": {
     "channel": "unknown",
@@ -2296,15 +3069,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 16319,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mazkeret-batya.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mazkeretbatya.metropolinet.co.il"
    },
    "committee": {
     "channel": "unknown",
@@ -2316,15 +3094,25 @@
    "aliases": [],
    "type": "local_council",
    "population": 15939,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por225)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bin-ada.co.il",
+     "tabuPage": "https://bin-ada.co.il/online-services/?category=20",
+     "payment": "City4U",
+     "cityformsPortal": "por225",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por225.cityforms.co.il/",
+    "infoUrl": "https://bin-ada.co.il/online-services/?category=20"
    },
    "committee": {
     "channel": "unknown",
@@ -2342,9 +3130,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://jisrazarqa.com",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2362,9 +3154,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://maaleiron.muni.il",
+     "payment": "City4U",
+     "city4uId": "927150",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2380,11 +3178,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://rekhasim.muni.il",
+     "tabuPage": "https://rekhasim.muni.il/טופס-בקשה-לקבלת-אישור-בטאבו",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://rekhasim.muni.il/טופס-בקשה-לקבלת-אישור-בטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -2402,9 +3206,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://majd.co.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2416,15 +3224,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 15453,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "בינה",
+    "adapter": "מתאם בינה",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://even-yehuda.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms-evenyehuda.binaa.co.il/toshav-center"
    },
    "committee": {
     "channel": "unknown",
@@ -2442,9 +3255,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://iksal.muni.il",
+     "payment": "City4U",
+     "city4uId": "904780",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2462,9 +3281,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tel-mond.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2482,9 +3305,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://turan.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2496,15 +3323,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 14678,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por288)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://abu-sinan.muni.il",
+     "payment": "City4U",
+     "city4uId": "904730",
+     "cityformsPortal": "por288",
+     "cityformsProcess": "ProcessResidenceConfirmation",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por288.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -2516,15 +3352,27 @@
    "aliases": [],
    "type": "local_council",
    "population": 14215,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por324)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ein-mahel.muni.il",
+     "tabuPage": "https://ein-mahel.muni.il/Departments/Lists/List/CustomDispForm.aspx?ID=7",
+     "fax": "04-6086039",
+     "payment": "City4U",
+     "city4uId": "905320",
+     "cityformsPortal": "por324",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por324.cityforms.co.il/",
+    "infoUrl": "https://ein-mahel.muni.il/Departments/Lists/List/CustomDispForm.aspx?ID=7"
    },
    "committee": {
     "channel": "unknown",
@@ -2536,15 +3384,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 14177,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por319)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://nahef.muni.il",
+     "payment": "City4U",
+     "city4uId": "905220",
+     "cityformsPortal": "por319",
+     "cityformsProcess": "ProcessResidenc",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por319.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -2556,15 +3413,26 @@
    "aliases": [],
    "type": "local_council",
    "population": 13695,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por321)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ibllin.muni.il",
+     "tabuPage": "https://ibllin.muni.il/he/טופס-אישור-העדר-חובות-טאבו/",
+     "payment": "City4U",
+     "city4uId": "905290",
+     "cityformsPortal": "por321",
+     "cityformsProcess": "ResidenceConfir",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por321.cityforms.co.il/",
+    "infoUrl": "https://ibllin.muni.il/he/טופס-אישור-העדר-חובות-טאבו/"
    },
    "committee": {
     "channel": "unknown",
@@ -2582,9 +3450,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://fureidis.muni.il",
+     "payment": "City4U",
+     "city4uId": "905370",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2596,19 +3470,29 @@
    "aliases": [],
    "type": "local_council",
    "population": 13431,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por615)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://isifya.muni.il",
+     "payment": "City4U",
+     "city4uId": "905340",
+     "cityformsPortal": "por615",
+     "cityformsProcess": "ProcessResidenceConfirmation",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por615.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://rechescarmel.complot.co.il"
    }
   },
   {
@@ -2622,9 +3506,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://jatt.muni.il",
+     "payment": "City4U",
+     "city4uId": "906280",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2636,15 +3526,25 @@
    "aliases": [],
    "type": "local_council",
    "population": 13000,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por168)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://azor.muni.il",
+     "fax": "03-5590933",
+     "payment": "City4U",
+     "city4uId": "405650",
+     "cityformsPortal": "por168",
+     "cityformsProcess": "ProcessResidenc",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por168.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -2656,15 +3556,22 @@
    "aliases": [],
    "type": "local_council",
    "population": 12730,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por299)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://deiralasad.muni.il",
+     "cityformsPortal": "por299",
+     "cityformsProcess": "ProcessResidenc",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por299.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -2682,9 +3589,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kabul.muni.il",
+     "payment": "City4U",
+     "city4uId": "905040",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2700,11 +3613,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://beit-jann.muni.il",
+     "tabuPage": "https://beit-jann.muni.il/שירותים-לתושב/אישור-לטאבו/",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://beit-jann.muni.il/שירותים-לתושב/אישור-לטאבו/"
    },
    "committee": {
     "channel": "unknown",
@@ -2716,15 +3635,26 @@
    "aliases": [],
    "type": "local_council",
    "population": 12163,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
-    "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "channel": "portal",
+    "portalUrl": "https://por184.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=812D005056A14F7F11AAC4D152499303&Process=ProcessTabo184",
+    "platform": "CityForms (por184)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yeroham.muni.il",
+     "tabuPage": "https://yeroham.muni.il/הטבות",
+     "payment": "City4U",
+     "city4uId": "508310",
+     "cityformsPortal": "por184",
+     "cityformsProcess": "ProcessTabo184",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://por184.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=812D005056A14F7F11AAC4D152499303&Process=ProcessTabo184",
+    "infoUrl": "https://yeroham.muni.il/הטבות"
    },
    "committee": {
     "channel": "unknown",
@@ -2742,9 +3672,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://efrat.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2762,9 +3696,14 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://basma.muni.il",
+     "payment": "City4U",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2776,15 +3715,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 11706,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por236)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://metar.muni.il",
+     "payment": "City4U",
+     "city4uId": "712680",
+     "cityformsPortal": "por236",
+     "cityformsProcess": "ProcessOne",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por236.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -2802,9 +3750,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://majdal.muni.gov.il",
+     "payment": "City4U",
+     "city4uId": "942010",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2822,9 +3776,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kiryat-ekron.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2842,9 +3800,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bir-elmaksur.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2862,9 +3824,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://jaljulye.muni.il",
+     "payment": "City4U",
+     "city4uId": "906270",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2876,15 +3844,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 11099,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hatzorg.co.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://toshav.metropolinet.co.il/app/?municode=6"
    },
    "committee": {
     "channel": "unknown",
@@ -2902,9 +3875,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://daburiyya.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2922,9 +3899,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://deir-hanna.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2942,9 +3923,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bueine-nujeidat.muni.il",
+     "payment": "City4U",
+     "city4uId": "904820",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -2956,19 +3943,25 @@
    "aliases": [],
    "type": "local_council",
    "population": 10741,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://karneishomron.co.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/karneishomron/forms/108"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://karneishomron.complot.co.il"
    }
   },
   {
@@ -2976,15 +3969,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 10508,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por310)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kafr-yasif.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "905070",
+     "cityformsPortal": "por310",
+     "cityformsProcess": "ProcessResidenceConfirmation",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por310.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -3002,9 +4004,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tzur-hadassa.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3022,9 +4028,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://oranit.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3036,15 +4046,22 @@
    "aliases": [],
    "type": "local_council",
    "population": 9721,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por309)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kisra-sumei.muni.il",
+     "cityformsPortal": "por309",
+     "cityformsProcess": "ResidenceConfir",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por309.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -3062,9 +4079,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://zarzir.muni.il",
+     "payment": "City4U",
+     "city4uId": "909750",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3082,9 +4105,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ilut.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3102,9 +4129,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kokhav-yair.muni.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3122,9 +4153,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://abugosh.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3142,9 +4177,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mashhad.muni.il",
+     "payment": "City4U",
+     "city4uId": "905200",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3162,9 +4203,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shaar-s.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3176,15 +4221,22 @@
    "aliases": [],
    "type": "local_council",
    "population": 8780,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por293)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bine.muni.il",
+     "cityformsPortal": "por293",
+     "cityformsProcess": "ProcessResidenc",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por293.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -3196,15 +4248,22 @@
    "aliases": [],
    "type": "local_council",
    "population": 8396,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://rame.muni.il",
+     "payment": "City4U",
+     "city4uId": "904840",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://toshav.metropolinet.co.il/app/?municode=28"
    },
    "committee": {
     "channel": "unknown",
@@ -3222,9 +4281,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://basmat-tabun.muni.il",
+     "payment": "City4U",
+     "city4uId": "909440",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3242,13 +4307,20 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://zemer.muni.il",
+     "payment": "City4U",
+     "city4uId": "906470",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://mz-hasharon.complot.co.il"
    }
   },
   {
@@ -3256,15 +4328,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 8154,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://katsrin.com",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/katsrin"
    },
    "committee": {
     "channel": "unknown",
@@ -3276,19 +4353,29 @@
    "aliases": [],
    "type": "local_council",
    "population": 8040,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por231)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://omer.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "706660",
+     "cityformsPortal": "por231",
+     "cityformsProcess": "ProcessOne",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por231.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://omer.complot.co.il"
    }
   },
   {
@@ -3296,15 +4383,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 8022,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://lehavim.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://lehavim.metropolinet.co.il/he-il/תיק-תושב"
    },
    "committee": {
     "channel": "unknown",
@@ -3322,9 +4414,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ramat-yishay.co.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3336,15 +4432,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 7981,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://alfe-menashe.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://tiktak.metropolinet.co.il/#!welcome"
    },
    "committee": {
     "channel": "unknown",
@@ -3356,15 +4457,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 7967,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por254)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://pardesia.muni.il",
+     "tabuPage": "https://pardesia.muni.il/אישור-העברת-זכויות",
+     "cityformsPortal": "por254",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://por254.cityforms.co.il/",
+    "infoUrl": "https://pardesia.muni.il/אישור-העברת-זכויות"
    },
    "committee": {
     "channel": "unknown",
@@ -3379,13 +4489,18 @@
    "wave": 2,
    "municipality": {
     "channel": "portal",
-    "portalUrl": null,
+    "portalUrl": "https://forms.milgam.co.il/yearim/forms/77",
     "platform": "מילגם",
     "adapter": "מתאם מילגם",
-    "sourceStatus": "זוהה בחיפוש, לא אומת",
+    "sourceStatus": "טופס טאבו נפתח ונבדק בעיניים בדפדפן (6.12.2026)",
     "verified": false,
     "checked": "2026-12-06",
-    "portalHint": "forms.milgam.co.il/yearim/forms/77"
+    "portalHint": "https://forms.milgam.co.il/yearim/forms/77",
+    "scan": {
+     "site": "https://kiryatyearim.muni.il",
+     "emailCandidates": "arnona@yearim.co.il",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3403,9 +4518,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shelomi.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3423,9 +4542,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shaab.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3437,15 +4560,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 7832,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kiryat-arba.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/9/services"
    },
    "committee": {
     "channel": "unknown",
@@ -3457,15 +4585,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 7721,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por181)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://beitdagan.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "504660",
+     "cityformsPortal": "por181",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por181.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -3483,9 +4620,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://tuba-zangariyye.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3497,19 +4638,29 @@
    "aliases": [],
    "type": "local_council",
    "population": 7047,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por011)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://buqata.muni.il",
+     "payment": "City4U",
+     "city4uId": "940010",
+     "cityformsPortal": "por011",
+     "cityformsProcess": "ProcessResidenc",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por011.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://maale-hermon.complot.co.il"
    }
   },
   {
@@ -3517,15 +4668,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 6947,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por305)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yanuh-jat.muni.il",
+     "payment": "City4U",
+     "city4uId": "905000",
+     "cityformsPortal": "por305",
+     "cityformsProcess": "ProcessResidenceConfirmation",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por305.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -3543,9 +4703,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://lch.org.il",
+     "payment": "City4U",
+     "city4uId": "904960",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3563,9 +4729,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://julis.co.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3583,9 +4753,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kaabiyye-tabbash-hajajre.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3601,11 +4775,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bet-el.muni.il",
+     "tabuPage": "https://bet-el.muni.il/בקשת-אישור-לטאבו",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://bet-el.muni.il/בקשת-אישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -3623,9 +4803,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shibli-umm-al-ghanam.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3641,11 +4825,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bney-ayish.muni.il",
+     "tabuPage": "https://bney-ayish.muni.il/אישור-לרשם-מקרקעין",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://bney-ayish.muni.il/אישור-לרשם-מקרקעין"
    },
    "committee": {
     "channel": "unknown",
@@ -3657,15 +4847,22 @@
    "aliases": [],
    "type": "local_council",
    "population": 6232,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://emanuel.muni.il",
+     "tabuPage": "https://emanuel.muni.il/שירותי-טאבו-מקוונים-לנכסים-ביהודה-ושומרון",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://mast.co.il/187/services",
+    "infoUrl": "https://emanuel.muni.il/שירותי-טאבו-מקוונים-לנכסים-ביהודה-ושומרון"
    },
    "committee": {
     "channel": "unknown",
@@ -3683,9 +4880,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://peqiin.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3697,15 +4898,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 5941,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mitzpe-ramon.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/118/services"
    },
    "committee": {
     "channel": "unknown",
@@ -3723,9 +4929,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://eilaboun.muni.il",
+     "payment": "City4U",
+     "city4uId": "905300",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3743,9 +4955,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://beit-arye.co.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3757,15 +4973,24 @@
    "aliases": [],
    "type": "local_council",
    "population": 5533,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por258)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kfarvradim.com",
+     "payment": "City4U+PayKal",
+     "city4uId": "812630",
+     "cityformsPortal": "por258",
+     "cityformsProcess": "ResidenceC",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por258.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -3777,15 +5002,25 @@
    "aliases": [],
    "type": "local_council",
    "population": 4857,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por247)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yavneel.muni.il",
+     "emailCandidates": "arnona@yavneel.muni.il",
+     "payment": "City4U",
+     "city4uId": "800460",
+     "cityformsPortal": "por247",
+     "cityformsProcess": "ProcessResidenceConfirmation",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por247.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -3803,9 +5038,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kedumim.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3823,9 +5062,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://elkana.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3843,9 +5086,12 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3863,9 +5109,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://sajur.muni.il",
+     "payment": "City4U",
+     "city4uId": "905250",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3883,9 +5135,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kefar-tavor.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3903,9 +5159,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://har-adar.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3923,9 +5183,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://masadalc.com",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3943,9 +5207,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kaokab-abu-alhija.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -3957,15 +5225,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 4052,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kafar-bara.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://tiktak.metropolinet.co.il/#!welcome/156"
    },
    "committee": {
     "channel": "unknown",
@@ -3983,9 +5256,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mazraa.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4003,9 +5280,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://elyakhin.muni.il",
+     "payment": "City4U+PayKal",
+     "city4uId": "600410",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4017,15 +5300,22 @@
    "aliases": [],
    "type": "local_council",
    "population": 3598,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: דף טאבו וספק טפסים באתר",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kfarkama.co.il",
+     "tabuPage": "https://kfarkama.co.il/טופס-רישום-בטאבו/",
+     "result": "נסרק: דף טאבו וספק טפסים באתר"
+    },
+    "portalHint": "https://forms.milgam.co.il/106/tkk",
+    "infoUrl": "https://kfarkama.co.il/טופס-רישום-בטאבו/"
    },
    "committee": {
     "channel": "unknown",
@@ -4043,9 +5333,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://fassuta.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4057,15 +5351,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 3311,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://rosh-pinna.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/rosh-pinna"
    },
    "committee": {
     "channel": "unknown",
@@ -4077,15 +5376,20 @@
    "aliases": [],
    "type": "local_council",
    "population": 3290,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mielya.muni.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://miilya.metropolinet.co.il/he-il/תיק-תושב"
    },
    "committee": {
     "channel": "unknown",
@@ -4103,9 +5407,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://jish.org.il",
+     "payment": "City4U",
+     "city4uId": "904870",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4123,13 +5433,18 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ghajarlc.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://maale-hermon.complot.co.il"
    }
   },
   {
@@ -4137,19 +5452,29 @@
    "aliases": [],
    "type": "local_council",
    "population": 2503,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por015)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://einknia.com",
+     "payment": "City4U",
+     "city4uId": "945020",
+     "cityformsPortal": "por015",
+     "cityformsProcess": "ProcessResidenceConfirmation",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por015.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://mhermon.complot.co.il"
    }
   },
   {
@@ -4163,9 +5488,12 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4183,9 +5511,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://metulla.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4203,9 +5535,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yesud-hamaala.muni.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4221,11 +5557,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://kfar-shemaryahu.muni.il",
+     "tabuPage": "https://kfar-shemaryahu.muni.il/אישורים-לרשם-המקרקעין-טאבו-והיטלים",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://kfar-shemaryahu.muni.il/אישורים-לרשם-המקרקעין-טאבו-והיטלים"
    },
    "committee": {
     "channel": "unknown",
@@ -4243,9 +5585,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://maaleefraim.co.il",
+     "payment": "City4U",
+     "city4uId": "836080",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4261,11 +5609,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://binyamin.org.il",
+     "tabuPage": "https://binyamin.org.il/online-services/?category=12&subject=196",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://binyamin.org.il/online-services/?category=12&subject=196"
    },
    "committee": {
     "channel": "unknown",
@@ -4281,11 +5635,18 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://m-yehuda.org.il",
+     "tabuPage": "https://m-yehuda.org.il/אישור-לטאבו-בהרצה",
+     "fax": "02-9958617",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://m-yehuda.org.il/אישור-לטאבו-בהרצה"
    },
    "committee": {
     "channel": "unknown",
@@ -4303,9 +5664,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shomron.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4317,15 +5682,22 @@
    "aliases": [],
    "type": "regional_council",
    "population": 43085,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hefer.org.il",
+     "tabuPage": "https://hefer.org.il/אישור-לטאבו",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://mast.co.il/6/forms",
+    "infoUrl": "https://hefer.org.il/אישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -4337,15 +5709,20 @@
    "aliases": [],
    "type": "regional_council",
    "population": 41714,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://emekyizrael.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/4/form/4330965a-0288-43b0-bc2e-c897f94a6be9"
    },
    "committee": {
     "channel": "unknown",
@@ -4357,15 +5734,20 @@
    "aliases": [],
    "type": "regional_council",
    "population": 36499,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hof-hacarmel.co.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/1155/form/d7869da8-fd99-4799-95dc-9c6830981a68"
    },
    "committee": {
     "channel": "unknown",
@@ -4377,19 +5759,28 @@
    "aliases": [],
    "type": "regional_council",
    "population": 35383,
-   "wave": 4,
+   "wave": 1,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por077)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hagilboa.org.il",
+     "payment": "City4U",
+     "cityformsPortal": "por077",
+     "cityformsProcess": "ProcessOneClick",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://por077.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://hagilboa.complot.co.il"
    }
   },
   {
@@ -4397,15 +5788,22 @@
    "aliases": [],
    "type": "regional_council",
    "population": 34872,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://dsharon.org.il",
+     "tabuPage": "https://dsharon.org.il/0-1568526632-אישור-לרשם-המקרקעין-טאבו",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://mast.co.il/76/forms",
+    "infoUrl": "https://dsharon.org.il/0-1568526632-אישור-לרשם-המקרקעין-טאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -4423,9 +5821,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://matte-asher-region.muni.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4443,9 +5845,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://misgav.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4457,19 +5863,25 @@
    "aliases": [],
    "type": "regional_council",
    "population": 29465,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://baitisraeli.co.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/44/services"
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://gushetzion.complot.co.il"
    }
   },
   {
@@ -4477,15 +5889,22 @@
    "aliases": [],
    "type": "regional_council",
    "population": 29426,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: הקישור שנמצא אינו טופס טאבו. forms.milgam.co.il/gezer/forms/51 הוא טופס הוראת קבע",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://gezer-region.muni.il",
+     "tabuPage": "https://gezer-region.muni.il/אישור-זכויות",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": null,
+    "infoUrl": "https://gezer-region.muni.il/אישור-זכויות"
    },
    "committee": {
     "channel": "unknown",
@@ -4501,11 +5920,18 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://beer-tuvia.org.il",
+     "tabuPage": "https://beer-tuvia.org.il/בקשה-לרישום-בטאבו-קבלת-משכנתא",
+     "fax": "08-8509839",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://beer-tuvia.org.il/בקשה-לרישום-בטאבו-קבלת-משכנתא"
    },
    "committee": {
     "channel": "unknown",
@@ -4517,15 +5943,20 @@
    "aliases": [],
    "type": "regional_council",
    "population": 24035,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://lev-hasharon.com",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/11995/services"
    },
    "committee": {
     "channel": "unknown",
@@ -4541,11 +5972,18 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://modiin-region.muni.il",
+     "tabuPage": "https://modiin-region.muni.il/מיצוי-זכויות-והטבות",
+     "payment": "PayKal",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://modiin-region.muni.il/מיצוי-זכויות-והטבות"
    },
    "committee": {
     "channel": "unknown",
@@ -4557,15 +5995,22 @@
    "aliases": [],
    "type": "regional_council",
    "population": 22791,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: קישור לטופס בהקשר טאבו",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://menashe.co.il",
+     "tabuPage": "https://menashe.co.il/הנחיות-לרוכש-דירה",
+     "result": "נסרק: קישור לטופס בהקשר טאבו"
+    },
+    "portalHint": "https://mast.co.il/47/form/CE3AFC52-3104-4E9B-9B79-7C4B1208EAF1",
+    "infoUrl": "https://menashe.co.il/הנחיות-לרוכש-דירה"
    },
    "committee": {
     "channel": "unknown",
@@ -4583,9 +6028,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://golan.org.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4603,9 +6052,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://alqasoum.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4617,15 +6070,20 @@
    "aliases": [],
    "type": "regional_council",
    "population": 21086,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hof-ashkelon.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/153/forms"
    },
    "committee": {
     "channel": "unknown",
@@ -4643,9 +6101,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://galil-elion.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4661,11 +6123,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://eshkol.info",
+     "tabuPage": "https://eshkol.info/הטבות-ומענקים",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://eshkol.info/הטבות-ומענקים"
    },
    "committee": {
     "channel": "unknown",
@@ -4677,15 +6145,23 @@
    "aliases": [],
    "type": "regional_council",
    "population": 17373,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por072)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mrg.org.il",
+     "payment": "City4U+PayKal",
+     "cityformsPortal": "por072",
+     "cityformsProcess": "ProcessResidenc",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por072.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -4703,9 +6179,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://maianot.co.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4723,13 +6203,18 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://j-v.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://emekhayarden.complot.co.il"
    }
   },
   {
@@ -4737,15 +6222,23 @@
    "aliases": [],
    "type": "regional_council",
    "population": 16257,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por106)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://lachish.org.il",
+     "payment": "City4U+PayKal",
+     "cityformsPortal": "por106",
+     "cityformsProcess": "ProcessRes",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por106.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -4757,15 +6250,20 @@
    "aliases": [],
    "type": "regional_council",
    "population": 16077,
-   "wave": 4,
+   "wave": 3,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מטרופולינט",
+    "adapter": "מתאם מטרופולינט",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://merchavim.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://tiktak.metropolinet.co.il/#!home/134"
    },
    "committee": {
     "channel": "unknown",
@@ -4783,9 +6281,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://shaffir.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4803,9 +6305,14 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://nevemidbar.org.il",
+     "payment": "City4U",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4821,11 +6328,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hof-hasharon.co.il",
+     "tabuPage": "https://hof-hasharon.co.il/אישור-לטאבו",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://hof-hasharon.co.il/אישור-לטאבו"
    },
    "committee": {
     "channel": "unknown",
@@ -4843,13 +6356,18 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://glt.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://glt.complot.co.il"
    }
   },
   {
@@ -4861,11 +6379,17 @@
    "municipality": {
     "channel": "unknown",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
+    "adapter": "מתאם מייל (לאתר כתובת)",
+    "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://zvulun.org.il",
+     "tabuPage": "https://zvulun.org.il/הטבות-למשרתי-המילואים",
+     "result": "נסרק: דף טאבו, ללא טופס מקוון"
+    },
+    "infoUrl": "https://zvulun.org.il/הטבות-למשרתי-המילואים"
    },
    "committee": {
     "channel": "unknown",
@@ -4883,9 +6407,14 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://sdotnegev.org.il",
+     "payment": "City4U+PayKal",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4903,9 +6432,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://megiddo.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4917,15 +6450,23 @@
    "aliases": [],
    "type": "regional_council",
    "population": 12526,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "CityForms (por113)",
+    "adapter": "מתאם CityForms",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://myosef.org.il",
+     "payment": "City4U",
+     "cityformsPortal": "por113",
+     "cityformsProcess": "ProcessRes",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://por113.cityforms.co.il/"
    },
    "committee": {
     "channel": "unknown",
@@ -4943,9 +6484,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hrhevron.co.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -4957,15 +6502,21 @@
    "aliases": [],
    "type": "regional_council",
    "population": 12055,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bns.org.il",
+     "emailCandidates": "gviya6@bns.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/114/form/35666d86-7c73-491a-9e63-3ce6713ec363"
    },
    "committee": {
     "channel": "unknown",
@@ -4983,9 +6534,14 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ma-soreq.org.il",
+     "fax": "08-8597148",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5003,9 +6559,14 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://rng.org.il",
+     "emailCandidates": "gvia@rng.org.il gvia2@rng.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5017,15 +6578,20 @@
    "aliases": [],
    "type": "regional_council",
    "population": 9734,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "MAST",
+    "adapter": "מתאם MAST",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://sng.org.il",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://mast.co.il/86/form/1019a6ef-0101-47d0-9ade-dad32eabe93e"
    },
    "committee": {
     "channel": "unknown",
@@ -5043,9 +6609,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://yoav.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5063,9 +6633,15 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://el-batouf-region.muni.il",
+     "payment": "City4U",
+     "city4uId": "925650",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5083,9 +6659,14 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://mvhr.org.il",
+     "emailCandidates": "gviya@mvhr.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5103,9 +6684,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "אתר הרשות לא נגיש או לא אותר בסריקה",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://bostanalmarj.co.il",
+     "result": "אתר הרשות לא נגיש או לא אותר בסריקה"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5123,9 +6708,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://brener.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5143,9 +6732,14 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://jordanvalley.org.il",
+     "emailCandidates": "gvia@jordanvalley.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5163,9 +6757,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://arava.co.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5183,9 +6781,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://hevel-yavne.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5203,9 +6805,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ganrave.com",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5223,13 +6829,18 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://eilot.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
-    "verified": false
+    "verified": false,
+    "platformHint": "Complot: https://eilot.complot.co.il"
    }
   },
   {
@@ -5243,9 +6854,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://gderot.muni.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5263,9 +6878,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://dead-sea.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",
@@ -5277,15 +6896,22 @@
    "aliases": [],
    "type": "regional_council",
    "population": 2119,
-   "wave": 4,
+   "wave": 2,
    "municipality": {
-    "channel": "unknown",
+    "channel": "portal",
     "portalUrl": null,
-    "platform": null,
-    "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "platform": "מילגם",
+    "adapter": "מתאם מילגם",
+    "sourceStatus": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://ma-tamar.org.il",
+     "emailCandidates": "gvia@ma-tamar.co.il",
+     "payment": "City4U",
+     "result": "נסרק: ספק טפסים באתר, טופס הטאבו לא אומת"
+    },
+    "portalHint": "https://forms.milgam.co.il/ma-tamar"
    },
    "committee": {
     "channel": "unknown",
@@ -5303,9 +6929,13 @@
     "portalUrl": null,
     "platform": null,
     "adapter": "לבדיקה ידנית",
-    "sourceStatus": "טרם נסרק",
+    "sourceStatus": "נסרק: אתר דינמי, לבדיקה ידנית",
     "verified": false,
-    "checked": "2026-12-06"
+    "checked": "2026-12-06",
+    "scan": {
+     "site": "https://alona.org.il",
+     "result": "נסרק: אתר דינמי, לבדיקה ידנית"
+    }
    },
    "committee": {
     "channel": "unknown",

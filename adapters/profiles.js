@@ -105,6 +105,9 @@ const profiles = {
       return [
         { kind: 'radio', label: /מספר משלם ומספר נכס/ },
         { kind: 'radio', group: /מוגשת ע"י המשלם/, label: /^לא$/ },
+        { kind: 'radio', group: /משרד עורכי דין|עורך דין/, label: /^כן$/ },
+        { kind: 'select', label: /מיהו מגיש הבקשה|מגיש הבקשה/, option: /עורך דין|עו"ד/ },
+        { kind: 'radio', group: /מיהו מגיש הבקשה|מגיש הבקשה/, label: /עורך דין|עו"ד/ },
         { label: /מספר משלם/, value: c.q.payerNumber || c.q.arnonaAccount },
         { label: /מספר נכס/, value: c.q.propertyNumber },
         { label: /שם פרטי.*(פונה|מגיש)|^שם פרטי$/, value: c.office.first },
