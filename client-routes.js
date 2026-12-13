@@ -153,6 +153,20 @@ router.get('/order/:id/documents', (req, res) => {
       });
     }
 
+    // Planning committee approval (betterment levy), available as soon as the office uploads it
+    {
+      const commFileName = `committee-approval-${order.id}.pdf`;
+      const commPath = path.join(__dirname, 'uploads', commFileName);
+      documents.push({
+        id: 'committee',
+        name: 'אישור ועדה',
+        type: 'PDF',
+        available: fs.existsSync(commPath),
+        downloadUrl: `/api/uploads/${commFileName}?t=${fileToken(commFileName)}`,
+        createdAt: order.updated_at
+      });
+    }
+
     res.json({
       success: true,
       data: {

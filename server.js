@@ -173,6 +173,10 @@ function adminOrderView(o) {
   if (fs.existsSync(path.join(__dirname, 'uploads', apprName))) {
     docs.push({ label: 'אישור עירייה (נשלח ללקוח)', url: link(apprName) });
   }
+  const commName = `committee-approval-${o.id}.pdf`;
+  if (fs.existsSync(path.join(__dirname, 'uploads', commName))) {
+    docs.push({ label: 'אישור ועדה (נשלח ללקוח)', url: link(commName) });
+  }
   const poaName = `poa-${o.id}.pdf`;
   if (fs.existsSync(path.join(__dirname, 'uploads', poaName))) {
     docs.unshift({ label: 'ייפוי כוח חתום', url: link(poaName) });
@@ -1755,11 +1759,13 @@ app.post('/api/admin/orders/:id/approval', (req, res, next) => {
       try { fs.unlinkSync(req.file.path); } catch (e) { /* ignore */ }
       return res.status(400).json({ success: false, error: 'יש להעלות קובץ PDF' });
     }
-    const target = path.join(__dirname, 'uploads', `approval-${order.id}.pdf`);
+    const isCommittee = String(req.query.kind || '') === 'committee';
+    const target = path.join(__dirname, 'uploads', isCommittee ? `committee-approval-${order.id}.pdf` : `approval-${order.id}.pdf`);
     fs.renameSync(req.file.path, target);
-    db.updateOrderStatus(order.id, 'completed');
-    db.logAudit(order.id, 'approval_uploaded', { originalName: req.file.originalname, size: req.file.size });
-    notifyOffice(`אישורטאבו: אישור הועלה להזמנה ${order.id}`, `האישור הועלה והלקוח יכול להוריד אותו מעמוד המעקב.`);
+    // The order is completed when the municipality approval is uploaded; the committee approval does not change the status
+    if (!isCommittee) db.updateOrderStatus(order.id, 'completed');
+    db.logAudit(order.id, isCommittee ? 'committee_approval_uploaded' : 'approval_uploaded', { originalName: req.file.originalname, size: req.file.size });
+    notifyOffice(`אישורטאבו: ${isCommittee ? 'אישור ועדה' : 'אישור עירייה'} הועלה להזמנה ${order.id}`, `האישור הועלה והלקוח יכול להוריד אותו מעמוד המעקב.`);
     res.json({ success: true, data: adminOrderView(db.getOrderById(order.id)) });
   } catch (err) {
     console.error('Error uploading approval:', err);

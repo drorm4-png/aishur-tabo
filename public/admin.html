@@ -1008,6 +1008,7 @@
                                 ${o.signedAt ? `<button class="btn btn-small btn-success" onclick="openModal('certify', '${esc(o.id)}')">✍️ ${o.attorneyCert && o.attorneyCert.certifiedAt ? 'אשר חתימה מחדש' : 'אישור חתימת עו"ד'}</button>` : ''}
                                 <button class="btn btn-small" onclick="openModal('updateStatus', '${esc(o.id)}')">🔄 עדכן סטטוס</button>
                                 <button class="btn btn-small" onclick="openModal('approval', '${esc(o.id)}')">📤 העלה אישור עירייה ללקוח</button>
+                                <button class="btn btn-small" onclick="openModal('committeeApproval', '${esc(o.id)}')">📤 העלה אישור ועדה ללקוח</button>
                                 <button class="btn btn-small" onclick="openModal('debt', '${esc(o.id)}')">🧾 דרישת תשלום מהרשות</button>
                             </div>
                             <div class="detail-label" style="margin-top:16px;">משלוח לרשות ולוועדה</div>
@@ -1191,6 +1192,11 @@
             body.innerHTML = `
                 <p style="color: var(--text-secondary); margin-bottom: 12px;">קובץ PDF בלבד. אחרי ההעלאה ההזמנה תסומן כהושלמה והלקוח יוכל להוריד את האישור מעמוד המעקב.</p>
                 <input type="file" id="approvalFile" accept="application/pdf,.pdf">`;
+        } else if (action === 'committeeApproval') {
+            title.textContent = 'העלאת אישור ועדה ללקוח';
+            body.innerHTML = `
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">קובץ PDF בלבד. הלקוח יוכל להוריד את אישור הוועדה מעמוד המעקב. סטטוס ההזמנה לא משתנה.</p>
+                <input type="file" id="approvalFile" accept="application/pdf,.pdf">`;
         }
         modal.classList.add('active');
     }
@@ -1252,6 +1258,13 @@
             fd.append('file', f);
             fetchAdmin(`/api/admin/orders/${id}/approval`, { method: 'POST', body: fd })
                 .then(r => r.json()).then(d => afterAction(d, 'האישור הועלה והלקוח יכול להוריד אותו')).catch(e => alert('שגיאה: ' + e.message));
+        } else if (currentAction === 'committeeApproval') {
+            const f = document.getElementById('approvalFile').files[0];
+            if (!f) { alert('יש לבחור קובץ PDF'); return; }
+            const fd = new FormData();
+            fd.append('file', f);
+            fetchAdmin(`/api/admin/orders/${id}/approval?kind=committee`, { method: 'POST', body: fd })
+                .then(r => r.json()).then(d => afterAction(d, 'אישור הוועדה הועלה והלקוח יכול להוריד אותו')).catch(e => alert('שגיאה: ' + e.message));
         }
     }
 

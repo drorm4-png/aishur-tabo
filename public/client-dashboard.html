@@ -717,6 +717,12 @@
                         <div class="document-status">PDF</div>
                         <button class="document-btn empty-btn" disabled>אינו זמין עדיין</button>
                     </div>
+                    <div class="document-card">
+                        <div class="document-icon">🏛</div>
+                        <div class="document-name">אישור ועדה</div>
+                        <div class="document-status">PDF</div>
+                        <button class="document-btn empty-btn" disabled>אינו זמין עדיין</button>
+                    </div>
                 </div>
             </div>
 
@@ -933,6 +939,7 @@
                 grid.innerHTML = '';
                 grid.appendChild(card('📋', 'ייפוי כוח חתום', byId.poa));
                 grid.appendChild(card('✅', 'אישור עירייה', byId.approval));
+                grid.appendChild(card('🏛', 'אישור ועדה', byId.committee));
             })
             .catch(err => console.error('Error loading documents:', err));
     }
