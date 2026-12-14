@@ -33,6 +33,19 @@ function cleanQuestionnaire(q) {
   }
   return out;
 }
+// Additional owners who sell together with the main seller. Each must sign the POA
+// (remote signing link is phase 2, see product spec). Stored inside the questionnaire JSON.
+function cleanCoOwners(list) {
+  if (!Array.isArray(list)) return [];
+  const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  return list.slice(0, 6).map(o => ({
+    name: s(o && o.name, 120),
+    id: s(o && o.id, 12).replace(/\D/g, ''),
+    phone: s(o && o.phone, 20).replace(/\D/g, ''),
+    email: s(o && o.email, 200),
+    signed: false
+  })).filter(o => o.name && (o.phone || o.email));
+}
 const { router: smsRouter } = require('./sms-webhook');
 const { processPayment, createPaymentPage, handleWebhook: handlePaymentWebhook, processRefund, calculateTotal } = require('./payment');
 
@@ -729,6 +742,8 @@ app.post('/api/orders', async (req, res) => {
     }
     const signedAt = new Date().toISOString();
     const questionnaire = cleanQuestionnaire(req.body.questionnaire);
+    const coOwners = cleanCoOwners(req.body.coOwners);
+    if (coOwners.length) questionnaire.coOwners = coOwners;
     const sellerAddress = String(req.body.sellerAddress || '').trim().slice(0, 200);
     const cleanPhone = String(req.body.phone || '').replace(/\D/g, '');
 
@@ -790,6 +805,13 @@ app.post('/api/orders', async (req, res) => {
     try {
       db.updateOrder(orderId, { seller_address: sellerAddress, sub_parcel: questionnaire.subParcel || null, questionnaire: JSON.stringify(questionnaire) });
     } catch (e) { console.error('Failed to store questionnaire:', e.message); }
+    if (coOwners.length) {
+      db.logAudit(orderId, 'co_owners_listed', { count: coOwners.length, names: coOwners.map(o => o.name) });
+      try {
+        const cur = db.getOrderById(orderId);
+        db.updateOrder(orderId, { notes: [cur && cur.notes, `בעלים נוספים שטרם חתמו: ${coOwners.map(o => o.name).join(', ')}`].filter(Boolean).join(' | ') });
+      } catch (e) { /* non-blocking */ }
+    }
     if (missingDetails.length) {
       db.logAudit(orderId, 'details_missing', { fields: missingDetails });
       try {

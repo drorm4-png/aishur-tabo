@@ -1607,6 +1607,13 @@
                             <input type="text" id="sellerAddress" placeholder="רחוב, מספר בית, יישוב">
                         </div>
 
+                        <div class="form-group co-owners" id="coOwnersSection">
+                            <label>בעלים נוספים שמוכרים או מעבירים את הנכס (אם יש):</label>
+                            <p style="font-size: 13px; color: var(--text-secondary); margin: 4px 0 8px;">למשל בן או בת זוג, או יורשים נוספים. ייפוי הכוח צריך להיחתם על ידי כל בעלי הזכויות. כל אחד מהם יקבל קישור אישי לחתימה.</p>
+                            <div id="coOwners"></div>
+                            <button type="button" class="upload-btn" id="addCoOwnerBtn" onclick="addCoOwner()">+ הוספת בעלים נוסף</button>
+                        </div>
+
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="buyerName">שם הקונה:</label>
@@ -2096,6 +2103,14 @@ function nextStep(step) {
             notify('מספר הטלפון אינו תקין');
             return;
         }
+        const coErr = validateCoOwners();
+        if (coErr) {
+            notify(coErr);
+            return;
+        }
+        if (collectCoOwners().some(o => o.id && !isValidIsraeliId(o.id))) {
+            notify('שימו לב: מספר ת.ז. של אחד הבעלים הנוספים נראה שגוי. אפשר להמשיך ולתקן אחר כך.');
+        }
         if (v('sellerId') && !isValidIsraeliId(v('sellerId'))) {
             notify('שימו לב: מספר תעודת הזהות נראה שגוי. אפשר להמשיך ולתקן אחר כך.');
         }
@@ -2346,6 +2361,57 @@ function removeFile(type, url, row) {
 let currentOrderId = null;
 let paymentCheckInterval = null;
 
+// ===== Co-owners (additional sellers who must also sign the POA) =====
+const MAX_CO_OWNERS = 6;
+function addCoOwner(data) {
+    const wrap = document.getElementById('coOwners');
+    if (!wrap || wrap.children.length >= MAX_CO_OWNERS) return;
+    const n = wrap.children.length + 1;
+    const row = document.createElement('div');
+    row.className = 'co-owner-row';
+    row.style.cssText = 'border:1px solid var(--border, #ddd);border-radius:8px;padding:10px;margin-bottom:10px;';
+    const uid = 'co' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const f = (key, label, type, ph) => `<div class="form-group"><label for="${uid}-${key}">${label}</label><input type="${type}" id="${uid}-${key}" data-k="${key}" placeholder="${ph}"></div>`;
+    row.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong class="co-owner-title">בעלים נוסף ${n}</strong><button type="button" onclick="removeCoOwner(this)" aria-label="הסרת בעלים נוסף" style="background:none;border:none;color:#b91c1c;cursor:pointer;">הסרה</button></div>`
+        + `<div class="form-row">${f('name', 'שם מלא:', 'text', 'שם מלא')}${f('id', 'מספר ת.ז.:', 'text', 'מספר ת.ז.')}</div>`
+        + `<div class="form-row">${f('phone', 'טלפון נייד (לקישור החתימה):', 'tel', '05X-XXXXXXX')}${f('email', 'או דוא"ל:', 'email', 'name@email.com')}</div>`;
+    wrap.appendChild(row);
+    if (data) row.querySelectorAll('input[data-k]').forEach(i => { if (data[i.dataset.k]) i.value = data[i.dataset.k]; });
+    updateCoOwnerUi();
+    row.querySelector('input').focus();
+}
+function removeCoOwner(btn) {
+    btn.closest('.co-owner-row').remove();
+    updateCoOwnerUi();
+}
+function updateCoOwnerUi() {
+    const wrap = document.getElementById('coOwners');
+    if (!wrap) return;
+    [...wrap.children].forEach((r, i) => { const t = r.querySelector('.co-owner-title'); if (t) t.textContent = 'בעלים נוסף ' + (i + 1); });
+    const btn = document.getElementById('addCoOwnerBtn');
+    if (btn) btn.style.display = wrap.children.length >= MAX_CO_OWNERS ? 'none' : '';
+}
+function collectCoOwners() {
+    const wrap = document.getElementById('coOwners');
+    if (!wrap) return [];
+    return [...wrap.children].map(r => {
+        const o = {};
+        r.querySelectorAll('input[data-k]').forEach(i => { o[i.dataset.k] = i.value.trim(); });
+        return o;
+    }).filter(o => o.name || o.id || o.phone || o.email);
+}
+function validateCoOwners() {
+    const list = collectCoOwners();
+    for (let i = 0; i < list.length; i++) {
+        const o = list[i], n = i + 1;
+        if (!o.name) return `יש למלא שם לבעלים נוסף ${n}`;
+        if (!o.phone && !o.email) return `יש למלא טלפון או דוא"ל לבעלים נוסף ${n}, כדי לשלוח לו קישור לחתימה`;
+        if (o.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) return `כתובת הדוא"ל של בעלים נוסף ${n} אינה תקינה`;
+        if (o.phone && !/^0[2-9]\d{7,8}$/.test(o.phone.replace(/\D/g, '').replace(/^972/, '0'))) return `מספר הטלפון של בעלים נוסף ${n} אינו תקין`;
+    }
+    return '';
+}
+
 function collectQuestionnaire() {
     const q = {};
     ['subParcel', 'propertyUse', 'payerNumber', 'propertyNumber', 'street', 'houseNumber', 'entrance', 'apartment', 'floor', 'totalFloors', 'propertyClass', 'apartmentArea', 'occupant', 'buyerPhone', 'buyerEmail', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges'].forEach(k => {
@@ -2379,6 +2445,7 @@ async function submitOrder() {
             parcel: document.getElementById('parcel')?.value || '',
             files: Object.fromEntries(DOC_TYPES.map(t => [t, uploadedFilePaths[t] || []])),
             questionnaire: collectQuestionnaire(),
+            coOwners: collectCoOwners(),
             signatureData: getSignatureData(),
             termsAccepted: true,
             consents: {
@@ -2584,6 +2651,7 @@ function clearOrderForm() {
     document.getElementById('propertyAddress').value = '';
     document.getElementById('sellerName').value = '';
     document.getElementById('sellerId').value = '';
+    const coWrap = document.getElementById('coOwners'); if (coWrap) { coWrap.innerHTML = ''; updateCoOwnerUi(); }
     document.getElementById('buyerName').value = '';
     document.getElementById('buyerId').value = '';
     document.getElementById('phone').value = '';
