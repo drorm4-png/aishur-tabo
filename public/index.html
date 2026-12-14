@@ -1321,7 +1321,7 @@
                         <h3>בחירת עירייה וסוג עסקה</h3>
 
                         <div class="form-group">
-                            <label>בחרו את הרשות המקומית שלכם:</label>
+                            <label for="muniSearch">בחרו את הרשות המקומית שלכם:</label>
                             <div class="muni-search-wrapper">
                                 <input type="text" id="muniSearch" class="muni-search-input" placeholder="חיפוש עירייה..." onfocus="showMuniDropdown()" oninput="filterMunicipalities()">
                                 <div id="muniDropdown"></div>
@@ -1336,7 +1336,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>סוג העסקה:</label>
+                            <label for="transactionType">סוג העסקה:</label>
                             <select id="transactionType">
                                 <option value="">בחרו סוג עסקה</option>
                                 <option value="sale">מכירה</option>
@@ -1348,17 +1348,17 @@
                         </div>
 
                         <div class="form-group">
-                            <label>כתובת הנכס:</label>
+                            <label for="propertyAddress">כתובת הנכס:</label>
                             <input type="text" id="propertyAddress" placeholder="רחוב, מספר בית, דירה, יישוב">
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>גוש:</label>
+                                <label for="block">גוש:</label>
                                 <input type="text" id="block" inputmode="numeric" placeholder="מספר גוש">
                             </div>
                             <div class="form-group">
-                                <label>חלקה (ותת-חלקה אם יש):</label>
+                                <label for="parcel">חלקה (ותת-חלקה אם יש):</label>
                                 <input type="text" id="parcel" placeholder="לדוגמה: 25 או 25/3">
                             </div>
                         </div>
@@ -1367,37 +1367,37 @@
                         <p style="font-size: 13px; color: var(--text-secondary);">הפרטים ממלאים אוטומטית את הבקשה לעירייה ולוועדה. מה שאינכם יודעים אפשר להשאיר ריק.</p>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>רחוב:</label>
+                                <label for="q-street">רחוב:</label>
                                 <input type="text" id="q-street" placeholder="שם הרחוב בלבד">
                             </div>
                             <div class="form-group">
-                                <label>מספר בית:</label>
+                                <label for="q-houseNumber">מספר בית:</label>
                                 <input type="text" id="q-houseNumber" inputmode="numeric">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>כניסה:</label>
+                                <label for="q-entrance">כניסה:</label>
                                 <input type="text" id="q-entrance" placeholder="אם אין, השאירו ריק">
                             </div>
                             <div class="form-group">
-                                <label>מספר דירה:</label>
+                                <label for="q-apartment">מספר דירה:</label>
                                 <input type="text" id="q-apartment" inputmode="numeric">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>קומה:</label>
+                                <label for="q-floor">קומה:</label>
                                 <input type="text" id="q-floor" inputmode="numeric">
                             </div>
                             <div class="form-group">
-                                <label>מספר הקומות בבניין:</label>
+                                <label for="q-totalFloors">מספר הקומות בבניין:</label>
                                 <input type="text" id="q-totalFloors" inputmode="numeric">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>סוג הנכס:</label>
+                                <label for="q-propertyClass">סוג הנכס:</label>
                                 <select id="q-propertyClass">
                                     <option value="">בחרו (לא חובה)</option>
                                     <option value="residential_building">דירה בבניין משותף</option>
@@ -1409,12 +1409,12 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>שטח הדירה במ"ר (מופיע בחשבון הארנונה):</label>
+                                <label for="q-apartmentArea">שטח הדירה במ"ר (מופיע בחשבון הארנונה):</label>
                                 <input type="text" id="q-apartmentArea" inputmode="numeric">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>מי גר בנכס כיום?</label>
+                            <label for="q-occupant">מי גר בנכס כיום?</label>
                             <select id="q-occupant">
                                     <option value="">בחרו (לא חובה)</option>
                                 <option value="owner">המוכר/ת</option>
@@ -1425,11 +1425,11 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>תת חלקה (אם יש):</label>
+                                <label for="q-subParcel">תת חלקה (אם יש):</label>
                                 <input type="text" id="q-subParcel" inputmode="numeric" placeholder="לדוגמה: 3">
                             </div>
                             <div class="form-group">
-                                <label>שימוש בנכס:</label>
+                                <label for="q-propertyUse">שימוש בנכס:</label>
                                 <select id="q-propertyUse">
                                     <option value="residential">מגורים</option>
                                     <option value="commercial">מסחר</option>
@@ -1441,33 +1441,33 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>מספר משלם בארנונה (מופיע בחשבון הארנונה):</label>
+                                <label for="q-payerNumber">מספר משלם בארנונה (מופיע בחשבון הארנונה):</label>
                                 <input type="text" id="q-payerNumber" inputmode="numeric" placeholder="מספר משלם">
                             </div>
                             <div class="form-group">
-                                <label>מספר נכס בארנונה (מופיע בחשבון הארנונה):</label>
+                                <label for="q-propertyNumber">מספר נכס בארנונה (מופיע בחשבון הארנונה):</label>
                                 <input type="text" id="q-propertyNumber" inputmode="numeric" placeholder="מספר נכס">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>סכום העסקה בש"ח:</label>
+                                <label for="q-salePrice">סכום העסקה בש"ח:</label>
                                 <input type="text" id="q-salePrice" inputmode="numeric" placeholder="לדוגמה: 2500000">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>תאריך חתימת ההסכם:</label>
+                                <label for="q-contractDate">תאריך חתימת ההסכם:</label>
                                 <input type="date" id="q-contractDate">
                             </div>
                             <div class="form-group">
-                                <label>תאריך מסירת החזקה בנכס:</label>
+                                <label for="q-possessionDate">תאריך מסירת החזקה בנכס:</label>
                                 <input type="date" id="q-possessionDate">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>האם המוכר/ת רשום/ה כבעלים בנסח הטאבו?</label>
+                                <label for="q-sellerIsRegisteredOwner">האם המוכר/ת רשום/ה כבעלים בנסח הטאבו?</label>
                                 <select id="q-sellerIsRegisteredOwner">
                                     <option value="yes">כן</option>
                                     <option value="no">לא, יש רצף עסקאות</option>
@@ -1475,7 +1475,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>האם בוצעו בנכס תוספות או שינויי בנייה מאז שנרכש?</label>
+                                <label for="q-buildingChanges">האם בוצעו בנכס תוספות או שינויי בנייה מאז שנרכש?</label>
                                 <select id="q-buildingChanges">
                                     <option value="no">לא</option>
                                     <option value="yes">כן</option>
@@ -1594,36 +1594,36 @@
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>שם המוכר (חובה):</label>
+                                <label for="sellerName">שם המוכר (חובה):</label>
                                 <input type="text" id="sellerName" placeholder="שם מלא">
                             </div>
                             <div class="form-group">
-                                <label>מספר ת.ז. של המוכר:</label>
+                                <label for="sellerId">מספר ת.ז. של המוכר:</label>
                                 <input type="text" id="sellerId" placeholder="מספר ת.ז.">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>כתובת מגורים של המוכר/ת (מייפה הכוח):</label>
+                            <label for="sellerAddress">כתובת מגורים של המוכר/ת (מייפה הכוח):</label>
                             <input type="text" id="sellerAddress" placeholder="רחוב, מספר בית, יישוב">
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>שם הקונה:</label>
+                                <label for="buyerName">שם הקונה:</label>
                                 <input type="text" id="buyerName" placeholder="שם מלא">
                             </div>
                             <div class="form-group">
-                                <label>מספר ת.ז. של הקונה:</label>
+                                <label for="buyerId">מספר ת.ז. של הקונה:</label>
                                 <input type="text" id="buyerId" placeholder="מספר ת.ז.">
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>טלפון נייד של הקונה:</label>
+                                <label for="q-buyerPhone">טלפון נייד של הקונה:</label>
                                 <input type="tel" id="q-buyerPhone" placeholder="05X-XXXXXXX">
                             </div>
                             <div class="form-group">
-                                <label>דוא"ל של הקונה:</label>
+                                <label for="q-buyerEmail">דוא"ל של הקונה:</label>
                                 <input type="email" id="q-buyerEmail" placeholder="buyer@email.com">
                             </div>
                         </div>
@@ -1631,11 +1631,11 @@
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>טלפון ליצירת קשר (טלפון או דוא"ל, לפחות אחד):</label>
+                                <label for="phone">טלפון ליצירת קשר (טלפון או דוא"ל, לפחות אחד):</label>
                                 <input type="tel" id="phone" placeholder="05X-XXXXXXX">
                             </div>
                             <div class="form-group">
-                                <label>דוא"ל:</label>
+                                <label for="email">דוא"ל:</label>
                                 <input type="email" id="email" placeholder="your@email.com">
                             </div>
                         </div>
