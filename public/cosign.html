@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>חתימה על ייפוי כוח | אישורטאבו</title>
+<style>
+:root{--primary:#1e3a8a;--border:#cbd5e1;--radius:10px;--text-secondary:#555}
+body{font-family:Arial,"Segoe UI",sans-serif;direction:rtl;text-align:right;max-width:680px;margin:0 auto;padding:20px;line-height:1.7;color:#1a1a1a;background:#f8fafc}
+h1,h2{text-align:right;color:var(--primary)}h1{font-size:1.5em}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+ol{list-style:none;counter-reset:n;padding-right:0;margin:0}ol>li{counter-increment:n;position:relative;padding-right:2.4em;margin:.3em 0}
+ol>li::before{content:counter(n) ".";position:absolute;right:0;font-weight:bold}
+.signature-canvas{display:block;width:100%;height:200px;border:2px dashed var(--border);border-radius:var(--radius);background:#fff;cursor:crosshair;touch-action:none}
+.signature-canvas.has-signature{border-color:var(--primary);border-style:solid}
+button{font:inherit;padding:10px 18px;border-radius:8px;border:1px solid var(--primary);background:#fff;color:var(--primary);cursor:pointer}
+button.primary{background:var(--primary);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.msg{padding:12px;border-radius:8px;margin:12px 0}.msg.err{background:#fee2e2;color:#991b1b}.msg.ok{background:#dcfce7;color:#166534}
+a{color:var(--primary)}
+</style>
+</head>
+<body>
+<p><a href="/">📋 אישורטאבו</a></p>
+<h1>חתימה על ייפוי כוח</h1>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="content" hidden>
+  <div class="card">
+    <p>שלום <strong id="ownerName"></strong>,</p>
+    <p><span id="mainSeller"></span> הזמין/ה אישור לטאבו עבור נכס שרשום גם על שמך. כדי שנוכל להגיש את הבקשה לרשות, כל בעלי הזכויות צריכים לחתום על ייפוי הכוח.</p>
+    <ol>
+      <li>נכס: <span id="property"></span></li>
+      <li>רשות: <span id="municipality"></span></li>
+      <li>סוג העסקה: <span id="txType"></span></li>
+      <li>ת"ז שלך כפי שנמסרה: <span id="idNumber"></span></li>
+    </ol>
+    <p><a id="poaLink" href="#" target="_blank" rel="noopener">קריאת ייפוי הכוח המלא על שמך (PDF)</a></p>
+  </div>
+  <div class="card" id="signCard">
+    <label style="display:flex;gap:8px;align-items:flex-start">
+      <input type="checkbox" id="consent">
+      <span>אני מאשר/ת כי אני מבעלי הזכויות בנכס, קראתי את ייפוי הכוח ואני חותם/ת עליו מרצוני.</span>
+    </label>
+    <p style="margin-top:14px"><label for="signatureCanvas">חתימה (בעזרת האצבע או העכבר):</label></p>
+    <canvas id="signatureCanvas" class="signature-canvas" aria-label="תיבת חתימה"></canvas>
+    <div class="actions">
+      <button type="button" id="clearBtn">ניקוי</button>
+      <button type="button" class="primary" id="submitBtn">חתימה ושליחה</button>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary)">מתקשה לחתום על המסך? אפשר לפנות בטלפון 054-7773789 ונסייע בדרך חלופית.</p>
+  </div>
+</div>
+<script>
+class SignaturePad {
+    constructor(canvasElement) {
+        this.canvas = canvasElement;
+        this.ctx = this.canvas.getContext('2d');
+        this.isDrawing = false;
+        this.isEmpty = true;
+        this.currentStroke = [];
+        this.historyStack = [];
+        this.penColor = '#1e293b';
+        this.penWidth = 2;
+        this.setupCanvas();
+        this.attachEventListeners();
+    }
+
+    setupCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = this.canvas.getBoundingClientRect();
+        this.canvas.width = rect.width * dpr;
+        this.canvas.height = rect.height * dpr;
+        this.ctx.scale(dpr, dpr);
+        this.ctx.lineCap = 'round';
+        this.ctx.lineJoin = 'round';
+        this.ctx.lineWidth = this.penWidth;
+        this.ctx.strokeStyle = this.penColor;
+        this.canvasWidth = rect.width;
+        this.canvasHeight = rect.height;
+    }
+
+    attachEventListeners() {
+        this.canvas.addEventListener('mousedown', (e) => this.pointerDown(e));
+        this.canvas.addEventListener('mousemove', (e) => this.pointerMove(e));
+        this.canvas.addEventListener('mouseup', () => this.pointerUp());
+        this.canvas.addEventListener('mouseout', () => this.pointerUp());
+        this.canvas.addEventListener('touchstart', (e) => { e.preventDefault(); this.pointerDown(e.touches[0]); }, { passive: false });
+        this.canvas.addEventListener('touchmove', (e) => { e.preventDefault(); this.pointerMove(e.touches[0]); }, { passive: false });
+        this.canvas.addEventListener('touchend', (e) => { e.preventDefault(); this.pointerUp(); }, { passive: false });
+    }
+
+    getPos(e) {
+        const rect = this.canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    pointerDown(e) {
+        this.isDrawing = true;
+        this.currentStroke = [];
+        const pos = this.getPos(e);
+        this.currentStroke.push(pos);
+        this.ctx.beginPath();
+        this.ctx.moveTo(pos.x, pos.y);
+    }
+
+    pointerMove(e) {
+        if (!this.isDrawing) return;
+        const pos = this.getPos(e);
+        this.currentStroke.push(pos);
+        this.ctx.lineTo(pos.x, pos.y);
+        this.ctx.stroke();
+    }
+
+    pointerUp() {
+        if (!this.isDrawing) return;
+        this.isDrawing = false;
+        this.ctx.closePath();
+        if (this.currentStroke.length > 0) {
+            this.historyStack.push(this.currentStroke);
+            this.isEmpty = !this.isLongEnough();
+            this.canvas.classList.toggle('has-signature', !this.isEmpty);
+        }
+        updateSignatureUI();
+    }
+
+    // A tap or a dot is not a signature: require enough points and width
+    isLongEnough() {
+        const pts = this.historyStack.flat();
+        if (pts.length < 12) return false;
+        const xs = pts.map(p => p.x);
+        return (Math.max(...xs) - Math.min(...xs)) >= Math.min(40, this.canvasWidth * 0.1);
+    }
+
+    clear() {
+        this.ctx.clearRect(0, 0, this.canvasWidth, this.canvasHeight);
+        this.isEmpty = true;
+        this.historyStack = [];
+        this.currentStroke = [];
+        this.canvas.classList.remove('has-signature');
+        updateSignatureUI();
+    }
+
+    undo() {
+        if (this.historyStack.length === 0) return;
+        this.historyStack.pop();
+        this.redraw();
+        this.isEmpty = this.historyStack.length === 0 || !this.isLongEnough();
+        this.canvas.classList.toggle('has-signature', !this.isEmpty);
+        updateSignatureUI();
+    }
+
+    redraw() {
+        this.ctx.clearRect(0, 0, this.canvasWidth, this.canvasHeight);
+        for (const stroke of this.historyStack) {
+            if (stroke.length === 0) continue;
+            this.ctx.beginPath();
+            this.ctx.moveTo(stroke[0].x, stroke[0].y);
+            for (let j = 1; j < stroke.length; j++) {
+                const prev = stroke[j - 1];
+                const curr = stroke[j];
+                const cx = (prev.x + curr.x) / 2;
+                const cy = (prev.y + curr.y) / 2;
+                this.ctx.quadraticCurveTo(prev.x, prev.y, cx, cy);
+            }
+            this.ctx.lineTo(stroke[stroke.length - 1].x, stroke[stroke.length - 1].y);
+            this.ctx.stroke();
+            this.ctx.closePath();
+        }
+    }
+
+    toDataURL() {
+        if (this.isEmpty) return null;
+        return this.canvas.toDataURL('image/png', 0.95);
+    }
+}
+
+function updateSignatureUI() { const b = document.getElementById("submitBtn"); if (b && pad) b.classList.toggle("ready", !pad.isEmpty); }
+const qs = new URLSearchParams(location.search);
+const o = qs.get('o') || '', i = qs.get('i') || '', t = qs.get('t') || '';
+const api = `/api/cosign/${encodeURIComponent(o)}/${encodeURIComponent(i)}`;
+const show = (text, kind) => { const m = document.getElementById('msg'); m.className = 'msg ' + kind; m.textContent = text; };
+let pad = null;
+async function load() {
+  try {
+    const r = await fetch(`${api}?t=${encodeURIComponent(t)}`);
+    const j = await r.json();
+    if (!j.success) return show(j.message || 'הקישור אינו תקין', 'err');
+    const d = j.data;
+    document.getElementById('ownerName').textContent = d.name;
+    document.getElementById('mainSeller').textContent = d.mainSeller || 'בעל/ת זכויות נוסף/ת';
+    document.getElementById('property').textContent = [d.propertyAddress, d.block && `גוש ${d.block}`, d.parcel && `חלקה ${d.parcel}`].filter(Boolean).join(', ') || 'לא צוין';
+    document.getElementById('municipality').textContent = d.municipality || 'לא צוין';
+    document.getElementById('txType').textContent = d.transactionType || 'לא צוין';
+    document.getElementById('idNumber').textContent = d.idNumber || 'לא נמסר';
+    document.getElementById('poaLink').href = `${api}/poa.pdf?t=${encodeURIComponent(t)}`;
+    document.getElementById('content').hidden = false;
+    if (d.cancelled) { document.getElementById('signCard').hidden = true; return show('ההזמנה בוטלה, ואין צורך לחתום.', 'err'); }
+    if (d.signed) { document.getElementById('signCard').hidden = true; return show('כבר חתמת על ייפוי הכוח. תודה!', 'ok'); }
+    pad = new SignaturePad(document.getElementById('signatureCanvas'));
+  } catch (e) { show('תקלה בטעינת הדף. נסו לרענן.', 'err'); }
+}
+document.getElementById('clearBtn').addEventListener('click', () => pad && pad.clear());
+document.getElementById('submitBtn').addEventListener('click', async () => {
+  if (!document.getElementById('consent').checked) return show('יש לסמן את ההצהרה לפני החתימה.', 'err');
+  const sig = pad && pad.toDataURL();
+  if (!sig) return show('יש לחתום בתיבת החתימה.', 'err');
+  const btn = document.getElementById('submitBtn'); btn.disabled = true;
+  try {
+    const r = await fetch(`${api}?t=${encodeURIComponent(t)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ consent: true, signatureData: sig }) });
+    const j = await r.json();
+    if (!j.success) { btn.disabled = false; return show(j.message || 'החתימה לא נשמרה', 'err'); }
+    document.getElementById('signCard').hidden = true;
+    show('החתימה התקבלה. תודה! אין צורך לעשות דבר נוסף.', 'ok');
+  } catch (e) { btn.disabled = false; show('תקלה בשליחה. נסו שוב.', 'err'); }
+});
+load();
+</script>
+</body>
+</html>

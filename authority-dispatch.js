@@ -238,6 +238,7 @@ async function buildPacket(orderId) {
   const attachmentsFor = (t) => [
     { filename: path.basename(letters[t]), path: letters[t] },
     { filename: path.basename(poaPath), path: poaPath },
+    ...require('./co-owners').signedPoaFiles(orderId, row).map((x, i) => ({ filename: `ייפוי-כוח-${orderId}-בעלים-${i + 2}.pdf`, path: x.file })),
     ...docs.map((d, i) => ({ filename: `${d.label}-${i + 1}${path.extname(d.filename)}`, path: d.path })),
   ];
 
@@ -341,6 +342,7 @@ async function dispatchToAuthority(orderId, target, opts = {}) {
   const p = await buildPacket(orderId);
   if (['cancelled', 'cancel_requested'].includes(p.row.status)) return { sent: false, reason: 'ההזמנה בוטלה או שהתקבלה בקשת ביטול' };
   if (require('./attorney-cert').blocksDispatch(p.row)) return { sent: false, reason: 'ייפוי הכוח טרם אושר בחתימת עורך הדין (אישור חתימה במסך הניהול)' };
+  if (require('./co-owners').blocksDispatch(p.row)) return { sent: false, reason: 'לא כל הבעלים הנוספים חתמו על ייפוי הכוח' };
   if (!isPaid(p.row) && !opts.force) return { sent: false, reason: 'ההזמנה טרם שולמה' };
 
   const already = getDispatches(orderId).find((d) => d.target === target && d.status === 'sent');
@@ -426,6 +428,11 @@ async function onOrderReady(orderId) {
   if (row && require('./attorney-cert').blocksDispatch(row)) {
     db.logAudit(orderId, 'dispatch_held_awaiting_certification', {});
     result.held = ['attorney_cert'];
+    return result;
+  }
+  if (row && require('./co-owners').blocksDispatch(row)) {
+    db.logAudit(orderId, 'dispatch_held_awaiting_co_owners', { unsigned: require('./co-owners').unsigned(row).map((o) => o.name) });
+    result.held = ['co_owner_signatures'];
     return result;
   }
   if (mode() === 'auto') {

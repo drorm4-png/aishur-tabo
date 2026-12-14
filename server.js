@@ -19,7 +19,7 @@ try {
   console.warn('⚠️  Automation module not loaded (Playwright not installed). Automation features disabled.');
   processOrder = async () => ({ success: false, error: 'Automation not available - install Playwright' });
 }
-const { generatePOA, generatePOAToFile } = require('./poa-generator');
+const { generatePOA, generatePOAToFile, generatePOABuffer } = require('./poa-generator');
 const attorneyCert = require('./attorney-cert');
 const authorityDispatch = require('./authority-dispatch');
 
@@ -46,6 +46,7 @@ function cleanCoOwners(list) {
     signed: false
   })).filter(o => o.name && (o.phone || o.email));
 }
+const coOwnersLib = require('./co-owners');
 const { router: smsRouter } = require('./sms-webhook');
 const { processPayment, createPaymentPage, handleWebhook: handlePaymentWebhook, processRefund, calculateTotal } = require('./payment');
 
@@ -1768,6 +1769,83 @@ app.get('/api/admin/orders', (req, res) => {
  * POST /api/admin/orders/:id/approval
  * Office uploads the municipality approval (PDF); the client can then download it
  */
+// ---------------------------------------------------------------------------
+// Co-owner remote signing (personal link per additional owner)
+// ---------------------------------------------------------------------------
+const TX_LABELS = { sale: 'מכירה', gift: 'מתנה', inheritance: 'ירושה', divorce: 'גירושין', other: 'אחר' };
+function cosignContext(req) {
+  const row = db.getOrderById(String(req.params.orderId || ''));
+  const idx = parseInt(req.params.idx, 10);
+  if (!row || !Number.isInteger(idx) || idx < 0) return null;
+  const owner = coOwnersLib.verify(row, idx, req.query.t);
+  return owner ? { row, idx, owner } : null;
+}
+function cosignPoaData(row, owner) {
+  const q = (() => { try { return JSON.parse(row.questionnaire || '{}'); } catch (e) { return {}; } })();
+  const muni = authorityDispatch.findAuthority(row.municipality_code) || {};
+  return {
+    orderId: row.id, sellerName: owner.name, sellerId: owner.id, sellerAddress: '',
+    subParcel: q.subParcel, municipality: row.municipality_code || '',
+    buyerName: row.buyer_name, buyerId: row.buyer_id, block: row.block_number, parcel: row.parcel_number,
+    propertyAddress: row.property_address, transactionType: row.transaction_type, phone: owner.phone,
+    planningCommittee: (muni.committee && muni.committee.name) || muni.planningCommittee
+  };
+}
+// Unsigned preview of the co-owner's own POA, so they read exactly what they sign
+app.get('/api/cosign/:orderId/:idx/poa.pdf', async (req, res) => {
+  const c = cosignContext(req);
+  if (!c) return res.status(404).send('הקישור אינו תקין');
+  try {
+    const buf = await generatePOABuffer(cosignPoaData(c.row, c.owner));
+    res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline; filename="poa-preview.pdf"', 'Cache-Control': 'no-store' });
+    res.send(buf);
+  } catch (e) { res.status(500).send('תקלה בהפקת ייפוי הכוח'); }
+});
+app.get('/api/cosign/:orderId/:idx', (req, res) => {
+  const c = cosignContext(req);
+  if (!c) return res.status(404).json({ success: false, message: 'הקישור אינו תקין או שפג תוקפו' });
+  const { row, owner } = c;
+  res.json({ success: true, data: {
+    name: owner.name, idNumber: owner.id ? `${'*'.repeat(Math.max(0, owner.id.length - 3))}${owner.id.slice(-3)}` : '',
+    signed: !!owner.signed, mainSeller: row.seller_name || row.client_name || '',
+    propertyAddress: row.property_address || '', block: row.block_number || '', parcel: row.parcel_number || '',
+    municipality: row.municipality_code || '', transactionType: TX_LABELS[row.transaction_type] || '',
+    cancelled: ['cancelled', 'cancel_requested'].includes(row.status)
+  } });
+});
+app.post('/api/cosign/:orderId/:idx', async (req, res) => {
+  try {
+    const c = cosignContext(req);
+    if (!c) return res.status(404).json({ success: false, message: 'הקישור אינו תקין או שפג תוקפו' });
+    const { row, idx, owner } = c;
+    if (['cancelled', 'cancel_requested'].includes(row.status)) return res.status(409).json({ success: false, message: 'ההזמנה בוטלה' });
+    if (owner.signed) return res.json({ success: true, already: true });
+    const sig = req.body && req.body.signatureData;
+    if (!req.body || req.body.consent !== true) return res.status(400).json({ success: false, message: 'יש לאשר את ההצהרה לפני החתימה' });
+    if (typeof sig !== 'string' || !/^data:image\/png;base64,/.test(sig) || sig.length < 1500 || sig.length > 1500000 || !(await signatureLooksReal(sig))) {
+      return res.status(400).json({ success: false, message: 'יש לחתום בחתימה מלאה בתיבת החתימה' });
+    }
+    const signedAt = new Date().toISOString();
+    await generatePOAToFile(Object.assign(cosignPoaData(row, owner), { signIp: req.ip, signatureData: sig, signedAt }),
+      path.join(__dirname, 'uploads', coOwnersLib.poaName(row.id, idx)));
+    const sha = crypto.createHash('sha256').update(sig).digest('hex');
+    coOwnersLib.markSigned(row, idx, { signedAt, sha });
+    db.logAudit(row.id, 'poa_signed_co_owner', { index: idx, name: owner.name, signedAt, ip: req.ip, userAgent: req.headers['user-agent'] || '', signatureSha256: sha, consentText: COSIGN_CONSENT });
+    res.json({ success: true });
+  } catch (e) {
+    console.error('cosign failed:', e.message);
+    res.status(500).json({ success: false, message: 'אירעה תקלה בשמירת החתימה. נסו שוב.' });
+  }
+});
+const COSIGN_CONSENT = 'אני מאשר/ת כי אני מבעלי הזכויות בנכס, קראתי את ייפוי הכוח ואני חותם/ת עליו מרצוני.';
+app.get('/api/admin/orders/:id/cosign-links', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const row = db.getOrderById(req.params.id);
+  if (!row) return res.status(404).json({ success: false, message: 'Order not found' });
+  const base = (process.env.BASE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+  res.json({ success: true, data: coOwnersLib.links(row, base) });
+});
+
 app.post('/api/admin/orders/:id/approval', (req, res, next) => {
   if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
   next();
@@ -2272,5 +2350,6 @@ if (require.main === module) {
   });
   }); // end initializeDatabase().then()
 }
+
 
 module.exports = app;
