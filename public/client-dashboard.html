@@ -698,6 +698,13 @@
                 </div>
             </div>
 
+            <!-- Co-owner signatures -->
+            <div class="details-box" id="coOwnersBox" hidden>
+                <h3>✍️ חתימות בעלים נוספים</h3>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 12px;" id="coOwnersSummary"></p>
+                <ol id="coOwnersList" style="padding-right: 20px; margin: 0;"></ol>
+            </div>
+
             <!-- Documents Section -->
             <div class="details-box">
                 <h3>📄 מסמכים</h3>
@@ -857,8 +864,45 @@
         document.getElementById('detailPhone').textContent = order.phone;
         document.getElementById('detailEmail').textContent = order.email;
 
+        renderCoOwners(order.coOwners || []);
+
         // Render timeline
         renderTimeline(order);
+    }
+
+    function renderCoOwners(list) {
+        const box = document.getElementById('coOwnersBox');
+        if (!list.length) { box.hidden = true; return; }
+        box.hidden = false;
+        const signedCount = list.filter(c => c.signed).length;
+        document.getElementById('coOwnersSummary').textContent = signedCount === list.length
+            ? `כל הבעלים חתמו על ייפוי הכוח (${signedCount} מתוך ${list.length}).`
+            : `חתמו ${signedCount} מתוך ${list.length}. הבקשה תוגש לרשות אחרי שכולם יחתמו. שלחו לכל אחד את הקישור האישי שלו, למשל בוואטסאפ.`;
+        const ol = document.getElementById('coOwnersList');
+        ol.innerHTML = '';
+        list.forEach(c => {
+            const li = document.createElement('li');
+            li.style.margin = '8px 0';
+            const name = document.createElement('strong');
+            name.textContent = c.name;
+            li.appendChild(name);
+            li.appendChild(document.createTextNode(c.signed ? ': חתם/ה ✅' : ': טרם חתם/ה '));
+            if (!c.signed && c.url) {
+                const copy = document.createElement('button');
+                copy.className = 'document-btn';
+                copy.style.cssText = 'width:auto;display:inline-block;margin:4px 6px;padding:6px 12px;';
+                copy.textContent = 'העתקת הקישור';
+                copy.onclick = async () => { try { await navigator.clipboard.writeText(c.url); copy.textContent = 'הועתק'; } catch (e) { prompt('העתיקו את הקישור:', c.url); } };
+                const wa = document.createElement('a');
+                wa.className = 'document-btn';
+                wa.href = 'https://wa.me/?text=' + encodeURIComponent(`שלום ${c.name}, כדי שנוכל להגיש את הבקשה לאישור לטאבו, צריך גם את החתימה שלך על ייפוי הכוח. הקישור האישי שלך: ${c.url}`);
+                wa.target = '_blank'; wa.rel = 'noopener';
+                wa.textContent = 'שליחה בוואטסאפ';
+                wa.style.cssText = 'width:auto;display:inline-block;margin:4px 0;padding:6px 12px;text-decoration:none;';
+                li.appendChild(copy); li.appendChild(wa);
+            }
+            ol.appendChild(li);
+        });
     }
 
     function renderTimeline(order) {

@@ -1011,6 +1011,8 @@
                                 <button class="btn btn-small" onclick="openModal('committeeApproval', '${esc(o.id)}')">📤 העלה אישור ועדה ללקוח</button>
                                 <button class="btn btn-small" onclick="openModal('debt', '${esc(o.id)}')">🧾 דרישת תשלום מהרשות</button>
                             </div>
+                            <div class="detail-label" style="margin-top:16px;">חתימות בעלים נוספים</div>
+                            <div id="cosign-${esc(o.id)}" style="font-size:14px;">טוען...</div>
                             <div class="detail-label" style="margin-top:16px;">משלוח לרשות ולוועדה</div>
                             <div id="dispatch-${esc(o.id)}" style="font-size:14px;">טוען...</div>
                         </div>
@@ -1031,7 +1033,21 @@
             row.style.display = 'table-row';
             row.classList.add('expanded');
             loadDispatch(orderId);
+            loadCosign(orderId);
         }
+    }
+
+    function loadCosign(orderId) {
+        const box = document.getElementById('cosign-' + orderId);
+        if (!box) return;
+        fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/cosign-links`).then(r => r.json()).then(res => {
+            if (!res.success) { box.textContent = res.error || 'שגיאה'; return; }
+            if (!res.data.length) { box.textContent = 'אין בעלים נוספים בהזמנה.'; return; }
+            const signed = res.data.filter(c => c.signed).length;
+            box.innerHTML = `<div>חתמו ${signed} מתוך ${res.data.length}. המשלוח לרשות ממתין עד שכולם יחתמו.</div><ol style="margin:8px 0;">` + res.data.map(c =>
+                `<li>${esc(c.name)}${c.phone ? ', ' + esc(c.phone) : ''}${c.email ? ', ' + esc(c.email) : ''}: ${c.signed ? '<b>חתם/ה</b>' : `טרם חתם/ה. <button class="btn btn-small" onclick="navigator.clipboard.writeText('${esc(c.url)}').then(() => this.textContent = 'הועתק')">העתקת קישור חתימה</button>`}</li>`
+            ).join('') + '</ol>';
+        }).catch(() => { box.textContent = 'שגיאה בטעינה'; });
     }
 
     const TARGET_HE = { municipality: 'רשות מקומית', committee: 'ועדה מקומית' };

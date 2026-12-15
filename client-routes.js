@@ -66,7 +66,10 @@ router.post('/lookup', (req, res) => {
       status: order.status,
       paymentStatus: order.payment_status,
       createdAt: order.created_at,
-      updatedAt: order.updated_at
+      updatedAt: order.updated_at,
+      // Additional owners and their POA signing state; the main seller forwards each unsigned link
+      coOwners: require('./co-owners').links(order, (process.env.BASE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, ''))
+        .map((c) => ({ name: c.name, signed: c.signed, url: c.signed ? null : c.url }))
     };
 
     res.json({
