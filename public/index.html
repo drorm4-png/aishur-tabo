@@ -1345,6 +1345,9 @@
                                 <option value="divorce">גירושין</option>
                                 <option value="other">אחר</option>
                             </select>
+                            <p id="inheritanceNotice" role="note" hidden style="margin-top:8px;padding:10px 12px;border-radius:8px;background:#fff7ed;border:1px solid #fdba74;font-size:13px;line-height:1.6;">
+                                שימו לב: רישום הירושה עצמו בטאבו, על פי צו ירושה או צו קיום צוואה, לרוב אינו דורש אישור מהעירייה. השירות נדרש כשהיורשים מוכרים או מעבירים את הנכס הלאה, או כשהרשות דורשת זאת. לא בטוחים? התקשרו אלינו לפני ההזמנה בטלפון 054-7773789.
+                            </p>
                         </div>
 
                         <div class="form-group">
@@ -2163,6 +2166,14 @@ const TX_DOCS_HINT = {
     divorce: 'בגירושין: הסכם גירושין שאושר בבית המשפט או פסק הדין.',
     other: 'כל מסמך שמסביר את העסקה, למשל צו מינוי, הסכם שיתוף או הודעת נאמנות.'
 };
+function updateInheritanceNotice() {
+    const n = document.getElementById('inheritanceNotice');
+    if (n) n.hidden = document.getElementById('transactionType')?.value !== 'inheritance';
+}
+document.addEventListener('DOMContentLoaded', () => {
+    const sel = document.getElementById('transactionType');
+    if (sel) sel.addEventListener('change', updateInheritanceNotice);
+});
 function updateTxDocsHint() {
     const el = document.getElementById('txDocsHint');
     const t = document.getElementById('transactionType')?.value;
