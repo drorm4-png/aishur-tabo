@@ -151,18 +151,25 @@ function generateRequestLetter(order, target, authority) {
   para(`הנדון: בקשה למתן אישור לרשם המקרקעין, ${parcelText}, ${order.propertyAddress}`, { font: 'frl-bold', size: 12.5, gapAfter: 10 });
 
   const txType = TRANSACTION_TYPES[String(order.transactionType || '').toLowerCase()] || 'העברת זכויות';
+  // All owners who sign: the main seller plus co-owners who signed their own POA
+  const coSigned = (Array.isArray(q.coOwners) ? q.coOwners : []).filter((o) => o && o.signed && o.name);
+  const owners = [`${order.sellerName} (ת.ז. ${order.sellerId || 'לא צוין'})`, ...coSigned.map((o) => `${o.name}${o.id ? ` (ת.ז. ${o.id})` : ''}`)];
+  const joinHe = (a) => (a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} ו${a[a.length - 1]}`);
+  const clientsPart = owners.length > 1
+    ? `בשם מרשיי ${joinHe(owners)}, ובהתאם לייפויי הכוח החתומים המצורפים, `
+    : `בשם מרשי/מרשתי ${order.sellerName}, ת.ז. ${order.sellerId}, ובהתאם לייפוי הכוח החתום המצורף, `;
   const buyerPart = order.buyerName ? ` לטובת ${order.buyerName}${order.buyerId ? `, ת.ז. ${order.buyerId}` : ''}` : '';
 
   if (target === 'committee') {
     para(
-      `בשם מרשי/מרשתי ${order.sellerName}, ת.ז. ${order.sellerId}, ובהתאם לייפוי הכוח החתום המצורף, ` +
+      clientsPart +
       `הריני לבקש להנפיק אישור לפי סעיף 10(א) לתוספת השלישית לחוק התכנון והבנייה, התשכ"ה-1965, ` +
       `בדבר תשלום היטל השבחה או העדר חבות בהיטל, לצורך רישום עסקת ${txType} בנכס שבנדון${buyerPart}.`,
       { lineGap: 5, gapAfter: 10 }
     );
   } else {
     para(
-      `בשם מרשי/מרשתי ${order.sellerName}, ת.ז. ${order.sellerId}, ובהתאם לייפוי הכוח החתום המצורף, ` +
+      clientsPart +
       `הריני לבקש להנפיק אישור לפי ${municipalLegalBasis(authority && authority.type)}, ` +
       `לצורך רישום עסקת ${txType} בנכס שבנדון בלשכת רישום המקרקעין${buyerPart}.`,
       { lineGap: 5, gapAfter: 10 }
@@ -195,7 +202,7 @@ function generateRequestLetter(order, target, authority) {
   );
 
   para('מצורפים:', { font: 'frl-bold', gapAfter: 2 });
-  const att = ['ייפוי כוח חתום על ידי מרשי/מרשתי'];
+  const att = [coSigned.length ? `ייפויי כוח חתומים על ידי מרשיי (${coSigned.length + 1})` : 'ייפוי כוח חתום על ידי מרשי/מרשתי'];
   (order.attachmentLabels || []).forEach((l) => att.push(l));
   att.forEach((a, i) => para(`${i + 1}.  ${a}`, { indent: 12, lineGap: 3 }));
   doc.y += 26;
