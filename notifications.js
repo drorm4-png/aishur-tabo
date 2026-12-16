@@ -129,7 +129,8 @@ const emailTemplates = {
                 <span class="status-badge">נקלט</span>
               </div>
             </div>
-            <p>שלב הבא: אנחנו ניצור קובץ ייפוי כוח שתצטרך לחתום עליו דיגיטלית, ואז נוכל להתחיל בתהליך ההגשה לעירייה.</p>
+            <p>ייפוי הכוח שחתמת עליו באתר נשמר אצלנו. אחרי התשלום נגיש את הבקשה לרשות ולוועדה.</p>
+            {{coOwnersNote}}
             <p style="background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;padding:10px 12px;"><strong>חשוב לדעת:</strong> אם יש על הנכס חוב לעירייה או לוועדה, הרשות לא תנפיק את האישור עד שהחוב ישולם. במקרה כזה נשלח לך את דרישת התשלום, והתשלום נעשה ישירות לרשות. פרטים נוספים ב<a href="https://www.ishurtabu.co.il/terms.html">תנאי השימוש</a> וב<a href="https://www.ishurtabu.co.il/cancellation.html">מדיניות הביטולים</a>.</p>
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
@@ -391,7 +392,8 @@ const emailTemplates = {
  */
 function interpolateTemplate(template, data) {
   return template.replace(/{{(\w+)}}/g, (match, key) => {
-    return data[key] || match;
+    if (Object.prototype.hasOwnProperty.call(data, key) && data[key] != null) return data[key];
+    return match;
   });
 }
 

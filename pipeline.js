@@ -62,6 +62,16 @@ const FIELD_MAP = {
   municipalityResponse: 'municipality_response'
 };
 
+// Order-received email: remind the seller which co-owners still have to sign
+function coOwnersNoteHtml(order) {
+  let list = [];
+  try { list = require('./co-owners').unsigned(order); } catch (e) { list = []; }
+  if (!list.length) return '';
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return `<p style="background:#fff7ed;border:1px solid #fdba74;border-radius:6px;padding:10px 12px;"><strong>עוד צריכים לחתום:</strong> ${list.map((o) => esc(o.name)).join(', ')}. ` +
+    'נגיש את הבקשה רק אחרי שכל הבעלים יחתמו. בעמוד המעקב תמצא קישור אישי לכל אחד, שאפשר לשלוח לו בוואטסאפ.</p>';
+}
+
 function rowToOrder(row) {
   if (!row) return null;
   return Object.assign({}, row, {
@@ -207,7 +217,8 @@ async function stepValidateOrder(orderId) {
       email: order.email,
       phone: order.phone,
       municipality: order.municipality,
-      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`
+      trackingUrl: `${process.env.BASE_URL || 'https://www.ishurtabu.co.il'}/dashboard?order=${orderId}`,
+      coOwnersNote: coOwnersNoteHtml(order)
     }).catch(err => console.error('[PIPELINE] Notification send failed:', err.message));
 
     return { success: true, nextStep: PIPELINE_STEPS.VALIDATE_PAYMENT };
