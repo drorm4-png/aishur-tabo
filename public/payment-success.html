@@ -104,6 +104,8 @@
 
         <div class="order-id" id="orderId" hidden></div>
 
+        <p id="coOwnerReminder" hidden style="margin:12px 0;padding:10px 12px;border-radius:8px;background:#fff7ed;border:1px solid #fdba74;text-align:right;"></p>
+
         <div class="actions" id="dashActions" hidden>
             <a class="btn btn-secondary" id="dashLink" href="/dashboard">לאזור האישי</a>
         </div>
@@ -126,6 +128,13 @@
                 el.hidden = false;
                 document.getElementById('dashLink').href = '/dashboard?order=' + encodeURIComponent(orderId);
                 document.getElementById('dashActions').hidden = false;
+                var n = 0;
+                try { n = parseInt(sessionStorage.getItem('coOwnersPending:' + orderId) || '0', 10) || 0; } catch (e) { /* ignore */ }
+                if (n) {
+                    var r = document.getElementById('coOwnerReminder');
+                    r.textContent = 'עוד ' + (n === 1 ? 'בעלים אחד צריך' : n + ' בעלים צריכים') + ' לחתום על ייפוי הכוח לפני שנגיש את הבקשה. היכנסו לאזור האישי ושלחו ' + (n === 1 ? 'לו' : 'לכל אחד') + ' את הקישור האישי, למשל בוואטסאפ.';
+                    r.hidden = false;
+                }
             }
 
             // Inside an iframe: tell the parent page

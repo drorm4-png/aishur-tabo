@@ -1788,6 +1788,7 @@
                             <p>תודה שבחרתם בנו. ההזמנה שלכם קיבלה מספר סידורי:</p>
                             <div class="order-number" id="orderNum">-</div>
                             <p id="successMsg">את מצב ההזמנה אפשר לראות בכל עת באזור המעקב.</p>
+                            <p id="coOwnerReminder" hidden style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff7ed;border:1px solid #fdba74;"></p>
                             <p>שמרו את מספר ההזמנה. בעמוד <a href="/dashboard" style="color: var(--primary); text-decoration: underline;">מעקב הזמנה</a> נכנסים איתו ועם מספר הטלפון.</p>
                             <div class="success-buttons">
                                 <a href="#home" onclick="showPage('home'); return false;" class="btn btn-primary">לדף הבית</a>
@@ -2467,6 +2468,7 @@ async function submitOrder() {
         }
 
         currentOrderId = orderResult.data.id;
+        try { sessionStorage.setItem('coOwnersPending:' + currentOrderId, String(collectCoOwners().length)); } catch (e) { /* storage blocked */ }
 
         // Step 2: Get payment page URL
         await initPayment();
@@ -2576,12 +2578,22 @@ function startPaymentCheck() {
     }, 10 * 60 * 1000);
 }
 
+function showCoOwnerReminder(orderId) {
+    const el = document.getElementById('coOwnerReminder');
+    if (!el) return;
+    let n = 0;
+    try { n = parseInt(sessionStorage.getItem('coOwnersPending:' + orderId) || '0', 10) || 0; } catch (e) { /* ignore */ }
+    el.hidden = n === 0;
+    if (n) el.textContent = `עוד ${n === 1 ? 'בעלים אחד צריך' : n + ' בעלים צריכים'} לחתום על ייפוי הכוח לפני שנגיש את הבקשה. היכנסו לאזור המעקב ושלחו ${n === 1 ? 'לו' : 'לכל אחד'} את הקישור האישי, למשל בוואטסאפ.`;
+}
+
 function onOrderPendingPayment() {
     document.getElementById('paymentContainer').style.display = 'none';
     document.getElementById('orderNum').textContent = currentOrderId;
     document.querySelectorAll('#step-success a[href^="/dashboard"]').forEach(a => { a.href = '/dashboard?order=' + encodeURIComponent(currentOrderId); });
     const msg = document.getElementById('successMsg');
     if (msg) msg.textContent = 'ייפוי הכוח נחתם וההזמנה נקלטה. קישור לתשלום מאובטח על סך 199 ₪ (כולל מע"מ) יישלח אליכם בהקדם, והטיפול יחל עם קבלת התשלום.';
+    showCoOwnerReminder(currentOrderId);
     document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
     document.getElementById('step-success').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
