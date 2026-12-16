@@ -1465,6 +1465,15 @@
                                 <input type="date" id="q-possessionDate">
                             </div>
                         </div>
+                        <div class="form-group">
+                            <label for="q-rmiRegistered">איפה הנכס רשום?</label>
+                            <select id="q-rmiRegistered">
+                                <option value="tabu">בטאבו (לשכת רישום המקרקעין)</option>
+                                <option value="rmi">ברשות מקרקעי ישראל (רמ"י)</option>
+                                <option value="company">בחברה משכנת (למשל עמידר, שיכון ובינוי, רסקו)</option>
+                                <option value="unknown">לא יודע/ת</option>
+                            </select>
+                        </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>האם המוכר/ת רשום/ה כבעלים בנסח הטאבו?</label>
@@ -2348,7 +2357,7 @@ let paymentCheckInterval = null;
 
 function collectQuestionnaire() {
     const q = {};
-    ['subParcel', 'propertyUse', 'payerNumber', 'propertyNumber', 'street', 'houseNumber', 'entrance', 'apartment', 'floor', 'totalFloors', 'propertyClass', 'apartmentArea', 'occupant', 'buyerPhone', 'buyerEmail', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges'].forEach(k => {
+    ['subParcel', 'propertyUse', 'payerNumber', 'propertyNumber', 'street', 'houseNumber', 'entrance', 'apartment', 'floor', 'totalFloors', 'propertyClass', 'apartmentArea', 'occupant', 'buyerPhone', 'buyerEmail', 'salePrice', 'contractDate', 'possessionDate', 'sellerIsRegisteredOwner', 'buildingChanges', 'rmiRegistered'].forEach(k => {
         const el = document.getElementById('q-' + k);
         if (el && String(el.value).trim()) q[k] = String(el.value).trim();
     });
