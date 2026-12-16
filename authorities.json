@@ -300,20 +300,20 @@
    "population": 223688,
    "wave": 1,
    "municipality": {
-    "channel": "portal",
+    "channel": "email",
     "portalUrl": "https://por162.cityforms.co.il/ApplicationBuilder/eFormRender.html?code=81030050568A4D0111BB33BA9A6234DE&Process=ProcessOneClick&NOSE=1001&TAT=10&SUG=21",
     "platform": "CityForms (por162)",
     "adapter": "מתאם CityForms",
     "sourceStatus": "נבדק באתר הרשות",
     "verified": false,
-    "checked": "2026-12-06",
+    "checked": "2026-12-13",
     "infoUrl": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx",
     "requiredDocs": "נסח או אישור זכויות, חוזה מכר חתום ומסמכים לפי סוג עסקה. בעסקים: שני הצדדים או עו\"ד עם ייפוי כוח",
     "fee": "בית פרטי או עסק 63 ש\"ח, דירה בבניין משותף 51 ש\"ח (צמוד מדד)",
     "turnaround": "צמודי קרקע, גן, פנטהאוז ועסקים: עד 3 שבועות. דירה רגילה מהירה",
     "poaAccepted": "כן",
-    "altChannels": "פקס, דואר, דוא\"ל או עמדת מסמכים",
-    "source": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx",
+    "altChannels": "טופס מקוון, פקס, דואר, עמדה באולם קבלת הקהל",
+    "source": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx (פקס, דואר, דוא\"ל או עמדה) ופוסט רשמי של העירייה",
     "scan": {
      "site": "https://beer-sheva.muni.il",
      "tabuPage": "https://www.beer-sheva.muni.il/Residents/Arnona/pages/ishurrshammekarkein.aspx",
@@ -323,7 +323,8 @@
      "cityformsPortal": "por162",
      "cityformsProcess": "ProcessOneClick",
      "result": "נבדק באתר הרשות"
-    }
+    },
+    "email": "TABU@br7.org.il"
    },
    "committee": {
     "channel": "unknown",
@@ -1085,20 +1086,25 @@
    "population": 58862,
    "wave": 4,
    "municipality": {
-    "channel": "unknown",
+    "channel": "email",
     "portalUrl": null,
     "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
     "adapter": "מתאם מייל (לאתר כתובת)",
     "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06",
+    "checked": "2026-12-13",
     "scan": {
      "site": "https://netivot.muni.il",
      "tabuPage": "https://netivot.muni.il/אישור-לטאבו",
      "payment": "City4U",
      "result": "נסרק: דף טאבו, ללא טופס מקוון"
     },
-    "infoUrl": "https://netivot.muni.il/אישור-לטאבו"
+    "infoUrl": "https://netivot.muni.il/אישור-לטאבו",
+    "email": "shirut@netivot.muni.il",
+    "source": "https://netivot.muni.il/אישור-לטאבו (\"יש לשלוח את כל המסמכים לדוא\"ל\")",
+    "requiredDocs": "צילום ת.ז. של שני הצדדים, אסמכתה על העברת הבעלות, נסח טאבו מ-3 החודשים האחרונים",
+    "turnaround": "כ-3 שבועות",
+    "poaAccepted": "נדרש כשהמבקש אינו הבעלים או הקונה"
    },
    "committee": {
     "channel": "unknown",
@@ -6377,19 +6383,21 @@
    "population": 13311,
    "wave": 4,
    "municipality": {
-    "channel": "unknown",
+    "channel": "email",
     "portalUrl": null,
     "platform": "דף טאבו באתר, ללא טופס מקוון (סביר מייל או פקס)",
     "adapter": "מתאם מייל (לאתר כתובת)",
     "sourceStatus": "נסרק: דף טאבו, ללא טופס מקוון",
     "verified": false,
-    "checked": "2026-12-06",
+    "checked": "2026-12-13",
     "scan": {
      "site": "https://zvulun.org.il",
      "tabuPage": "https://zvulun.org.il/הטבות-למשרתי-המילואים",
      "result": "נסרק: דף טאבו, ללא טופס מקוון"
     },
-    "infoUrl": "https://zvulun.org.il/הטבות-למשרתי-המילואים"
+    "infoUrl": "https://www.zvulun.org.il/uploads/n/1651992386.2164.pdf",
+    "email": "Nataliek@zvulun.co.il",
+    "source": "https://www.zvulun.org.il/uploads/n/1651992386.2164.pdf (דואר או מייל. מייל של פקידה, לוודא עדכניות)"
    },
    "committee": {
     "channel": "unknown",
