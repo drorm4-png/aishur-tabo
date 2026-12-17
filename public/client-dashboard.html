@@ -874,13 +874,15 @@
         const currentIdx = current === 'done' ? statusSteps.length : statusSteps.findIndex(s => s.id === current);
 
         let html = '';
-        if (terminalStatus[order.status]) {
-            html += `<div class="timeline-item active"><div class="timeline-dot">⚠️</div><div class="timeline-content"><h4>${esc(terminalStatus[order.status])}</h4><div class="timeline-date">עודכן: ${updatedDate}</div></div></div>`;
+        // A refund only changes the payment status, so say it here, or the page would ask the client to pay again
+        const terminalText = order.paymentStatus === 'refunded' ? 'התשלום הוחזר וההזמנה אינה בטיפול' : terminalStatus[order.status];
+        if (terminalText) {
+            html += `<div class="timeline-item active"><div class="timeline-dot">⚠️</div><div class="timeline-content"><h4>${esc(terminalText)}</h4><div class="timeline-date">עודכן: ${updatedDate}</div></div></div>`;
         }
 
         statusSteps.forEach((step, index) => {
             const isCompleted = index < currentIdx;
-            const isActive = index === currentIdx && !terminalStatus[order.status];
+            const isActive = index === currentIdx && !terminalText;
             const statusClass = isCompleted ? 'completed' : isActive ? 'active' : '';
             const label = isCompleted ? step.done : isActive ? (step.active || step.future) : step.future;
 
