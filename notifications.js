@@ -189,7 +189,7 @@ const emailTemplates = {
                 <span class="status-badge">שולם</span>
               </div>
             </div>
-            <p>בשלב הבא, נשלח אליך דוא"ל עם הודעת ייפוי כוח לחתימה דיגיטלית. לאחר חתימתך, נתחיל בתהליך ההגשה לעירייה {{municipality}}.</p>
+            <p>ייפוי הכוח שחתמת עליו באתר כבר אצלנו, ואין צורך לחתום שוב. השלב הבא: נגיש את הבקשה לרשות {{municipality}} (ולוועדה, כשנדרש) תוך 2 ימי עסקים, ונעדכן אותך בכל שלב.</p>
             <p style="background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;padding:10px 12px;"><strong>חשוב לדעת:</strong> אם יש על הנכס חוב לעירייה או לוועדה, הרשות לא תנפיק את האישור עד שהחוב ישולם. במקרה כזה נשלח לך את דרישת התשלום, והתשלום נעשה ישירות לרשות. פרטים נוספים ב<a href="https://www.ishurtabu.co.il/terms.html">תנאי השימוש</a> וב<a href="https://www.ishurtabu.co.il/cancellation.html">מדיניות הביטולים</a>.</p>
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
@@ -524,12 +524,12 @@ async function sendWhatsApp(phoneNumber, message, retryCount = 0) {
  */
 function getSMSText(type, data) {
   const templates = {
-    ORDER_RECEIVED: `הזמנתך ${data.orderId} נקלטה. קודם כל תצטרך לחתום על ייפוי כוח דיגיטלי. עקוב בקישור: ${data.trackingUrl}`,
-    PAYMENT_CONFIRMED: `תשלומך עבור ${data.orderId} אושר! ₪${data.amount} נקבע בחשבונך. שלב הבא: חתימה על ייפוי כוח.`,
+    ORDER_RECEIVED: `הזמנתך ${data.orderId} נקלטה, וייפוי הכוח שחתמת עליו נשמר. מעקב: ${data.trackingUrl}`,
+    PAYMENT_CONFIRMED: `התשלום עבור הזמנה ${data.orderId} התקבל (₪${data.amount}). נגיש את הבקשה ל${data.municipality} תוך 2 ימי עסקים.`,
     POA_READY: `ייפוי הכוח שלך מוכן לחתימה! לחץ כאן כדי לחתום: ${data.trackingUrl}`,
     POA_RECEIVED: `קיבלנו את החתימה שלך! כעת אנחנו הולכים להגיש את הבקשה ל${data.municipality}.`,
     SUBMISSION_STARTED: `הבקשה שלך הוגשה ל${data.municipality} (${data.orderId}). נעדכן אותך בהמשך.`,
-    SUBMISSION_COMPLETED: `בחדשות טובות! אישור העירייה ל${data.orderId} אושר! הורד את ההודעה בפורטל שלנו.`,
+    SUBMISSION_COMPLETED: `אישור העירייה להזמנה ${data.orderId} התקבל. אפשר להוריד אותו בעמוד המעקב באתר.`,
     SUBMISSION_FAILED: `ארעה שגיאה בהגשת ${data.orderId}. צוות התמיכה שלנו עובד על זה. נעדכן אותך בקרוב.`
   };
 
