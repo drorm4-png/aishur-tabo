@@ -134,7 +134,7 @@ const emailTemplates = {
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>אם יש לך שאלות, אנא צור איתנו קשר דרך האתר</p>
           </div>
         </div>
@@ -194,7 +194,7 @@ const emailTemplates = {
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>שלח לנו שאלה דרך פורטל הלקוח שלנו</p>
           </div>
         </div>
@@ -235,7 +235,7 @@ const emailTemplates = {
             <p><strong>שים לב:</strong> ייפוי הכוח הדיגיטלי שלך יהיה בעל עוצמה משפטית מלאה.</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>אם יש לך בעיות בחתימה, צור קשר עם התמיכה שלנו</p>
           </div>
         </div>
@@ -268,10 +268,10 @@ const emailTemplates = {
             <p>קיבלנו בהצלחה את ייפוי הכוח החתום שלך! <span class="status-badge">הייפוי אומת</span></p>
             <p>כעת אנחנו הולכים להגיש את הבקשה לעירייה {{municipality}} עבור אישור הטאבו שלך (הזמנה {{orderId}}).</p>
             <p>נגיש את הבקשה לרשות תוך 2 ימי עסקים. זמן הטיפול ברשות נקבע על ידה, ולרוב נע בין 7 ל-30 ימי עסקים.</p>
-            <p>נשלח לך עדכון בדוא"ל וב-SMS כאשר הבקשה תישלח ויקבלו אנחנו תשובה מהעירייה.</p>
+            <p>נעדכן אותך כשהבקשה תוגש, וכשתתקבל תשובה מהרשות.</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>תודה שבחרת בנו!</p>
           </div>
         </div>
@@ -335,10 +335,10 @@ const emailTemplates = {
             <p>אישור העירייה לטאבו שלך עבור הזמנה {{orderId}} אושר בהצלחה!</p>
             <p>עירייה {{municipality}} אישרה את הבקשה שלך.</p>
             <p>תוכל להוריד את אישור העירייה מפורטל הלקוח שלנו.</p>
-            <p>המסמך מוכן לשימוש בתהליך הטאבו שלך בבימ"ל.</p>
+            <p>האישור מוכן להגשה לרישום הזכויות (לשכת רישום המקרקעין, רמ"י או החברה המשכנת, לפי הנכס).</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>תודה שהשתמשת בשירותינו!</p>
           </div>
         </div>
@@ -377,13 +377,24 @@ const emailTemplates = {
             <p>אם זה דחוף או יש לך שאלות, אנא צור קשר עם התמיכה שלנו.</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>צור קשר: Dror@Manor.Law</p>
           </div>
         </div>
       </body>
     </html>
   `
+};
+
+// Hebrew subject line for every email type (the raw type name must never reach a customer)
+const EMAIL_SUBJECTS = {
+  ORDER_RECEIVED: 'הזמנה התקבלה',
+  PAYMENT_CONFIRMED: 'תשלום אושר',
+  POA_READY: 'ייפוי כוח לחתימה',
+  POA_RECEIVED: 'ייפוי הכוח התקבל',
+  SUBMISSION_STARTED: 'הבקשה הוגשה לרשות',
+  SUBMISSION_COMPLETED: 'אישור העירייה התקבל',
+  SUBMISSION_FAILED: 'עדכון על הבקשה שלך'
 };
 
 /**
@@ -599,7 +610,7 @@ async function sendNotification(orderId, type, data = {}) {
           const htmlContent = interpolateTemplate(emailTemplate(notificationData), notificationData);
           const result = await sendEmail(
             notificationData.email,
-            `אישורטאבו - ${type === 'ORDER_RECEIVED' ? 'הזמנה התקבלה' : type === 'PAYMENT_CONFIRMED' ? 'תשלום אושר' : type}`,
+            `אישורטאבו - ${EMAIL_SUBJECTS[type] || 'עדכון בהזמנה'}`,
             htmlContent
           );
           record.results[CHANNELS.EMAIL] = result;
