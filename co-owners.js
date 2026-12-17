@@ -49,11 +49,20 @@ function markSigned(row, idx, info) {
   db.updateOrder(row.id, { questionnaire: JSON.stringify(q) });
   return true;
 }
-function links(row, baseUrl) {
+/** Whole days from the order to the signature (or to now while unsigned), for the admin panel. */
+function daysWaiting(row, o, now = Date.now()) {
+  const start = Date.parse(String(row.created_at || '').replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(row.created_at || '')) ? '' : 'Z'));
+  if (!Number.isFinite(start)) return null;
+  const end = o.signed && o.signedAt ? Date.parse(o.signedAt) : now;
+  if (!Number.isFinite(end)) return null;
+  return Math.max(0, Math.floor((end - start) / 86400000));
+}
+function links(row, baseUrl, now) {
   return list(row).map((o, i) => ({
     index: i, name: o.name, signed: !!o.signed, phone: o.phone || '', email: o.email || '',
+    signedAt: o.signedAt || null, days: daysWaiting(row, o, now),
     url: `${baseUrl}/cosign.html?o=${encodeURIComponent(row.id)}&i=${i}&t=${token(row.id, i, o)}`,
   }));
 }
 
-module.exports = { list, unsigned, blocksDispatch, token, verify, poaName, signedPoaFiles, markSigned, links };
+module.exports = { list, unsigned, blocksDispatch, token, verify, poaName, signedPoaFiles, markSigned, links, daysWaiting };
