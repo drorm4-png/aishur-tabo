@@ -1001,6 +1001,8 @@ app.put('/api/orders/:id/status', (req, res) => {
     }
 
     const updatedOrder = db.updateOrderStatus(req.params.id, status, notes);
+    // The office filed it by hand: tell the client once (cancellation policy 2.2)
+    if (status === 'submitted' && order.status !== 'submitted') require('./submission-notice').send(req.params.id).catch(() => {});
 
     // Log audit entry
     db.logAudit(req.params.id, 'status_changed', {
