@@ -1857,6 +1857,18 @@ app.post('/api/admin/orders/:id/interim-update', async (req, res) => {
   const r = await require('./submission-notice').sendInterim(req.params.id);
   res.status(r.sent ? 200 : 400).json({ success: r.sent, data: r, error: r.sent ? undefined : r.reason });
 });
+// Privacy policy retention (90 days after handling ended): list what is due, then delete on the office's confirmation
+const retention = require('./retention');
+app.get('/api/admin/retention', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  res.json({ success: true, days: retention.DAYS, data: retention.due() });
+});
+app.post('/api/admin/retention/run', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const ids = Array.isArray(req.body && req.body.orderIds) ? req.body.orderIds.map(String) : [];
+  if (!ids.length || !(req.body && req.body.confirm === true)) return res.status(400).json({ success: false, error: 'orderIds and confirm:true required' });
+  res.json({ success: true, data: retention.run(ids) });
+});
 
 app.post('/api/admin/orders/:id/approval', (req, res, next) => {
   if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });

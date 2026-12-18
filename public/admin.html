@@ -712,6 +712,15 @@
                 </div>
             </div>
             <div id="overdueBox" style="padding:8px 0;">הזמנות שהוגשו לרשות לפני 10 ימי עסקים או יותר בלי תשובה. מכאן אפשר לשלוח ללקוח מייל עדכון, רק בלחיצה.</div>
+        <!-- PRIVACY RETENTION SECTION -->
+        <div class="section-box">
+            <div class="section-header">
+                <h3>🗑️ מחיקת מסמכים לפי מדיניות הפרטיות</h3>
+                <div class="header-controls">
+                    <button class="btn btn-small" onclick="loadRetention()">בדיקה מה מגיע למחיקה</button>
+                </div>
+            </div>
+            <div id="retentionBox" style="padding:8px 0;">מסמכים שהלקוח העלה נמחקים 90 יום אחרי סיום הטיפול. ייפוי הכוח, מכתב הבקשה והאישורים נשמרים. הערה "מחלוקת" או "לא למחוק" בהזמנה עוצרת את המחיקה.</div>
         </div>
 
         <!-- ORDERS TABLE SECTION -->
@@ -1087,6 +1096,32 @@
         fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/interim-update`, { method: 'POST' }).then(r => r.json()).then(res => {
             btn.textContent = res.success ? 'נשלח' : ('לא נשלח: ' + (res.error || ''));
         }).catch(() => { btn.textContent = 'שגיאה'; btn.disabled = false; });
+    let retentionIds = [];
+    function loadRetention() {
+        const box = document.getElementById('retentionBox');
+        box.textContent = 'בודק...';
+        fetchAdmin('/api/admin/retention').then(r => r.json()).then(res => {
+            if (!res.success) { box.textContent = res.error || 'שגיאה'; return; }
+            retentionIds = res.data.map(d => d.id);
+            if (!res.data.length) { box.textContent = 'אין כרגע מסמכים שמגיעים למחיקה.'; return; }
+            box.innerHTML = `<div>${res.data.length} הזמנות שהסתיימו לפני ${res.days} יום ויותר:</div><ol style="margin:8px 0;">` +
+                res.data.map(d => `<li>${esc(d.id)} (${esc(d.status)}, לפני ${d.days} ימים): ${d.files.length} קבצים</li>`).join('') +
+                `</ol><button class="btn btn-small btn-danger" onclick="runRetention()">מחיקת הקבצים של ההזמנות האלו</button>`;
+        }).catch(() => { box.textContent = 'שגיאה בטעינה'; });
+    }
+
+    function runRetention() {
+        const box = document.getElementById('retentionBox');
+        const ids = retentionIds.slice();
+        if (!ids.length) return;
+        if (!confirm(`למחוק לצמיתות את המסמכים שהלקוחות העלו ב-${ids.length} הזמנות? אי אפשר לשחזר.`)) return;
+        fetchAdmin('/api/admin/retention/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderIds: ids, confirm: true }) })
+            .then(r => r.json()).then(res => {
+                if (!res.success) { box.textContent = res.error || 'שגיאה'; return; }
+                const n = res.data.reduce((a, x) => a + x.deleted, 0);
+                box.textContent = `נמחקו ${n} קבצים מ-${res.data.length} הזמנות. כל מחיקה נרשמה ביומן ההזמנה.`;
+                retentionIds = [];
+            }).catch(() => { box.textContent = 'שגיאה במחיקה'; });
     }
 
     function loadDispatch(orderId) {
