@@ -148,7 +148,12 @@ function generateRequestLetter(order, target, authority) {
   doc.y += 12;
 
   const parcelText = subParcel ? `גוש ${order.block} חלקה ${parcel} תת חלקה ${subParcel}` : `גוש ${order.block} חלקה ${parcel}`;
-  para(`הנדון: בקשה למתן אישור לרשם המקרקעין, ${parcelText}, ${order.propertyAddress}`, { font: 'frl-bold', size: 12.5, gapAfter: 10 });
+  // Where the property is registered decides who the certificate is addressed to
+  const REGISTRY = {
+    rmi: { to: 'לרשות מקרקעי ישראל', at: 'ברשות מקרקעי ישראל' },
+    company: { to: 'לחברה המשכנת', at: 'בחברה המשכנת' },
+  }[q.rmiRegistered] || { to: 'לרשם המקרקעין', at: 'בלשכת רישום המקרקעין' };
+  para(`הנדון: בקשה למתן אישור ${REGISTRY.to}, ${parcelText}, ${order.propertyAddress}`, { font: 'frl-bold', size: 12.5, gapAfter: 10 });
 
   const txType = TRANSACTION_TYPES[String(order.transactionType || '').toLowerCase()] || 'העברת זכויות';
   // All owners who sign: the main seller plus co-owners who signed their own POA
@@ -171,7 +176,7 @@ function generateRequestLetter(order, target, authority) {
     para(
       clientsPart +
       `הריני לבקש להנפיק אישור לפי ${municipalLegalBasis(authority && authority.type)}, ` +
-      `לצורך רישום עסקת ${txType} בנכס שבנדון בלשכת רישום המקרקעין${buyerPart}.`,
+      `לצורך רישום עסקת ${txType} בנכס שבנדון ${REGISTRY.at}${buyerPart}.`,
       { lineGap: 5, gapAfter: 10 }
     );
   }
