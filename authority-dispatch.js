@@ -78,10 +78,22 @@ function findAuthority(name) {
 }
 
 /** Public list for the site's authority picker. */
+/**
+ * The authority's own fee, for the order summary. Shown only when the directory
+ * holds a concrete amount (a number in shekels) and the official page it came from,
+ * so the site never states a fee it cannot source.
+ */
+function publicFee(a) {
+  const m = (a && a.municipality) || {};
+  const fee = String(m.fee || '').trim();
+  if (!fee || !m.infoUrl || !/\d+(\.\d+)?\s*ש"ח/.test(fee) || /לפי דף/.test(fee)) return {};
+  return { fee, feeInfoUrl: m.infoUrl, feeChecked: m.checked || '' };
+}
+
 function listAuthorities(search) {
   const n = norm(search);
   return loadDirectory()
-    .map((a, i) => ({ id: i + 1, name: a.name, type: a.type, aliases: a.aliases || [], method: 'הגשה מקוונת על ידי המשרד', planningCommittee: (a.committee && a.committee.name) || '' }))
+    .map((a, i) => ({ id: i + 1, name: a.name, type: a.type, aliases: a.aliases || [], method: 'הגשה מקוונת על ידי המשרד', planningCommittee: (a.committee && a.committee.name) || '', ...publicFee(a) }))
     .filter((a) => !n || [a.name, ...a.aliases].some((x) => norm(x).includes(n)))
     .map(({ aliases, ...rest }) => rest);
 }
@@ -444,6 +456,7 @@ async function onOrderReady(orderId) {
 }
 
 module.exports = {
+  publicFee,
   mode,
   findAuthority,
   listAuthorities,

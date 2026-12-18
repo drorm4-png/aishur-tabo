@@ -1748,12 +1748,13 @@
                                     <span class="summary-label">מחיר השירות (כולל מע"מ):</span>
                                     <span class="summary-value" id="serviceFee">₪0</span>
                                 </div>
-                                <div class="summary-row" style="display:none;">
-                                    <span class="summary-label">עלות הרשות:</span>
-                                    <span class="summary-value" id="muniFee">₪0</span>
+                                <div class="summary-row" id="muniFeeRow">
+                                    <span class="summary-label">אגרת הרשות (משולמת ישירות לרשות):</span>
+                                    <span class="summary-value" id="muniFee">לפי תעריף הרשות</span>
                                 </div>
+                                <p id="muniFeeNote" style="font-size:13px;color:#555;margin:4px 0 8px;"></p>
                                 <div class="summary-row total-row">
-                                    <span class="summary-label">סה"כ לתשלום:</span>
+                                    <span class="summary-label">סה"כ לתשלום באתר:</span>
                                     <span class="summary-value" id="totalFee">₪0</span>
                                 </div>
                             </div>
@@ -2219,8 +2220,29 @@ function populateSummary() {
     const serviceFee = 199;
     const muniFee = 0; // municipal fees are not collected on the site
     document.getElementById('serviceFee').textContent = '₪' + serviceFee;
-    document.getElementById('muniFee').textContent = '₪' + muniFee;
+    renderMuniFee(selectedMunicipality);
     document.getElementById('totalFee').textContent = '₪' + (serviceFee + muniFee);
+}
+
+// The authority's own fee is not collected here. Show the sourced amount when the
+// directory has one, so the client is not surprised by it later.
+function renderMuniFee(muni) {
+    const val = document.getElementById('muniFee');
+    const note = document.getElementById('muniFeeNote');
+    if (!val || !note) return;
+    note.textContent = '';
+    if (muni && muni.fee && muni.feeInfoUrl) {
+        val.textContent = muni.fee;
+        note.append('הסכום לפי ');
+        const a = document.createElement('a');
+        a.href = muni.feeInfoUrl; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'אתר הרשות';
+        note.append(a);
+        note.append(', ועשוי להשתנות. האגרה אינה כלולה במחיר השירות ומשולמת ישירות לרשות.');
+    } else {
+        val.textContent = 'לפי תעריף הרשות';
+        note.textContent = 'רוב הרשויות גובות אגרה קטנה על האישור. היא אינה כלולה במחיר השירות, ומשולמת ישירות לרשות לפי דרישת התשלום שלה.';
+    }
 }
 
 // ==========================================
