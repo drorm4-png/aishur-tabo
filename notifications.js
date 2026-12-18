@@ -135,7 +135,7 @@ const emailTemplates = {
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>אם יש לך שאלות, אנא צור איתנו קשר דרך האתר</p>
           </div>
         </div>
@@ -190,12 +190,12 @@ const emailTemplates = {
                 <span class="status-badge">שולם</span>
               </div>
             </div>
-            <p>בשלב הבא, נשלח אליך דוא"ל עם הודעת ייפוי כוח לחתימה דיגיטלית. לאחר חתימתך, נתחיל בתהליך ההגשה לעירייה {{municipality}}.</p>
+            <p>ייפוי הכוח שחתמת עליו באתר כבר אצלנו, ואין צורך לחתום שוב. השלב הבא: נגיש את הבקשה לרשות {{municipality}} (ולוועדה, כשנדרש) תוך 2 ימי עסקים, ונעדכן אותך בכל שלב.</p>
             <p style="background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;padding:10px 12px;"><strong>חשוב לדעת:</strong> אם יש על הנכס חוב לעירייה או לוועדה, הרשות לא תנפיק את האישור עד שהחוב ישולם. במקרה כזה נשלח לך את דרישת התשלום, והתשלום נעשה ישירות לרשות. פרטים נוספים ב<a href="https://www.ishurtabu.co.il/terms.html">תנאי השימוש</a> וב<a href="https://www.ishurtabu.co.il/cancellation.html">מדיניות הביטולים</a>.</p>
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>שלח לנו שאלה דרך פורטל הלקוח שלנו</p>
           </div>
         </div>
@@ -236,7 +236,7 @@ const emailTemplates = {
             <p><strong>שים לב:</strong> ייפוי הכוח הדיגיטלי שלך יהיה בעל עוצמה משפטית מלאה.</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>אם יש לך בעיות בחתימה, צור קשר עם התמיכה שלנו</p>
           </div>
         </div>
@@ -269,10 +269,10 @@ const emailTemplates = {
             <p>קיבלנו בהצלחה את ייפוי הכוח החתום שלך! <span class="status-badge">הייפוי אומת</span></p>
             <p>כעת אנחנו הולכים להגיש את הבקשה לעירייה {{municipality}} עבור אישור הטאבו שלך (הזמנה {{orderId}}).</p>
             <p>נגיש את הבקשה לרשות תוך 2 ימי עסקים. זמן הטיפול ברשות נקבע על ידה, ולרוב נע בין 7 ל-30 ימי עסקים.</p>
-            <p>נשלח לך עדכון בדוא"ל וב-SMS כאשר הבקשה תישלח ויקבלו אנחנו תשובה מהעירייה.</p>
+            <p>נעדכן אותך כשהבקשה תוגש, וכשתתקבל תשובה מהרשות.</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>תודה שבחרת בנו!</p>
           </div>
         </div>
@@ -336,10 +336,10 @@ const emailTemplates = {
             <p>אישור העירייה לטאבו שלך עבור הזמנה {{orderId}} אושר בהצלחה!</p>
             <p>עירייה {{municipality}} אישרה את הבקשה שלך.</p>
             <p>תוכל להוריד את אישור העירייה מפורטל הלקוח שלנו.</p>
-            <p>המסמך מוכן לשימוש בתהליך הטאבו שלך בבימ"ל.</p>
+            <p>האישור מוכן להגשה לרישום הזכויות (לשכת רישום המקרקעין, רמ"י או החברה המשכנת, לפי הנכס).</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>תודה שהשתמשת בשירותינו!</p>
           </div>
         </div>
@@ -378,13 +378,24 @@ const emailTemplates = {
             <p>אם זה דחוף או יש לך שאלות, אנא צור קשר עם התמיכה שלנו.</p>
           </div>
           <div class="footer">
-            <p>© 2024 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
             <p>צור קשר: Dror@Manor.Law</p>
           </div>
         </div>
       </body>
     </html>
   `
+};
+
+// Hebrew subject line for every email type (the raw type name must never reach a customer)
+const EMAIL_SUBJECTS = {
+  ORDER_RECEIVED: 'הזמנה התקבלה',
+  PAYMENT_CONFIRMED: 'תשלום אושר',
+  POA_READY: 'ייפוי כוח לחתימה',
+  POA_RECEIVED: 'ייפוי הכוח התקבל',
+  SUBMISSION_STARTED: 'הבקשה הוגשה לרשות',
+  SUBMISSION_COMPLETED: 'אישור העירייה התקבל',
+  SUBMISSION_FAILED: 'עדכון על הבקשה שלך'
 };
 
 /**
@@ -526,12 +537,12 @@ async function sendWhatsApp(phoneNumber, message, retryCount = 0) {
  */
 function getSMSText(type, data) {
   const templates = {
-    ORDER_RECEIVED: `הזמנתך ${data.orderId} נקלטה. קודם כל תצטרך לחתום על ייפוי כוח דיגיטלי. עקוב בקישור: ${data.trackingUrl}`,
-    PAYMENT_CONFIRMED: `תשלומך עבור ${data.orderId} אושר! ₪${data.amount} נקבע בחשבונך. שלב הבא: חתימה על ייפוי כוח.`,
+    ORDER_RECEIVED: `הזמנתך ${data.orderId} נקלטה, וייפוי הכוח שחתמת עליו נשמר. מעקב: ${data.trackingUrl}`,
+    PAYMENT_CONFIRMED: `התשלום עבור הזמנה ${data.orderId} התקבל (₪${data.amount}). נגיש את הבקשה ל${data.municipality} תוך 2 ימי עסקים.`,
     POA_READY: `ייפוי הכוח שלך מוכן לחתימה! לחץ כאן כדי לחתום: ${data.trackingUrl}`,
     POA_RECEIVED: `קיבלנו את החתימה שלך! כעת אנחנו הולכים להגיש את הבקשה ל${data.municipality}.`,
     SUBMISSION_STARTED: `הבקשה שלך הוגשה ל${data.municipality} (${data.orderId}). נעדכן אותך בהמשך.`,
-    SUBMISSION_COMPLETED: `בחדשות טובות! אישור העירייה ל${data.orderId} אושר! הורד את ההודעה בפורטל שלנו.`,
+    SUBMISSION_COMPLETED: `אישור העירייה להזמנה ${data.orderId} התקבל. אפשר להוריד אותו בעמוד המעקב באתר.`,
     SUBMISSION_FAILED: `ארעה שגיאה בהגשת ${data.orderId}. צוות התמיכה שלנו עובד על זה. נעדכן אותך בקרוב.`
   };
 
@@ -601,7 +612,7 @@ async function sendNotification(orderId, type, data = {}) {
           const htmlContent = interpolateTemplate(emailTemplate(notificationData), notificationData);
           const result = await sendEmail(
             notificationData.email,
-            `אישורטאבו - ${type === 'ORDER_RECEIVED' ? 'הזמנה התקבלה' : type === 'PAYMENT_CONFIRMED' ? 'תשלום אושר' : type}`,
+            `אישורטאבו - ${EMAIL_SUBJECTS[type] || 'עדכון בהזמנה'}`,
             htmlContent
           );
           record.results[CHANNELS.EMAIL] = result;
