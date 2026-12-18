@@ -1748,6 +1748,17 @@ app.get('/api/admin/orders', (req, res) => {
  * POST /api/admin/orders/:id/approval
  * Office uploads the municipality approval (PDF); the client can then download it
  */
+// Submitted orders with no answer after 10 business days: list, and send the client an update on the office's click
+app.get('/api/admin/overdue', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  res.json({ success: true, days: require('./submission-notice').INTERIM_DAYS, data: require('./submission-notice').overdue() });
+});
+app.post('/api/admin/orders/:id/interim-update', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const r = await require('./submission-notice').sendInterim(req.params.id);
+  res.status(r.sent ? 200 : 400).json({ success: r.sent, data: r, error: r.sent ? undefined : r.reason });
+});
+
 app.post('/api/admin/orders/:id/approval', (req, res, next) => {
   if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
   next();

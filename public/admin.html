@@ -703,6 +703,17 @@
             </div>
         </div>
 
+        <!-- OVERDUE SECTION -->
+        <div class="section-box">
+            <div class="section-header">
+                <h3>⏳ הוגשו ועדיין אין תשובה (10 ימי עסקים ומעלה)</h3>
+                <div class="header-controls">
+                    <button class="btn btn-small" onclick="loadOverdue()">בדיקה</button>
+                </div>
+            </div>
+            <div id="overdueBox" style="padding:8px 0;">הזמנות שהוגשו לרשות לפני 10 ימי עסקים או יותר בלי תשובה. מכאן אפשר לשלוח ללקוח מייל עדכון, רק בלחיצה.</div>
+        </div>
+
         <!-- ORDERS TABLE SECTION -->
         <div class="section-box">
             <div class="section-header">
@@ -1037,6 +1048,26 @@
     const TARGET_HE = { municipality: 'רשות מקומית', committee: 'ועדה מקומית' };
     const DISPATCH_STATUS_HE = { sent: 'נשלח', failed: 'נכשל', manual_required: 'נדרש טיפול ידני', not_needed: 'לא נדרש' };
     const MODE_HE = { off: 'כבוי, לא נשלח דבר לרשויות', review: 'באישור ידני, כל משלוח מאושר כאן', auto: 'אוטומטי, נשלח מיד אחרי תשלום' };
+
+    function loadOverdue() {
+        const box = document.getElementById('overdueBox');
+        box.textContent = 'בודק...';
+        fetchAdmin('/api/admin/overdue').then(r => r.json()).then(res => {
+            if (!res.success) { box.textContent = res.error || 'שגיאה'; return; }
+            if (!res.data.length) { box.textContent = 'אין הזמנות שממתינות 10 ימי עסקים ומעלה.'; return; }
+            box.innerHTML = '<ol style="margin:8px 0;">' + res.data.map(d =>
+                `<li>${esc(d.id)}, ${esc(d.municipality || '')}: ${d.businessDays} ימי עסקים מההגשה${d.interimSent ? `, נשלחו ${d.interimSent} עדכונים` : ''}. ${d.email ? `<button class="btn btn-small" onclick="sendInterim('${esc(d.id)}', this)">שליחת מייל עדכון ללקוח</button>` : 'אין מייל ללקוח'}</li>`
+            ).join('') + '</ol>';
+        }).catch(() => { box.textContent = 'שגיאה בטעינה'; });
+    }
+
+    function sendInterim(orderId, btn) {
+        if (!confirm('לשלוח ללקוח מייל עדכון שהבקשה עדיין בטיפול ברשות?')) return;
+        btn.disabled = true;
+        fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/interim-update`, { method: 'POST' }).then(r => r.json()).then(res => {
+            btn.textContent = res.success ? 'נשלח' : ('לא נשלח: ' + (res.error || ''));
+        }).catch(() => { btn.textContent = 'שגיאה'; btn.disabled = false; });
+    }
 
     function loadDispatch(orderId) {
         const box = document.getElementById('dispatch-' + orderId);
