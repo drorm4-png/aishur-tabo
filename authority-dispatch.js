@@ -371,7 +371,7 @@ async function dispatchToAuthority(orderId, target, opts = {}) {
     const status = r.status === 'submitted' ? 'sent' : r.status === 'dry_run' ? 'dry_run' : 'manual_required';
     recordDispatch({ order_id: orderId, target, authority_name: p.authority.name, channel: formProfile.name, recipient: c.portalUrl, status, message_id: r.reference, attachments: r.screenshots && r.screenshots.map((s) => path.basename(s)), error: r.reason, approved_by: opts.approvedBy || 'auto', sent_at: status === 'sent' ? new Date().toISOString() : null });
     db.logAudit(orderId, 'portal_run', { target, status: r.status, reason: r.reason, reference: r.reference });
-    if (status === 'sent' && !p.row.submitted_at) db.updateOrder(orderId, { status: 'submitted', submitted_at: new Date().toISOString() });
+    if (status === 'sent' && !p.row.submitted_at) { db.updateOrder(orderId, { status: 'submitted', submitted_at: new Date().toISOString() }); require('./submission-notice').send(orderId).catch(() => {}); }
     return { sent: status === 'sent', reason: r.reason || (status === 'dry_run' ? 'מצב ניסיון: הטופס מולא ונעצר לפני שליחה' : undefined), reference: r.reference, screenshots: r.screenshots };
   }
 
@@ -410,7 +410,7 @@ async function dispatchToAuthority(orderId, target, opts = {}) {
     });
     recordDispatch({ order_id: orderId, target, authority_name: p.authority.name, channel: 'email', recipient: c.email, status: 'sent', message_id: info.messageId, attachments: attachments.map((a) => a.filename), approved_by: opts.approvedBy || 'auto', sent_at: new Date().toISOString() });
     db.logAudit(orderId, 'authority_dispatched', { target, to: c.email, messageId: info.messageId, approvedBy: opts.approvedBy || 'auto' });
-    if (!p.row.submitted_at) db.updateOrder(orderId, { status: 'submitted', submitted_at: new Date().toISOString() });
+    if (!p.row.submitted_at) { db.updateOrder(orderId, { status: 'submitted', submitted_at: new Date().toISOString() }); require('./submission-notice').send(orderId).catch(() => {}); }
     return { sent: true, to: c.email, messageId: info.messageId, raw: process.env.DISPATCH_TEST_TRANSPORT === '1' ? info.message : undefined };
   } catch (e) {
     recordDispatch({ order_id: orderId, target, authority_name: p.authority.name, channel: 'email', recipient: c.email, status: 'failed', error: e.message });

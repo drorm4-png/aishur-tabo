@@ -1024,6 +1024,8 @@ app.put('/api/orders/:id/status', (req, res) => {
     }
 
     const updatedOrder = db.updateOrderStatus(req.params.id, status, notes);
+    // The office filed it by hand: tell the client once (cancellation policy 2.2)
+    if (status === 'submitted' && order.status !== 'submitted') require('./submission-notice').send(req.params.id).catch(() => {});
 
     // Log audit entry
     db.logAudit(req.params.id, 'status_changed', {
@@ -1844,6 +1846,16 @@ app.get('/api/admin/orders/:id/cosign-links', (req, res) => {
   if (!row) return res.status(404).json({ success: false, message: 'Order not found' });
   const base = (process.env.BASE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
   res.json({ success: true, data: coOwnersLib.links(row, base) });
+});
+// Submitted orders with no answer after 10 business days: list, and send the client an update on the office's click
+app.get('/api/admin/overdue', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  res.json({ success: true, days: require('./submission-notice').INTERIM_DAYS, data: require('./submission-notice').overdue() });
+});
+app.post('/api/admin/orders/:id/interim-update', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  const r = await require('./submission-notice').sendInterim(req.params.id);
+  res.status(r.sent ? 200 : 400).json({ success: r.sent, data: r, error: r.sent ? undefined : r.reason });
 });
 
 app.post('/api/admin/orders/:id/approval', (req, res, next) => {
