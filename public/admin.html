@@ -712,6 +712,8 @@
                 </div>
             </div>
             <div id="overdueBox" style="padding:8px 0;">הזמנות שהוגשו לרשות לפני 10 ימי עסקים או יותר בלי תשובה. מכאן אפשר לשלוח ללקוח מייל עדכון, רק בלחיצה.</div>
+        </div>
+
         <!-- PRIVACY RETENTION SECTION -->
         <div class="section-box">
             <div class="section-header">
@@ -1096,6 +1098,8 @@
         fetchAdmin(`/api/admin/orders/${encodeURIComponent(orderId)}/interim-update`, { method: 'POST' }).then(r => r.json()).then(res => {
             btn.textContent = res.success ? 'נשלח' : ('לא נשלח: ' + (res.error || ''));
         }).catch(() => { btn.textContent = 'שגיאה'; btn.disabled = false; });
+    }
+
     let retentionIds = [];
     function loadRetention() {
         const box = document.getElementById('retentionBox');
