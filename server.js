@@ -1746,6 +1746,12 @@ app.get('/api/admin/orders', (req, res) => {
  * POST /api/admin/orders/:id/approval
  * Office uploads the municipality approval (PDF); the client can then download it
  */
+// Real handling time per authority, from our own completed orders
+app.get('/api/admin/turnaround', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  res.json({ success: true, data: require('./turnaround').byAuthority() });
+});
+
 app.post('/api/admin/orders/:id/approval', (req, res, next) => {
   if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
   next();
