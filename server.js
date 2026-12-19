@@ -80,6 +80,7 @@ const CONSENT_TEXTS = {
   marketing: 'אני מסכים לקבל מאישורטאבו (דרור מנור) עדכונים, מידע מקצועי והצעות בנושאי מקרקעין ונדל"ן בדואר אלקטרוני, במסרון ובוואטסאפ. ניתן להסיר את ההסכמה בכל עת.'
 };
 // Payment mode: 'manual' (payment link sent by the office) | 'morning' (Morning + Grow) | 'tranzila' | 'cardcom'
+//   | 'free' (launch period: no charge, the order is marked paid at 0 and continues to the authority)
 let PAYMENT_MODE = (process.env.PAYMENT_PROVIDER || 'manual').toLowerCase();
 if (PAYMENT_MODE === 'morning' && !morning.isConfigured()) {
   console.warn('[PAYMENT] PAYMENT_PROVIDER=morning but MORNING_API_KEY_ID / MORNING_API_SECRET are missing. Falling back to manual payment.');
@@ -454,7 +455,7 @@ function signatureLooksReal(dataUrl) {
 
 // Public, non-secret settings for the browser (the GovMap token is bound to this domain)
 app.get('/api/public-config', (req, res) => {
-  res.json({ govmapToken: process.env.GOVMAP_TOKEN || null });
+  res.json({ govmapToken: process.env.GOVMAP_TOKEN || null, paymentMode: PAYMENT_MODE, price: PAYMENT_MODE === 'free' ? 0 : SERVICE_PRICE });
 });
 
 /*
@@ -1318,9 +1319,9 @@ app.post('/api/poa/received', (req, res) => {
 app.post('/api/payment/create-page', async (req, res) => {
   try {
     const { orderId, customerEmail, customerName, customerPhone } = req.body;
-    const amount = SERVICE_PRICE; // never trust an amount sent by the browser
+    const amount = PAYMENT_MODE === 'free' ? 0 : SERVICE_PRICE; // never trust an amount sent by the browser
 
-    if (!orderId || !amount) {
+    if (!orderId || (!amount && PAYMENT_MODE !== 'free')) {
       return res.status(400).json({
         success: false,
         error: 'orderId and amount are required'
@@ -1334,6 +1335,19 @@ app.post('/api/payment/create-page', async (req, res) => {
         success: false,
         error: 'Order not found'
       });
+    }
+
+    // Launch period: the service is free. Mark the order paid at 0 and let it continue to the authority.
+    if (PAYMENT_MODE === 'free') {
+      if (order.payment_status !== 'completed' && order.payment_status !== 'paid') {
+        if (['cancelled', 'cancel_requested'].includes(order.status)) {
+          return res.status(409).json({ success: false, error: 'ההזמנה בוטלה' });
+        }
+        db.updateOrder(orderId, { payment_status: 'completed', total_amount: 0, status: order.status === 'new' ? 'paid' : order.status });
+        db.logAudit(orderId, 'payment_waived_launch', { amount: 0, listPrice: SERVICE_PRICE });
+        startPipeline(orderId).catch(err => console.error('Pipeline start error after free launch:', orderId, err));
+      }
+      return res.json({ success: true, data: { mode: 'free', amount: 0 } });
     }
 
     // No online gateway connected yet: the office sends a secure payment link

@@ -255,8 +255,8 @@ async function stepValidatePayment(orderId) {
       transactionId: order.transactionId
     });
 
-    // Send PAYMENT_CONFIRMED notification
-    await sendNotification(orderId, NOTIFICATION_TYPES.PAYMENT_CONFIRMED, {
+    // Send PAYMENT_CONFIRMED notification (not in the free launch period: nothing was charged)
+    if ((process.env.PAYMENT_PROVIDER || '').toLowerCase() !== 'free') await sendNotification(orderId, NOTIFICATION_TYPES.PAYMENT_CONFIRMED, {
       clientName: order.sellerName,
       email: order.email,
       phone: order.phone,
