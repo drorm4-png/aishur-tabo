@@ -1869,6 +1869,11 @@ app.post('/api/admin/retention/run', (req, res) => {
   if (!ids.length || !(req.body && req.body.confirm === true)) return res.status(400).json({ success: false, error: 'orderIds and confirm:true required' });
   res.json({ success: true, data: retention.run(ids) });
 });
+// Real handling time per authority, from our own completed orders
+app.get('/api/admin/turnaround', (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
+  res.json({ success: true, data: require('./turnaround').byAuthority() });
+});
 
 app.post('/api/admin/orders/:id/approval', (req, res, next) => {
   if (!isAdmin(req)) return res.status(403).json({ success: false, error: 'Admin access required' });
