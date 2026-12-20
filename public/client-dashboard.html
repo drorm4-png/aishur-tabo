@@ -765,6 +765,15 @@
           done: 'האישור לטאבו התקבל', active: 'ממתינים לאישור מהרשות', future: 'קבלת האישור לטאבו' }
     ];
 
+    let lastOrder = null;
+    // Launch period (PAYMENT_PROVIDER=free): the payment step says no charge instead of "payment received"
+    fetch('/api/public-config').then(r => r.json()).then(cfg => {
+        if (!cfg || cfg.paymentMode !== 'free') return;
+        const st = statusSteps.find(x => x.id === 'payment');
+        if (st) { st.emoji = '🎁'; st.done = 'ללא תשלום (תקופת השקה)'; st.active = 'ההזמנה נקלטת'; st.future = 'ללא תשלום (תקופת השקה)'; }
+        if (lastOrder) renderTimeline(lastOrder);
+    }).catch(() => {});
+
     // Order status -> the step currently in progress
     const statusMap = {
         'new': 'payment',
@@ -858,6 +867,7 @@
         document.getElementById('detailEmail').textContent = order.email;
 
         // Render timeline
+        lastOrder = order;
         renderTimeline(order);
     }
 
