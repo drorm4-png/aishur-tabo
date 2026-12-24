@@ -2107,6 +2107,16 @@ app.get(['/order/:id', '/order/:id/sign-poa'], (req, res) => {
   res.redirect(302, `/dashboard?order=${encodeURIComponent(id)}`);
 });
 
+// ============ MCP endpoint and city pages (both off unless enabled) ============
+// MCP_ENABLED=1 mounts a read-only MCP server at /mcp (mcp/README.md).
+// CITY_PAGES_ENABLED=1 serves /ishur-tabu pages and lists them in the sitemap.
+if (process.env.MCP_ENABLED === '1') {
+  const mcpLimiter = rateLimit({ windowMs: 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false });
+  app.all('/mcp', mcpLimiter, require('./mcp/http').mcpExpressHandler());
+}
+const cityPages = require('./seo/city-pages');
+cityPages.register(app);
+
 /**
  * GET /robots.txt
  */
@@ -2123,7 +2133,7 @@ app.get('/robots.txt', (req, res) => {
  */
 app.get('/sitemap.xml', (req, res) => {
   const base = process.env.BASE_URL || 'https://www.ishurtabu.co.il';
-  const pages = ['/', '/terms.html', '/privacy.html', '/cancellation.html', '/accessibility.html', '/cancel.html'];
+  const pages = ['/', '/terms.html', '/privacy.html', '/cancellation.html', '/accessibility.html', '/cancel.html', ...cityPages.sitemapPaths()];
   const urls = pages.map(p => `<url><loc>${base}${p}</loc></url>`).join('');
   res.type('application/xml').send(
     `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`
