@@ -420,7 +420,7 @@ async function sendEmail(recipient, subject, htmlContent, retryCount = 0) {
   try {
     const transporter = getEmailTransporter();
     await transporter.sendMail({
-      from: CONFIG.EMAIL.USER,
+      from: process.env.SENDER_EMAIL || CONFIG.EMAIL.USER,
       to: recipient,
       subject,
       html: htmlContent
