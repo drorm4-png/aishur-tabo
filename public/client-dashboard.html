@@ -36,12 +36,12 @@
 
         /* ===== HEADER ===== */
         header {
-            background: linear-gradient(135deg, #1a56db 0%, #0f3999 50%, #0a2463 100%);
+            background: #0f3999;
             color: white;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 20px rgba(26,86,219,0.3);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.08);
         }
 
         .header-inner {
@@ -59,7 +59,7 @@
             align-items: center;
             gap: 10px;
             font-weight: 700;
-            font-size: 22px;
+            font-size: 20px;
             letter-spacing: -0.5px;
         }
 
@@ -77,7 +77,7 @@
         .dash-nav { display: flex; gap: 6px; align-items: center; }
         .dash-nav a { color: rgba(255,255,255,0.85); text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; }
         .dash-nav a:hover, .dash-nav a.active { background: rgba(255,255,255,0.15); color: white; }
-        @media (max-width: 600px) { .dash-nav a { padding: 6px 8px; font-size: 13px; } .logo span { font-size: 16px; } }
+        @media (max-width: 600px) { .dash-nav a { padding: 6px 8px; font-size: 14px; } .logo span { font-size: 16px; } }
 
         /* ===== MAIN CONTENT ===== */
         .container {
@@ -172,7 +172,7 @@
             color: white;
             border: none;
             border-radius: var(--radius);
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -225,7 +225,7 @@
         }
 
         .order-header h2 {
-            font-size: 24px;
+            font-size: 28px;
             color: var(--primary);
             margin-bottom: 8px;
         }
@@ -287,7 +287,7 @@
             font-weight: 700;
             color: var(--text-secondary);
             flex-shrink: 0;
-            font-size: 18px;
+            font-size: 20px;
         }
 
         .timeline-item.completed .timeline-dot {
@@ -310,17 +310,14 @@
             border-radius: 8px;
             box-shadow: var(--shadow);
             text-align: right;
-            border-right: 4px solid var(--border);
             transition: all 0.2s;
         }
 
         .timeline-item.completed .timeline-content {
-            border-right-color: var(--accent);
             background: var(--accent-light);
         }
 
         .timeline-item.active .timeline-content {
-            border-right-color: var(--primary);
             background: var(--primary-light);
         }
 
@@ -331,7 +328,7 @@
         }
 
         .timeline-content p {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-secondary);
             margin-bottom: 8px;
         }
@@ -352,7 +349,7 @@
         }
 
         .details-box h3 {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 700;
             margin-bottom: 20px;
             text-align: right;
@@ -369,8 +366,6 @@
         }
 
         .detail-item {
-            border-right: 3px solid var(--primary-light);
-            padding-right: 16px;
         }
 
         .detail-label {
@@ -459,7 +454,7 @@
 
         /* ===== SUPPORT SECTION ===== */
         .support-section {
-            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-light) 100%);
+            background: var(--primary-light);
             padding: 32px;
             border-radius: var(--radius);
             text-align: right;
@@ -532,7 +527,7 @@
             }
 
             .lookup-box h2 {
-                font-size: 22px;
+                font-size: 20px;
             }
 
             .order-header h2 {
@@ -1032,7 +1027,7 @@
     });
 </script>
 
-<footer style="text-align:right;direction:rtl;font-family:Arial,sans-serif;font-size:13px;color:#64748b;max-width:960px;margin:40px auto 20px;padding:14px 20px;border-top:1px solid #e2e8f0">
+<footer style="text-align:right;direction:rtl;font-family:Arial,sans-serif;font-size:14px;color:#64748b;max-width:960px;margin:40px auto 20px;padding:14px 20px;border-top:1px solid #e2e8f0">
 <a href="/">דף הבית</a> | <a href="/terms.html">תנאי שימוש</a> | <a href="/privacy.html">מדיניות פרטיות</a> | <a href="/cancellation.html">מדיניות ביטולים</a> | <a href="/accessibility.html">הצהרת נגישות</a> | <a href="/cancel.html"><strong>ביטול עסקה</strong></a>
 </footer>
 </body>
