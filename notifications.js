@@ -135,7 +135,7 @@ const emailTemplates = {
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
           <div class="footer">
-            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© {{year}} אישורטאבו - כל הזכויות שמורות</p>
             <p>אם יש לך שאלות, אנא צור איתנו קשר דרך האתר</p>
           </div>
         </div>
@@ -195,7 +195,7 @@ const emailTemplates = {
             <a href="{{trackingUrl}}" class="cta-button">עקוב אחר ההזמנה</a>
           </div>
           <div class="footer">
-            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© {{year}} אישורטאבו - כל הזכויות שמורות</p>
             <p>שלח לנו שאלה דרך פורטל הלקוח שלנו</p>
           </div>
         </div>
@@ -236,7 +236,7 @@ const emailTemplates = {
             <p><strong>שים לב:</strong> ייפוי הכוח הדיגיטלי שלך יהיה בעל עוצמה משפטית מלאה.</p>
           </div>
           <div class="footer">
-            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© {{year}} אישורטאבו - כל הזכויות שמורות</p>
             <p>אם יש לך בעיות בחתימה, צור קשר עם התמיכה שלנו</p>
           </div>
         </div>
@@ -272,7 +272,7 @@ const emailTemplates = {
             <p>נעדכן אותך כשהבקשה תוגש, וכשתתקבל תשובה מהרשות.</p>
           </div>
           <div class="footer">
-            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© {{year}} אישורטאבו - כל הזכויות שמורות</p>
             <p>תודה שבחרת בנו!</p>
           </div>
         </div>
@@ -339,7 +339,7 @@ const emailTemplates = {
             <p>האישור מוכן להגשה לרישום הזכויות (לשכת רישום המקרקעין, רמ"י או החברה המשכנת, לפי הנכס).</p>
           </div>
           <div class="footer">
-            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© {{year}} אישורטאבו - כל הזכויות שמורות</p>
             <p>תודה שהשתמשת בשירותינו!</p>
           </div>
         </div>
@@ -378,7 +378,7 @@ const emailTemplates = {
             <p>אם זה דחוף או יש לך שאלות, אנא צור קשר עם התמיכה שלנו.</p>
           </div>
           <div class="footer">
-            <p>© 2026 אישורטאבו - כל הזכויות שמורות</p>
+            <p>© {{year}} אישורטאבו - כל הזכויות שמורות</p>
             <p>צור קשר: Dror@Manor.Law</p>
           </div>
         </div>
@@ -404,6 +404,7 @@ const EMAIL_SUBJECTS = {
 function interpolateTemplate(template, data) {
   return template.replace(/{{(\w+)}}/g, (match, key) => {
     if (Object.prototype.hasOwnProperty.call(data, key) && data[key] != null) return data[key];
+    if (key === 'year') return String(new Date().getFullYear());
     return match;
   });
 }

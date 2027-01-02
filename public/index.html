@@ -1825,7 +1825,7 @@
             <p>
                 שירות מקוון להוצאת אישור עירייה לטאבו.
                 <br>דרור מנור, עוסק מורשה 036403574, עפרוני 32, קדימה צורן.
-                <br>כל הזכויות שמורות © 2026
+                <br>כל הזכויות שמורות © <span class="js-year">2027</span>
             </p>
         </div>
         <div class="footer-links">
@@ -1847,7 +1847,7 @@
         </div>
     </div>
     <div class="footer-bottom">
-        אישורטאבו | כל הזכויות שמורות © 2026
+        אישורטאבו | כל הזכויות שמורות © <span class="js-year">2027</span>
     </div>
 </footer>
 
@@ -2999,5 +2999,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+<script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear()});</script>
 </body>
 </html>
